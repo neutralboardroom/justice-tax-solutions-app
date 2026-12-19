@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.154",
+  "reviewedAt": "2026-08-06",
+  "automaticSubmission": false,
+  "networkTransfer": false,
+  "sources": [
+    {
+      "label": "About Form 2848",
+      "url": "https://www.irs.gov/forms-pubs/about-form-2848",
+      "use": "Official starting point for authorizing an eligible individual to represent a taxpayer before the IRS."
+    },
+    {
+      "label": "About Form 8821",
+      "url": "https://www.irs.gov/forms-pubs/about-form-8821",
+      "use": "Official starting point for authorizing a person or organization to inspect or receive tax information without representation authority."
+    },
+    {
+      "label": "Power of attorney and other authorizations",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/power-of-attorney-and-other-authorizations",
+      "use": "Official comparison of representation and information-access boundaries."
+    },
+    {
+      "label": "Submit power of attorney and tax information authorizations",
+      "url": "https://www.irs.gov/submit-power-of-attorney-and-tax-information-authorizations",
+      "use": "Official submission-options page; this organizer does not submit anything."
+    }
+  ],
+  "safeguards": [
+    "device-only",
+    "no taxpayer identifiers",
+    "no representative identifiers",
+    "no IRS sign-in",
+    "no form generation",
+    "no e-signature",
+    "no fax or mail transmission",
+    "no agency submission",
+    "no deadline calculation",
+    "human review required"
+  ]
+}

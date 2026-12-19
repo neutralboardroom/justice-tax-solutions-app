@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "productVersion": "0.1.155",
+  "sourceReviewDate": "2026-08-06",
+  "feature": "Tax Record Retention Review Organizer",
+  "sources": [
+    {
+      "label": "IRS Topic No. 305, Recordkeeping",
+      "url": "https://www.irs.gov/taxtopics/tc305",
+      "purpose": "General recordkeeping and limitation-period starting point",
+      "reviewed": "2026-08-06"
+    },
+    {
+      "label": "IRS: How long should I keep records?",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+      "purpose": "Official period-of-limitations overview and special situations",
+      "reviewed": "2026-08-06"
+    },
+    {
+      "label": "IRS Recordkeeping",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping",
+      "purpose": "Business record types and employment-tax record guidance",
+      "reviewed": "2026-08-06"
+    },
+    {
+      "label": "IRS Publication 583",
+      "url": "https://www.irs.gov/publications/p583",
+      "purpose": "Business recordkeeping systems and supporting documentation",
+      "reviewed": "2026-08-06"
+    }
+  ],
+  "boundaries": [
+    "No destruction date is calculated",
+    "No recommendation to destroy records",
+    "No document upload or network transfer",
+    "No legal or tax advice",
+    "Current official instructions and qualified review control"
+  ]
+}

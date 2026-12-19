@@ -1,0 +1,39 @@
+{
+  "version": "0.1.145",
+  "reviewed_on": "2026-08-05",
+  "new_individual_profiles": 8,
+  "new_organization_profiles": 1,
+  "new_firm_links": 9,
+  "currentness_rechecks": 1,
+  "publication_eligible": 9,
+  "duplicate_candidates_rejected": 1,
+  "unsupported_candidates_rejected": 0,
+  "stale_candidates_rejected": 0,
+  "official_licensing_rows_rechecked": 0,
+  "official_licensing_data_supported_for_new_profiles": false,
+  "new_profile_slugs": [
+    "robert-levin-eisneramper",
+    "brian-thaw",
+    "john-ferraro-eisneramper",
+    "brian-karnofsky",
+    "mark-b-feldstein",
+    "ramya-bala",
+    "ana-hung",
+    "gerard-obeirne",
+    "eisner-advisory-group-llc"
+  ],
+  "refreshed_profile_slugs": [
+    "nicholas-montorio"
+  ],
+  "final_directory_profiles": 794,
+  "final_professional_firm_relationships": 661,
+  "controls": [
+    "Current first-party individual page required.",
+    "Current first-party firm directory or office source required.",
+    "Ingestion-time semantic name and firm deduplication runs before acceptance.",
+    "No residential address or bulk-file address publishing.",
+    "No inference of participation, availability, ranking, endorsement, or willingness to accept clients.",
+    "Profiles remain unclaimed and correction/removal capable.",
+    "Automatic publication, outreach, inquiries, payments, and central write-back remain inactive."
+  ]
+}

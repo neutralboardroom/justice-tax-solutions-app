@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "version": "0.1.110",
+  "review_date": "2026-07-24",
+  "capability": "Tax Contact & Communication Log",
+  "route": "/tax-contact-communication-log.html",
+  "storage_key": "jts.taxContactCommunicationLog.v1",
+  "user_problem": "Taxpayers often lose track of calls, letters, portal messages, responses, promises, and follow-up steps across a tax matter.",
+  "implementation": {
+    "execution": "browser-only",
+    "network_transmission": false,
+    "document_upload": false,
+    "automatic_retention": false,
+    "persistent_storage": "explicit user-controlled localStorage only",
+    "maximum_entries": 8,
+    "outputs": [
+      "English text",
+      "Spanish text",
+      "JSON",
+      "print"
+    ]
+  },
+  "recorded_fields": [
+    "user-entered date",
+    "method",
+    "direction",
+    "general office or department",
+    "general summary",
+    "general outcome",
+    "next action",
+    "follow-up date",
+    "status",
+    "general note"
+  ],
+  "safety_boundaries": [
+    "blocks common taxpayer, financial, access, notice, confirmation, reference, and case identifiers",
+    "does not calculate or confirm a deadline",
+    "does not calculate tax",
+    "does not contact an agency or professional",
+    "does not file, submit, pay, or create representation",
+    "does not verify that a communication occurred or that a statement was accurate"
+  ],
+  "acceptance_tests": [
+    "normal English packet",
+    "Spanish packet",
+    "required-field handling",
+    "chronological sorting",
+    "follow-up and review flags",
+    "sensitive identifier rejection",
+    "device-only save/load/clear controls",
+    "text and JSON exports",
+    "print control",
+    "Action File merge",
+    "two-version comparison"
+  ]
+}

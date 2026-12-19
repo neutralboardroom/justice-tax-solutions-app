@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "productVersion": "0.1.152",
+  "targetIndividuals": 25,
+  "ordinaryFloorIndividuals": 12,
+  "acceptedNewIndividuals": 25,
+  "acceptedNewFirmsOrOrganizations": 0,
+  "acceptedNewRelationshipLinks": 25,
+  "finalProfileTotal": 928,
+  "finalIndividualTotal": 804,
+  "finalFirmOrOrganizationTotal": 124,
+  "finalRelationshipTotal": 784,
+  "duplicateCandidatesRejected": 1,
+  "sourceReviewDate": "2026-08-05",
+  "automaticPublication": false
+}

@@ -1,0 +1,23 @@
+{
+  "version": "0.1.118",
+  "review_date": "2026-07-26",
+  "tool": "Tax Preparation Handoff Summary",
+  "route": "/tax-preparation-handoff-summary.html",
+  "input_schema": "jts.taxActionFile.v1",
+  "output_schema": "jts.taxPreparationHandoffSummary.v1",
+  "source_behavior": "Reads one user-selected Tax Action File locally in the browser and creates a shorter user-controlled review cover summary.",
+  "privacy_controls": [
+    "no upload",
+    "no automatic transmission",
+    "260 KB local file limit",
+    "common sensitive-identifier blocking",
+    "explicit device-only summary save/load/clear"
+  ],
+  "limitations": [
+    "does not authenticate records",
+    "does not answer tax questions",
+    "does not determine which source controls",
+    "does not calculate tax or deadlines",
+    "does not file, submit, pay, contact, book, route, assign, or create representation"
+  ]
+}

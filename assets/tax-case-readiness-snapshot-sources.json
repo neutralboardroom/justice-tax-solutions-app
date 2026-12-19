@@ -1,0 +1,66 @@
+{
+  "schema": "jts.taxCaseReadinessSnapshotSourceRegistry.v2",
+  "version": "0.1.142",
+  "generated_at": "2026-08-04T11:43:00-04:00",
+  "scope": "Twenty-two device-local prefill-only adapters, including a non-recursive prior readiness snapshot merge adapter.",
+  "inputs": [
+    "user-entered general labels",
+    "optional imported Justice Tax Solutions readiness snapshot",
+    "optional selected local Justice Tax Solutions packet used only to prefill labels"
+  ],
+  "supported_local_packet_adapters": [
+    "jts.taxActionFile.v1",
+    "jts.taxPreparationHandoffSummary.v1",
+    "jts.taxDocumentEvidenceIndex.v1",
+    "jts.taxQuestionDecisionLog.v1",
+    "jts.taxRecordsReadiness.v1-shape",
+    "jts.taxNoticeResponsePlanner.v1-shape",
+    "jts.taxIssueChronologySourceTrail.v1",
+    "jts.taxProfessionalReviewFollowUpLog.v1",
+    "jts.taxContactCommunicationLog.v1",
+    "jts.taxSourceQuestionCrossReference.v1",
+    "jts.taxRecordRequestFollowUpPlanner.v1",
+    "jts.taxFilingPaymentProofPacket.v1",
+    "jts.taxDateFollowUpTimeline.v1",
+    "jts.taxProfessionalConsultation.v1",
+    "jts.taxActionFilePreparationCheck.v1",
+    "jts.taxRecordReceiptReviewLog.v1",
+    "jts.taxAmountReconciliation.v1",
+    "jts.taxActionFileComparison.v1",
+    "jts.taxRecordsReadiness.v1",
+    "jts.taxNoticeResponsePlanner.v1",
+    "jts.priorReturnReviewPacket.v1",
+    "jts.taxCaseReadinessSnapshotExport.v1"
+  ],
+  "adapter_controls": {
+    "prefill_only": true,
+    "automatic_snapshot_creation": false,
+    "imported_values_verified": false,
+    "empty_fields_imply_complete": false,
+    "source_labels_retained": true,
+    "maximum_source_packets": 22,
+    "supported_adapter_count": 22
+  },
+  "controls": {
+    "network_requests": 0,
+    "automatic_upload": false,
+    "automatic_external_action": false,
+    "sensitive_identifiers_prohibited": true,
+    "deadline_calculation": false,
+    "tax_calculation": false,
+    "professional_advice_inference": false
+  },
+  "limitations": [
+    "Dates remain user-entered or imported labels and must be verified against original sources.",
+    "Record, proof, question, action, comparison, and amount labels are not authenticated.",
+    "Importing a local packet does not prove completeness, currentness, accuracy, resolution, or applicability.",
+    "The snapshot is preparation assistance, not legal, tax, accounting, or filing advice.",
+    "Preparation-check strengths, packet-family omissions, counts, scores, and conclusions are not imported.",
+    "Receipt-log private notes, storage-location notes, not-available labels, completed review conclusions, and proof/sufficiency inferences are not imported.",
+    "Amount-reconciliation numeric values, arithmetic differences, and private notes are excluded; only general labels, questions, source labels, review flags, and actions may prefill.",
+    "Action-file comparison removed-item and resolved-item conclusions, summary counts, amount-comparison entries, and before/after narrative values are excluded.",
+    "Prior-return review labels remain user-entered and unverified; no amendment, deadline, calculation, filing, or outcome inference is imported.",
+    "Prior readiness snapshot merge imports only unresolved labels and next actions; nested imported-source history, strengths, counts, conclusions, and completion signals are excluded to prevent recursive provenance."
+  ],
+  "last_reviewed_at": "2026-08-04"
+}

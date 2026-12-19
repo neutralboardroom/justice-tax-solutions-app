@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "version": "0.1.148",
+  "generated_at": "2026-08-05T15:12:00-04:00",
+  "predecessor_version": "0.1.147",
+  "new_professionals": 8,
+  "new_firms_or_organizations": 3,
+  "new_professional_organization_links": 8,
+  "final_profiles": 826,
+  "final_individuals": 704,
+  "final_firms_or_organizations": 122,
+  "final_professional_organization_links": 684,
+  "refreshed_profiles": 0,
+  "duplicates_rejected": 0,
+  "category_distribution_added": {
+    "accounting-advisory-firm": 1,
+    "bookkeeping-payroll-professional": 1,
+    "cpa": 2,
+    "tax-accountant": 1,
+    "tax-attorney": 1,
+    "tax-law-firm": 1,
+    "tax-preparation-firm": 1,
+    "tax-professional": 3
+  },
+  "safeguards": [
+    "unclaimed neutral records",
+    "first-party public sources",
+    "no automatic publication",
+    "no paid ranking",
+    "no inferred credential verification",
+    "no inferred representation rights",
+    "free claims and corrections",
+    "human review required"
+  ]
+}

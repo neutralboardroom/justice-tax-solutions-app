@@ -133,19 +133,19 @@ function caseStatusLabel(taxCase = {}) {
   if (taxCase.assigned_professional_id) return STATUS_LABELS.assigned_for_professional_review;
   if (taxCase.payment_status === 'paid') return STATUS_LABELS.paid_review_ready_for_assignment;
   if (taxCase.client_done_uploading) return STATUS_LABELS.client_done_uploading_ready_for_triage;
-  if ((taxCase.documents || []).length) return 'Documents received — staff can classify and verify sources.';
+  if ((taxCase.documents || []).length) return 'Documents received — ready for review.';
   return STATUS_LABELS.started;
 }
 
 function buildCustomerStatusCopy(taxCase = {}) {
-  const missing = compactList(taxCase.missing_items, 'Staff will confirm missing items after review.').slice(0, 8);
+  const missing = compactList(taxCase.missing_items, 'We will identify anything else that may be needed after review.').slice(0, 8);
   const nextSteps = compactList(taxCase.recommended_next_steps, 'Upload or describe any tax notice, tax form, or prior return that connects to this issue.').slice(0, 6);
   const messages = CUSTOMER_STATUS_MESSAGES.filter((item) => {
     try { return item.trigger(taxCase); } catch { return false; }
   }).map((item) => ({ key: item.key, message: item.message }));
   const clientNext = taxCase.client_done_uploading
-    ? 'Watch for a staff/professional follow-up or choose a review option if you are ready.'
-    : 'Add what you have, then tap Done uploading for now so staff knows the file is ready to look at.';
+    ? 'Watch for an update or choose a review option when you are ready.'
+    : 'Add what you have, then tap Done uploading for now when the information is ready to be reviewed.';
   return {
     case_id: taxCase.id || '',
     label: caseStatusLabel(taxCase),
@@ -157,11 +157,11 @@ function buildCustomerStatusCopy(taxCase = {}) {
     safe_to_do_now: [
       'Save the tax letter or notice envelope if you have one.',
       'Write down the deadline, tax year, agency, and amount shown.',
-      'Upload redacted/sample documents only unless production secure upload is enabled.',
-      'Ask for human review before filing, signing, paying, or responding.'
+      'Use the secure upload area only when it confirms that sensitive documents are accepted. Otherwise, upload only copies with private identifiers removed.',
+      'Ask for qualified review before filing, signing, paying, or responding when you are uncertain.'
     ],
     messages,
-    release_guardrail: 'Reviewed output is released only after the required payment, professional/reviewer checks, client approval, and compliance gate are complete.'
+    release_guardrail: 'Reviewed results are shared only after any required payment, customer approval, and professional review are complete.'
   };
 }
 

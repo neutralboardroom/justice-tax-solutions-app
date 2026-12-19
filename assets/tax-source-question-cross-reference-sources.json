@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "version": "0.1.118",
+  "review_date": "2026-07-26",
+  "capability": "Tax Source & Question Cross-Reference",
+  "route": "/tax-source-question-cross-reference.html",
+  "storage_key": "jts.taxSourceQuestionCrossReference.v1",
+  "user_problem": "Taxpayers may have several general record labels connected to one question but no neutral way to track whether each source may support, conflict with, or remain missing for that question.",
+  "implementation": {
+    "execution": "browser-only",
+    "network_transmission": false,
+    "document_upload": false,
+    "automatic_retention": false,
+    "persistent_storage": "explicit user-controlled localStorage only",
+    "maximum_entries": 5,
+    "outputs": [
+      "English text",
+      "Spanish text",
+      "JSON",
+      "print"
+    ]
+  },
+  "recorded_fields": [
+    "general question",
+    "issue label",
+    "general source labels",
+    "source relationship",
+    "question status",
+    "tax years",
+    "verification needed",
+    "next action",
+    "general note"
+  ],
+  "safety_boundaries": [
+    "blocks common taxpayer, financial, access, notice, confirmation, reference, and case identifiers",
+    "does not answer a tax question or decide which source controls",
+    "does not authenticate a source or determine evidentiary sufficiency",
+    "does not upload, transmit, contact, file, submit, pay, assign a professional, or create representation"
+  ],
+  "acceptance_tests": [
+    "normal English packet",
+    "Spanish packet",
+    "empty and sensitive input rejection",
+    "support/conflict/missing relationship states",
+    "explicit device save/load/clear controls",
+    "text and JSON exports",
+    "print control",
+    "Action File merge",
+    "two-version comparison"
+  ]
+}

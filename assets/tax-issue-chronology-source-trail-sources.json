@@ -1,0 +1,32 @@
+{
+  "version": "0.1.118",
+  "tool": "Tax Issue Chronology & Source Trail",
+  "review_date": "2026-07-26",
+  "source_action_file_schema": "jts.taxActionFile.v1",
+  "output_schema": "jts.taxIssueChronologySourceTrail.v1",
+  "maximum_source_bytes": 280000,
+  "maximum_manual_events": 12,
+  "inputs": [
+    "one locally selected Justice Tax Solutions Tax Action File",
+    "timeline entries",
+    "communication entries",
+    "stated-date entries",
+    "optional source-packet creation dates",
+    "up to twelve user-entered general events"
+  ],
+  "outputs": [
+    "date-ordered events",
+    "undated events kept separate",
+    "source labels and provenance statements",
+    "English or Spanish text",
+    "JSON download",
+    "printable chronology"
+  ],
+  "boundaries": [
+    "does not infer missing dates",
+    "does not authenticate records or sources",
+    "does not decide which source controls",
+    "does not calculate tax or deadlines",
+    "does not upload, transmit, contact, file, submit, pay, book, route, assign a professional, or create representation"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "productVersion": "0.1.150",
+  "reviewedAt": "2026-08-05T18:20:00-04:00",
+  "sources": [
+    {
+      "title": "Understanding your IRS notice or letter",
+      "url": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter",
+      "use": "Notice identification, careful review, response-by-due-date, disagreement and recordkeeping guidance."
+    },
+    {
+      "title": "Online account for individuals",
+      "url": "https://www.irs.gov/payments/online-account-for-individuals",
+      "use": "Official account route for selected digital notices, balances, payments and records."
+    },
+    {
+      "title": "Identity theft central",
+      "url": "https://www.irs.gov/identity-theft-central",
+      "use": "Official identity-theft and suspicious-contact help route."
+    },
+    {
+      "title": "Beware of scammers posing as the IRS",
+      "url": "https://www.irs.gov/newsroom/beware-of-scammers-posing-as-the-irs",
+      "use": "Scam warning and official verification reminders."
+    }
+  ],
+  "implementationDecision": "Create a bilingual device-only organizer that never uploads, submits, signs in, calculates a deadline, or interprets a notice."
+}

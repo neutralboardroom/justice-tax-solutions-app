@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.153",
+  "reviewedOn": "2026-08-06",
+  "title": "Tax Identity Protection and Account Security Organizer source registry",
+  "sources": [
+    {
+      "label": "IRS Identity Theft Central",
+      "url": "https://www.irs.gov/identity-theft-central",
+      "use": "Identity-theft prevention, reporting, notices, and recovery starting point."
+    },
+    {
+      "label": "Get an Identity Protection PIN",
+      "url": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin",
+      "use": "Current IP PIN eligibility, use, confidentiality, and retrieval guidance."
+    },
+    {
+      "label": "IRS Individual Online Account",
+      "url": "https://www.irs.gov/payments/online-account-for-individuals",
+      "use": "Secure account access and current account features."
+    },
+    {
+      "label": "IRS Tax Pro Account",
+      "url": "https://www.irs.gov/tax-professionals/tax-pro-account",
+      "use": "Current tax-professional authorization and account-management boundaries."
+    },
+    {
+      "label": "Identity theft information for tax professionals",
+      "url": "https://www.irs.gov/identity-theft-central/identity-theft-information-for-tax-professionals",
+      "use": "Client-data protection, breach response, multifactor authentication, and security-plan guidance."
+    }
+  ],
+  "boundaries": [
+    "No SSN, ITIN, EIN, IP PIN, password, access code, notice number, bank information, or document content.",
+    "No IRS sign-in, identity verification, account recovery, report, filing, or professional authorization is performed.",
+    "No network transfer; local save and download occur only after an explicit user action.",
+    "The current official IRS page and qualified review control."
+  ]
+}

@@ -147,10 +147,10 @@ function buildClientJourney(taxCase = {}) {
   const blockers = [];
   const warnings = [];
   const documents = Array.isArray(taxCase.documents) ? taxCase.documents : [];
-  if (!taxCase.email) blockers.push('Client email is missing.');
-  if (!taxCase.client_consent || taxCase.consent_status !== 'accepted') blockers.push('Required acknowledgments are missing or not recorded.');
-  if (documents.some((d) => d.ocr_required || (d.extraction_profile && d.extraction_profile.ocr_required))) warnings.push('One or more uploaded files may need OCR/manual document review.');
-  if (fit.signals.hasUrgent) blockers.push('Urgent/collection language detected. Escalate before selling ordinary software-style help.');
+  if (!taxCase.email) blockers.push('Your email address is missing.');
+  if (!taxCase.client_consent || taxCase.consent_status !== 'accepted') blockers.push('Required acknowledgments still need to be accepted.');
+  if (documents.some((d) => d.ocr_required || (d.extraction_profile && d.extraction_profile.ocr_required))) warnings.push('One or more uploaded files may need a closer document review.');
+  if (fit.signals.hasUrgent) blockers.push('The information may involve an urgent collection issue and should be reviewed before you respond or make a payment.');
   if (!taxCase.tax_years && (fit.signals.hasNotice || fit.signals.hasDebt || fit.signals.hasReturn)) warnings.push('Tax year is not clear.');
   const currentStep = taxCase.release_status === 'released_to_client' ? 9
     : taxCase.client_approval_status === 'approved' ? 8
@@ -167,8 +167,8 @@ function buildClientJourney(taxCase = {}) {
     next_questions: buildNextQuestions(taxCase),
     blockers,
     warnings,
-    client_message: blockers.length ? 'This case needs staff/professional attention before paid release.' : 'Continue uploads/checklist and request review when ready.',
-    release_guardrail: 'Final output is blocked until payment/client approval/professional/compliance gates pass where required.'
+    client_message: blockers.length ? 'This matter needs a closer review before completion.' : 'Continue adding information and request review when ready.',
+    release_guardrail: 'Final results are shared only after any required payment, customer approval, and professional review are complete.'
   };
 }
 

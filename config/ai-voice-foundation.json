@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "productId": "justice-tax-solutions",
+  "productVersion": "0.1.150",
+  "providerDirection": "OPENAI_PRIMARY",
+  "officialDocsRecheckedAt": "2026-08-05T18:20:00-04:00",
+  "officialDocs": [
+    "https://platform.openai.com/docs/api-reference/realtime",
+    "https://openai.com/index/introducing-gpt-realtime/"
+  ],
+  "apiMode": "MOCK_ONLY",
+  "reviewedModelAllowlist": [
+    "gpt-realtime"
+  ],
+  "defaultModel": "gpt-realtime",
+  "defaultVoice": "marin",
+  "serverControlledFeatureFlag": "AI_VOICE_FOUNDATION_ENABLED",
+  "testModeFlag": "AI_VOICE_TEST_MODE",
+  "killSwitchFlag": "AI_VOICE_KILL_SWITCH",
+  "publicMicrophoneVisible": false,
+  "productionSessionReachable": false,
+  "telephoneOrSipReachable": false,
+  "toolAllowlist": [],
+  "consequentialActionsEnabled": false,
+  "audioRecordingDefault": false,
+  "transcriptPersistenceDefault": false,
+  "limits": {
+    "maxSessionSeconds": 300,
+    "maxSessionsPerHour": 4,
+    "maxConcurrentSessions": 1,
+    "maxEstimatedUsdPerSession": 1.0
+  },
+  "capabilityStates": {
+    "development": "TEST_ONLY",
+    "test": "TEST_ONLY",
+    "staging": "CLOSED",
+    "limitedLive": "CLOSED",
+    "production": "CLOSED"
+  }
+}

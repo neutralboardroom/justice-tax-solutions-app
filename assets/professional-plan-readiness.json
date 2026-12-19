@@ -1,0 +1,132 @@
+{
+  "version": "0.1.147",
+  "status": "owner-approved-professional-pricing-provider-activation-pending",
+  "pricing_approved": true,
+  "checkout_enabled": false,
+  "subscriptions_enabled": false,
+  "inquiry_routing_enabled": false,
+  "paid_ranking_enabled": false,
+  "public_user_platform_price_cents": 0,
+  "approved_model": {
+    "individual_tax_professional": {
+      "monthly_cents": 1500,
+      "annual_cents": 15000,
+      "monthly_label": "$15/month",
+      "annual_label": "$150/year"
+    },
+    "firm_or_organization": {
+      "basis": "per-seat",
+      "monthly_base_per_seat_cents": 1500,
+      "annual_base_per_seat_cents": 15000,
+      "discounts": [
+        {
+          "min_seats": 2,
+          "max_seats": 4,
+          "discount_percent": 10
+        },
+        {
+          "min_seats": 5,
+          "max_seats": 9,
+          "discount_percent": 15
+        },
+        {
+          "min_seats": 10,
+          "max_seats": 24,
+          "discount_percent": 20
+        },
+        {
+          "min_seats": 25,
+          "max_seats": null,
+          "discount_percent": 25
+        }
+      ]
+    },
+    "individual_attorney": {
+      "monthly_cents": 1500,
+      "annual_cents": 15000,
+      "monthly_label": "$15/month",
+      "annual_label": "$150/year"
+    },
+    "firm": {
+      "basis": "per-seat",
+      "monthly_base_per_seat_cents": 1500,
+      "annual_base_per_seat_cents": 15000,
+      "discounts": [
+        {
+          "min_seats": 2,
+          "max_seats": 4,
+          "discount_percent": 10
+        },
+        {
+          "min_seats": 5,
+          "max_seats": 9,
+          "discount_percent": 15
+        },
+        {
+          "min_seats": 10,
+          "max_seats": 24,
+          "discount_percent": 20
+        },
+        {
+          "min_seats": 25,
+          "max_seats": null,
+          "discount_percent": 25
+        }
+      ]
+    }
+  },
+  "claimable_category_policy": {
+    "all_supported_categories_claimable": true,
+    "payment_required_to_claim_or_correct": false,
+    "automatic_publication": false,
+    "category_specific_credential_or_role_review": true,
+    "representation_rights_inferred_from_title": false
+  },
+  "principles": [
+    "Public-user platform access remains free",
+    "Supported self-service and AI-assisted tools remain free when safely enabled",
+    "Profile claims and corrections remain available without payment",
+    "Payment does not verify identity, authority, credentials, qualifications, PTIN status, enrollment, acceptance-agent status, or representation rights",
+    "Membership does not guarantee publication, views, inquiries, clients, ranking, revenue, or outcomes",
+    "Entitlements must be technically enforced before checkout activation",
+    "Stripe checkout remains closed until exact webhook, cancellation, refund, downgrade, failed-payment, receipt, and account-management evidence passes"
+  ],
+  "plan_families": [
+    {
+      "key": "individual-tax-professional",
+      "label": "Individual tax-professional membership",
+      "monthly_cents": 1500,
+      "annual_cents": 15000,
+      "status": "pricing-approved-checkout-closed",
+      "entitlements": [
+        "Verified account access after identity, authority, source, and category-specific credential or role review",
+        "Profile correction and enrichment",
+        "Firm or organization link management",
+        "Source-review history",
+        "Membership account management after provider activation"
+      ]
+    },
+    {
+      "key": "firm-or-organization",
+      "label": "Firm or organization membership",
+      "monthly_base_per_seat_cents": 1500,
+      "annual_base_per_seat_cents": 15000,
+      "status": "pricing-approved-checkout-closed",
+      "entitlements": [
+        "Multiple professional and office management",
+        "Role-based organization administration",
+        "Shared profile operations",
+        "Seat-based access with approved volume discounts"
+      ]
+    }
+  ],
+  "activation_requirements": [
+    "Stripe products and prices match the approved monthly, annual, and seat-discount schedule",
+    "Signed webhook and idempotency verification",
+    "Cancellation, refund, downgrade, seat-change, and failed-payment behavior",
+    "Receipt and account-management verification",
+    "Entitlement enforcement tests",
+    "Professional support and billing operations",
+    "Inquiry consent and routing approval"
+  ]
+}

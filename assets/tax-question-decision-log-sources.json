@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "version": "0.1.111",
+  "review_date": "2026-07-25",
+  "capability": "Tax Question & Decision Log",
+  "route": "/tax-question-decision-log.html",
+  "storage_key": "jts.taxQuestionDecisionLog.v1",
+  "user_problem": "Taxpayers often mix unresolved questions, assumptions, possible options, verified decisions, and next actions in one note, making review and follow-up harder.",
+  "implementation": {
+    "execution": "browser-only",
+    "network_transmission": false,
+    "document_upload": false,
+    "automatic_retention": false,
+    "persistent_storage": "explicit user-controlled localStorage only",
+    "maximum_entries": 6,
+    "outputs": [
+      "English text",
+      "Spanish text",
+      "JSON",
+      "print"
+    ]
+  },
+  "recorded_fields": [
+    "question",
+    "status",
+    "source basis",
+    "general source label",
+    "possible options",
+    "reviewer type",
+    "user-recorded decision",
+    "next action",
+    "general note"
+  ],
+  "safety_boundaries": [
+    "blocks common taxpayer, financial, access, notice, confirmation, reference, and case identifiers",
+    "does not answer the question or choose an option",
+    "does not verify a source, credential, date, calculation, option, or result",
+    "does not upload, transmit, contact, file, submit, pay, assign a professional, or create representation"
+  ],
+  "acceptance_tests": [
+    "normal English packet",
+    "Spanish packet",
+    "empty and sensitive input rejection",
+    "unresolved-question and decision separation",
+    "review flags",
+    "explicit device save/load/clear controls",
+    "text and JSON exports",
+    "print control",
+    "Action File merge",
+    "two-version comparison"
+  ]
+}

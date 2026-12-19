@@ -1,18 +1,18 @@
 const PATHS = [
   {
     key: 'personal-return-filing',
-    label: 'File a Personal Tax Return',
+    label: 'Prepare a Personal Tax Return',
     summaryTitle: 'Personal Filing Readiness Summary',
-    cta: 'Start a Personal Return',
+    cta: 'Start personal return preparation',
     publicCopy: 'Need to file now? Start your current-year or prior-year personal return with guided intake and review options.',
     includes: ['current-year federal return', 'prior-year personal return', 'W-2 income', '1099/self-employment/gig income', 'Schedule C questions', 'NYS/NYC return help where applicable', 'review before filing'],
     safeStatus: 'Filing intake and readiness checklist only until preparer/professional review, payment, and filing controls are configured.'
   },
   {
     key: 'business-return-filing',
-    label: 'File a Business Tax Return',
+    label: 'Prepare a Business Tax Return',
     summaryTitle: 'Business Filing Readiness Summary',
-    cta: 'Start a Business Return',
+    cta: 'Start business return preparation',
     publicCopy: 'Business owner, contractor, LLC, S corp, partnership, corporation, or gig worker? Start a guided business tax intake and see what documents and review level may be needed.',
     includes: ['Schedule C', 'single-member LLC', 'partnership', 'S corporation', 'C corporation', 'bookkeeping cleanup', 'payroll/sales-tax routing', 'business tax notices'],
     safeStatus: 'Business filing intake and routing only; complex business, payroll, sales-tax, or amended business return work requires appropriate professional review and operational readiness.'
@@ -379,7 +379,7 @@ function buildStaffQueueRecord(input = {}, existingAnalysis = {}, primarySummary
 
 function buildPublicStartMap() {
   return {
-    headline: 'File, fix, review, amend, and understand your taxes.',
+    headline: 'Prepare, fix, review, amend, and understand your taxes.',
     supporting_copy: [
       'Tax help for people and businesses who need more than software.',
       'File a new return, review past returns, or understand a tax notice.',
@@ -406,8 +406,8 @@ function buildUnifiedStartReadinessAudit() {
   return {
     version_name: 'Unified Start Flow + Prior-Return Review Marketing Prominence',
     acceptance_checks: [
-      { key: 'personal_return_prominent', label: 'File a Personal Tax Return is prominent', passed: true },
-      { key: 'business_return_prominent', label: 'File a Business Tax Return is prominent', passed: true },
+      { key: 'personal_return_prominent', label: 'Prepare a Personal Tax Return is prominent', passed: true },
+      { key: 'business_return_prominent', label: 'Prepare a Business Tax Return is prominent', passed: true },
       { key: 'past_return_review_prominent', label: 'Review Past Returns is especially prominent across homepage, navigation, start path, dashboard, pricing/help, FAQ, and marketing materials', passed: true },
       { key: 'truth_check_free', label: 'Free Tax Problem Truth Check remains free', passed: true },
       { key: 'no_surprise_payment_gate', label: 'No hidden payment gate before basic starting summary', passed: true },

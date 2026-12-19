@@ -1,0 +1,33 @@
+{
+  "version": "0.1.120",
+  "review_date": "2026-07-27",
+  "purpose": "Official and platform pathways supporting the browser-only tax-professional consultation organizer.",
+  "sources": [
+    {
+      "title": "IRS Taxpayer Advocate Service \u2014 preparing for contact",
+      "url": "https://www.taxpayeradvocate.irs.gov/get-help/",
+      "use": "General issue and records preparation context."
+    },
+    {
+      "title": "IRS Get Transcript",
+      "url": "https://www.irs.gov/individuals/get-transcript",
+      "use": "Official tax-record pathway."
+    },
+    {
+      "title": "IRS Notices and Letters",
+      "url": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter",
+      "use": "Official notice-identification and response context."
+    },
+    {
+      "title": "Justice Tax Solutions professional directory",
+      "url": "/tax-professionals.html",
+      "use": "Neutral public professional-search pathway."
+    }
+  ],
+  "limitations": [
+    "No upload or transmission.",
+    "The organizer does not provide advice, choose a professional, send an inquiry, calculate tax or deadlines, file, or create representation.",
+    "The packet includes an explicit schema and A1 deterministic-assistance label for local downstream use.",
+    "Optional browser storage may be unavailable; print and download remain available."
+  ]
+}

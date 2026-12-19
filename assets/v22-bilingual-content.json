@@ -1,0 +1,40 @@
+{
+  "schema": "jts.v22BilingualContent.v1",
+  "version": "0.1.142",
+  "sourceLocale": "en",
+  "routes": [
+    "/v22-control-plane.html",
+    "/es/v22-control-plane.html"
+  ],
+  "review": {
+    "state": "SOURCE_PARITY_AUTOMATED_PASS_HUMAN_HIGH_IMPACT_REVIEW_PENDING",
+    "reviewer": "NOT_ASSIGNED",
+    "reviewedAt": null
+  },
+  "strings": {
+    "status.kicker": {
+      "en": "Service control plane",
+      "es": "Plano de control del servicio"
+    },
+    "status.title": {
+      "en": "What is verified, what is closed, and what happens next.",
+      "es": "Qu\u00e9 est\u00e1 verificado, qu\u00e9 permanece cerrado y qu\u00e9 sigue."
+    },
+    "status.lead": {
+      "en": "Sensitive capabilities stay closed until exact authorization, staging, provider, privacy, recovery, and live-site evidence all pass.",
+      "es": "Las funciones sensibles permanecen cerradas hasta que pasen la autorizaci\u00f3n exacta, las pruebas, el proveedor, la privacidad, la recuperaci\u00f3n y la evidencia del sitio en vivo."
+    },
+    "status.loading": {
+      "en": "Loading verified control-plane records\u2026",
+      "es": "Cargando registros verificados del plano de control\u2026"
+    },
+    "status.ownerAction": {
+      "en": "One owner action",
+      "es": "Una acci\u00f3n del propietario"
+    },
+    "status.noLiveClaim": {
+      "en": "This source release does not claim staging or production deployment.",
+      "es": "Esta versi\u00f3n de c\u00f3digo no afirma despliegue en pruebas ni en producci\u00f3n."
+    }
+  }
+}

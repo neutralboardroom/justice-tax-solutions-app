@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { scanBuffer: runMalwareScan, scannerReadiness } = require('./malwareScanning');
 
 function boolEnv(name, env = process.env) {
   return String(env[name] || '').toLowerCase() === 'true';
@@ -322,24 +323,47 @@ function renderChecklistStatus(env = process.env) {
 }
 
 function buildSensitiveUploadPolicy(env = process.env) {
-  const liveMode = boolEnv('LIVE_PAYING_USERS_ENABLED', env);
-  const allowSensitiveUploads = boolEnv('ALLOW_SENSITIVE_DOCUMENT_UPLOADS', env);
-  const sampleUploadsAllowed = envValue('ALLOW_REDACTED_SAMPLE_UPLOADS', env) !== 'false';
+  const liveMode = boolEnv('LIVE_PAYING_USERS_ENABLED', env)
+    && boolEnv('ALLOW_LIVE_SENSITIVE_UPLOADS', env)
+    && boolEnv('ACCEPT_LIVE_SENSITIVE_DOCUMENTS', env);
+  const allowSensitiveUploads = boolEnv('ALLOW_SENSITIVE_DOCUMENT_UPLOADS', env)
+    || boolEnv('ALLOW_LIVE_SENSITIVE_UPLOADS', env);
+  const sampleUploadsAllowed = envValue('ALLOW_SAMPLE_UPLOADS', env) !== 'false'
+    && envValue('ALLOW_REDACTED_SAMPLE_UPLOADS', env) !== 'false';
   const storageProvider = currentStorageProvider(env);
   const storageStatus = storageAdapterStatus(env);
   const malwareProvider = currentMalwareProvider(env);
-  const databaseReady = hasRealValue('DATABASE_URL', env);
-  const encryptionReady = hasRealValue('DOCUMENT_ENCRYPTION_KEY', env) || hasRealValue('JWT_SECRET', env);
+  const malwareStatus = scannerReadiness(env);
+  const databaseReady = hasRealValue('DATABASE_URL', env)
+    && envValue('PERSISTENCE_ADAPTER', env).toLowerCase() === 'postgres'
+    && boolEnv('POSTGRES_ADAPTER_OPERATIONAL', env);
+  const encryptionReady = hasRealValue('DOCUMENT_ENCRYPTION_KEY', env);
   const privateStorageReady = storageProvider.liveUse && storageStatus.configured_for_private_live_storage;
-  const malwareReady = malwareProvider.liveUse || boolEnv('MALWARE_SCANNING_CONFIGURED', env);
+  const malwareReady = malwareStatus.configured;
+  const retentionApproved = boolEnv('RETENTION_POLICY_APPROVED', env) || boolEnv('DATA_RETENTION_POLICY_APPROVED', env);
+  const incidentApproved = boolEnv('INCIDENT_RESPONSE_APPROVED', env) || boolEnv('INCIDENT_RESPONSE_PLAN_APPROVED', env);
+  const approvedAiProviderReady = ['OPENAI', 'GEMINI', 'ANTHROPIC', 'XAI'].some((vendor) => {
+    const keyName = vendor === 'XAI' ? 'XAI_API_KEY' : `${vendor}_API_KEY`;
+    const geminiPaid = vendor !== 'GEMINI' || boolEnv('GEMINI_PAID_PROJECT_CONFIRMED', env);
+    return hasRealValue(keyName, env)
+      && boolEnv(`AI_PROVIDER_${vendor}_DOCUMENTS_APPROVED`, env)
+      && boolEnv(`AI_PROVIDER_${vendor}_COMMERCIAL_ACCOUNT_CONFIRMED`, env)
+      && boolEnv(`AI_PROVIDER_${vendor}_DATA_TERMS_APPROVED`, env)
+      && geminiPaid;
+  });
+  const documentIntelligenceReady = boolEnv('DOCUMENT_REDACTION_READY', env)
+    && boolEnv('DOCUMENT_PROFESSIONAL_REVIEW_READY', env)
+    && boolEnv('AI_DOCUMENT_ANALYSIS_READY', env)
+    && approvedAiProviderReady;
   const securityOpsReady = boolEnv('SECURITY_GO_LIVE_APPROVED', env)
     && boolEnv('WISP_APPROVED', env)
-    && boolEnv('DATA_RETENTION_POLICY_APPROVED', env)
-    && boolEnv('INCIDENT_RESPONSE_PLAN_APPROVED', env)
+    && retentionApproved
+    && incidentApproved
     && boolEnv('BACKUP_RESTORE_TESTED', env)
-    && (boolEnv('STAFF_MFA_REQUIRED', env) || boolEnv('MFA_REQUIRED', env))
-    && envValue('REQUIRE_STAFF_APPROVAL', env) !== 'false';
-  const acceptLiveSensitive = Boolean(liveMode && allowSensitiveUploads && databaseReady && encryptionReady && privateStorageReady && malwareReady && securityOpsReady);
+    && (boolEnv('STAFF_MFA_READY', env) || boolEnv('STAFF_MFA_REQUIRED', env) || boolEnv('MFA_REQUIRED', env))
+    && envValue('REQUIRE_STAFF_APPROVAL', env) !== 'false'
+    && boolEnv('OWNER_APPROVED_LIVE_DOCUMENT_INTELLIGENCE', env);
+  const acceptLiveSensitive = Boolean(liveMode && allowSensitiveUploads && databaseReady && encryptionReady && privateStorageReady && malwareReady && securityOpsReady && documentIntelligenceReady);
   return {
     live_mode_enabled: liveMode,
     sensitive_uploads_enabled: allowSensitiveUploads,
@@ -347,21 +371,27 @@ function buildSensitiveUploadPolicy(env = process.env) {
     private_storage_ready: privateStorageReady,
     malware_scanning_ready: malwareReady,
     security_operations_ready: securityOpsReady,
+    document_intelligence_ready: documentIntelligenceReady,
+    approved_ai_provider_ready: approvedAiProviderReady,
+    document_redaction_ready: boolEnv('DOCUMENT_REDACTION_READY', env),
+    document_professional_review_ready: boolEnv('DOCUMENT_PROFESSIONAL_REVIEW_READY', env),
+    ai_document_analysis_ready: boolEnv('AI_DOCUMENT_ANALYSIS_READY', env),
     wisp_approved: boolEnv('WISP_APPROVED', env),
-    retention_policy_approved: boolEnv('DATA_RETENTION_POLICY_APPROVED', env),
-    incident_response_approved: boolEnv('INCIDENT_RESPONSE_PLAN_APPROVED', env),
+    retention_policy_approved: retentionApproved,
+    incident_response_approved: incidentApproved,
     backup_restore_tested: boolEnv('BACKUP_RESTORE_TESTED', env),
     security_go_live_approved: boolEnv('SECURITY_GO_LIVE_APPROVED', env),
-    staff_mfa_or_equivalent_ready: boolEnv('STAFF_MFA_REQUIRED', env) || boolEnv('MFA_REQUIRED', env),
+    staff_mfa_or_equivalent_ready: boolEnv('STAFF_MFA_READY', env) || boolEnv('STAFF_MFA_REQUIRED', env) || boolEnv('MFA_REQUIRED', env),
     database_ready: databaseReady,
     encryption_ready: encryptionReady,
     current_storage_provider: storageProvider,
     current_malware_provider: malwareProvider,
     storage_adapter_status: storageStatus,
+    malware_scanner_status: malwareStatus,
     malware_quarantine_workflow: MALWARE_QUARANTINE_WORKFLOW,
     accept_live_sensitive_documents: acceptLiveSensitive,
-    policy: acceptLiveSensitive ? 'Live sensitive upload gates appear configured. Still run operating-procedure review before public launch.' : 'Sensitive taxpayer documents are blocked for public/live use. Redacted sample documents may be allowed only when the client acknowledges they are not uploading real sensitive documents.',
-    required_before_live_uploads: ['DATABASE_URL', 'DOCUMENT_ENCRYPTION_KEY', 'private object storage', 'malware scanning', 'staff access controls/MFA', 'approved WISP', 'retention/deletion policy', 'incident-response plan', 'backup/restore test', 'owner security go-live approval']
+    policy: acceptLiveSensitive ? 'Live sensitive upload gates are configured for a controlled owner-approved workflow. Continue to require human/professional review.' : 'Sensitive taxpayer documents are blocked for public/live use. Redacted sample documents may be allowed only when the client acknowledges they are not uploading real sensitive documents.',
+    required_before_live_uploads: ['Operational PostgreSQL adapter', 'DOCUMENT_ENCRYPTION_KEY', 'private object storage', 'real malware scanning', 'approved OCR path for image-only documents', 'redaction engine readiness', 'at least one approved paid/commercial AI provider', 'staff/professional review workflow', 'staff access controls/MFA', 'approved WISP', 'retention/deletion policy', 'incident-response plan', 'backup/restore test', 'owner document-intelligence approval']
   };
 }
 
@@ -399,26 +429,7 @@ function validateSensitiveUploadRequest(input = {}, bodyOrEnv = {}, maybeEnv = p
 }
 
 async function scanUploadBuffer(file, env = process.env) {
-  const provider = currentMalwareProvider(env);
-  const digest = crypto.createHash('sha256').update(file.buffer || Buffer.alloc(0)).digest('hex');
-  if (provider.liveUse) {
-    return {
-      ok: true,
-      status: 'scan_provider_configured_pending_or_clean',
-      provider: provider.key,
-      quarantine_status: 'pending_clean_result_before_staff_download',
-      sha256: digest,
-      rule: 'Production adapter placeholder. A real scanner should quarantine until the provider returns clean.'
-    };
-  }
-  return {
-    ok: false,
-    status: 'not_scanned',
-    provider: provider.key,
-    quarantine_status: 'blocked_for_live_use',
-    sha256: digest,
-    rule: 'No malware scanner configured. Live sensitive uploads should be blocked; redacted/sample files can be used only for demos.'
-  };
+  return runMalwareScan(file && file.buffer ? file.buffer : Buffer.alloc(0), file || {}, env);
 }
 
 function staffApprovalMfaStatus(store = null, env = process.env) {

@@ -1,0 +1,54 @@
+{
+  "version": "0.1.144",
+  "reviewed_on": "2026-08-05",
+  "new_individual_profiles": 8,
+  "new_organization_profiles": 0,
+  "new_firm_links": 8,
+  "currentness_rechecks": 0,
+  "publication_eligible": 8,
+  "duplicate_profiles_removed": 7,
+  "duplicate_relationships_removed": 7,
+  "net_directory_profile_change": 1,
+  "duplicate_candidates_rejected": 7,
+  "unsupported_candidates_rejected": 0,
+  "stale_candidates_rejected": 0,
+  "official_licensing_rows_rechecked": 0,
+  "official_licensing_data_supported_for_new_profiles": false,
+  "new_profile_slugs": [
+    "jordan-meagher",
+    "jenna-mahns",
+    "courtland-cory-van-deusen-v",
+    "sarah-hopkins",
+    "cheryl-jankowski",
+    "bill-allen",
+    "katie-mellon",
+    "kerry-roets"
+  ],
+  "removed_duplicate_slugs": [
+    "amanda-mooney",
+    "kelsey-weigel",
+    "kristin-re",
+    "megan-morris-smith",
+    "alexander-intihar",
+    "isabella-newman",
+    "emilie-wuerch"
+  ],
+  "retained_canonical_slugs": [
+    "amanda-l-mooney",
+    "kelsey-p-weigel",
+    "kristin-m-re",
+    "megan-e-morris-smith",
+    "alexander-r-intihar",
+    "isabella-f-newman",
+    "emilie-a-wuerch"
+  ],
+  "controls": [
+    "Current first-party individual professional page required.",
+    "Current first-party tax-service relevance required.",
+    "Semantic name deduplication ignores credentials, punctuation, diacritics, and middle initials.",
+    "Public firm address only; no residential or bulk-file address publishing.",
+    "No inference of participation, availability, ranking, or willingness to accept clients.",
+    "Profiles remain unclaimed and correction/removal capable.",
+    "Automatic publication, outreach, inquiries, payments, and central write-back remain inactive."
+  ]
+}

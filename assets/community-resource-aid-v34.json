@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "version": "1.2.0",
+  "packetId": "SJP-LMP-UNIVERSAL-ONE-STEP-2026-08-05-V34-COMMUNITY-RESOURCE-AID-PORTFOLIO-ALIGNMENT-UNIFIED-COMMUNITY-ENTRY",
+  "productId": "justice-tax-solutions",
+  "implementationMode": "PORTAL_LINK_AND_CONTEXT",
+  "relationship": "NETWORK_WIDE_PUBLIC_BENEFIT",
+  "legalPracticeArea": false,
+  "countedAmongTenLaunchAreas": false,
+  "freeNoAccountRequired": true,
+  "collectsBasicDiscoveryData": false,
+  "categories": [
+    {
+      "id": "shelter-housing",
+      "label": {
+        "en": "Shelter, homelessness, and housing",
+        "es": "Refugio, falta de vivienda y vivienda"
+      },
+      "description": {
+        "en": "Find shelter, homelessness outreach, housing counseling, rental help, and other housing starting points.",
+        "es": "Encuentre refugios, asistencia para personas sin hogar, orientación de vivienda y ayuda con el alquiler."
+      },
+      "sourceIds": [
+        "hud-find-shelter",
+        "211"
+      ]
+    },
+    {
+      "id": "food-basic-needs",
+      "label": {
+        "en": "Food and basic needs",
+        "es": "Alimentos y necesidades básicas"
+      },
+      "description": {
+        "en": "Find food programs, clothing, hygiene, utilities help, phone access, and other local basic-needs resources.",
+        "es": "Encuentre alimentos, ropa, higiene, ayuda con servicios públicos, teléfono y otras necesidades básicas."
+      },
+      "sourceIds": [
+        "211",
+        "usagov-benefits"
+      ]
+    },
+    {
+      "id": "benefits-health",
+      "label": {
+        "en": "Benefits, health coverage, and financial help",
+        "es": "Beneficios, cobertura de salud y ayuda financiera"
+      },
+      "description": {
+        "en": "Review government benefits, health coverage, disability, family, income, and financial-assistance information.",
+        "es": "Revise beneficios públicos, cobertura de salud, discapacidad, familia, ingresos y asistencia financiera."
+      },
+      "sourceIds": [
+        "usagov-benefits",
+        "usagov-benefit-finder"
+      ]
+    },
+    {
+      "id": "identification-transportation",
+      "label": {
+        "en": "Identification, records, and transportation",
+        "es": "Identificación, registros y transporte"
+      },
+      "description": {
+        "en": "Use local referral services to locate document replacement, transportation, and access-support programs.",
+        "es": "Use servicios de referencia para encontrar reemplazo de documentos, transporte y apoyo de acceso."
+      },
+      "sourceIds": [
+        "211"
+      ]
+    },
+    {
+      "id": "domestic-violence",
+      "label": {
+        "en": "Domestic violence and relationship abuse",
+        "es": "Violencia doméstica y abuso en relaciones"
+      },
+      "description": {
+        "en": "Use a safety-first path for intimate-partner abuse, family violence, coercive control, dating abuse, and related legal or practical needs.",
+        "es": "Use una ruta centrada en la seguridad para abuso de pareja, violencia familiar, control coercitivo y necesidades relacionadas."
+      },
+      "sourceIds": [
+        "national-domestic-violence-hotline",
+        "domestic-violence-aid"
+      ]
+    },
+    {
+      "id": "sexual-assault",
+      "label": {
+        "en": "Sexual assault and sexual violence",
+        "es": "Agresión sexual y violencia sexual"
+      },
+      "description": {
+        "en": "Reach confidential survivor support, local referrals, medical information, and legal-resource starting points.",
+        "es": "Obtenga apoyo confidencial, referencias locales e información médica y legal inicial."
+      },
+      "sourceIds": [
+        "rainn"
+      ]
+    },
+    {
+      "id": "stalking-harassment",
+      "label": {
+        "en": "Stalking, harassment, and technology-enabled abuse",
+        "es": "Acecho, acoso y abuso tecnológico"
+      },
+      "description": {
+        "en": "Find safety-planning information and victim-service pathways for stalking, monitoring, threats, harassment, and digital abuse.",
+        "es": "Encuentre planificación de seguridad y servicios para acecho, vigilancia, amenazas, acoso y abuso digital."
+      },
+      "sourceIds": [
+        "sparc"
+      ]
+    },
+    {
+      "id": "child-abuse-neglect",
+      "label": {
+        "en": "Child abuse or neglect",
+        "es": "Abuso o negligencia infantil"
+      },
+      "description": {
+        "en": "Reach confidential guidance about suspected child abuse, neglect, maltreatment, reporting options, and local child-welfare resources.",
+        "es": "Obtenga orientación confidencial sobre posible abuso, negligencia, opciones de denuncia y servicios de protección infantil."
+      },
+      "sourceIds": [
+        "childhelp"
+      ]
+    },
+    {
+      "id": "elder-disabled-adult-abuse",
+      "label": {
+        "en": "Elder or vulnerable-adult abuse",
+        "es": "Abuso de personas mayores o adultos vulnerables"
+      },
+      "description": {
+        "en": "Find help for physical, psychological, sexual, financial, neglect, abandonment, caregiver, or institutional abuse involving an older or vulnerable adult.",
+        "es": "Encuentre ayuda ante abuso físico, psicológico, sexual, financiero, negligencia o abandono."
+      },
+      "sourceIds": [
+        "elderjustice"
+      ]
+    },
+    {
+      "id": "substance-use-support",
+      "label": {
+        "en": "Drug, alcohol, and substance-use support",
+        "es": "Apoyo por uso de drogas, alcohol y otras sustancias"
+      },
+      "description": {
+        "en": "Find confidential treatment, recovery, prevention, harm-reduction, and family-support pathways for any substance or multiple-substance use.",
+        "es": "Encuentre tratamiento, recuperación, prevención, reducción de daños y apoyo familiar para cualquier sustancia."
+      },
+      "sourceIds": [
+        "samhsa-find-treatment",
+        "samhsa-national-helpline"
+      ]
+    },
+    {
+      "id": "overdose-poison-exposure",
+      "label": {
+        "en": "Overdose or poison exposure",
+        "es": "Sobredosis o exposición a venenos"
+      },
+      "description": {
+        "en": "Use emergency, overdose-reversal, and poison-exposure guidance when someone may have taken, inhaled, injected, or contacted a dangerous substance.",
+        "es": "Use orientación de emergencia, reversión de sobredosis y exposición a venenos."
+      },
+      "sourceIds": [
+        "poison-control",
+        "cdc-overdose-response"
+      ]
+    },
+    {
+      "id": "human-trafficking",
+      "label": {
+        "en": "Human, sex, labor, and child trafficking",
+        "es": "Trata humana, sexual, laboral e infantil"
+      },
+      "description": {
+        "en": "Reach confidential safety planning, service referrals, reporting options, and specialized support for possible trafficking or exploitation.",
+        "es": "Obtenga planificación de seguridad, referencias, opciones de denuncia y apoyo especializado."
+      },
+      "sourceIds": [
+        "human-trafficking-hotline"
+      ]
+    },
+    {
+      "id": "child-exploitation",
+      "label": {
+        "en": "Missing or exploited child",
+        "es": "Menor desaparecido o explotado"
+      },
+      "description": {
+        "en": "Use the specialized national pathway for a missing child, child sex trafficking, online enticement, sextortion, or other child sexual exploitation.",
+        "es": "Use la ruta nacional especializada para menores desaparecidos, trata infantil, captación en línea, sextorsión o explotación sexual."
+      },
+      "sourceIds": [
+        "ncmec"
+      ]
+    },
+    {
+      "id": "emotional-crisis-support",
+      "label": {
+        "en": "Mental health, emotional, and crisis support",
+        "es": "Salud mental, apoyo emocional y crisis"
+      },
+      "description": {
+        "en": "Reach free, confidential crisis support and find mental-health service starting points.",
+        "es": "Obtenga apoyo confidencial gratuito en crisis y puntos de partida para servicios de salud mental."
+      },
+      "sourceIds": [
+        "988",
+        "samhsa-national-helpline"
+      ]
+    },
+    {
+      "id": "disability-access",
+      "label": {
+        "en": "Disability, accessibility, and independent living",
+        "es": "Discapacidad, accesibilidad y vida independiente"
+      },
+      "description": {
+        "en": "Find disability benefits, accessibility, accommodations, assistive services, and independent-living resources.",
+        "es": "Encuentre beneficios, adaptaciones, servicios de apoyo y recursos para vida independiente."
+      },
+      "sourceIds": [
+        "disability-services"
+      ]
+    },
+    {
+      "id": "veterans-military",
+      "label": {
+        "en": "Veterans, service members, and military families",
+        "es": "Veteranos, militares y sus familias"
+      },
+      "description": {
+        "en": "Find veteran, military-family, benefits, crisis, housing, health, and legal-resource starting points.",
+        "es": "Encuentre recursos de salud, beneficios, crisis, vivienda y apoyo familiar."
+      },
+      "sourceIds": [
+        "veterans"
+      ]
+    },
+    {
+      "id": "immigration-refugee",
+      "label": {
+        "en": "Immigration, refugee, and newcomer support",
+        "es": "Apoyo para inmigrantes, refugiados y recién llegados"
+      },
+      "description": {
+        "en": "Use Immigration Oasis and trusted public resources for immigration information, language access, newcomer services, and legal referrals.",
+        "es": "Use Immigration Oasis y recursos públicos confiables para información, acceso lingüístico y referencias legales."
+      },
+      "sourceIds": [
+        "immigration-oasis"
+      ]
+    },
+    {
+      "id": "lgbtq-support",
+      "label": {
+        "en": "LGBTQ+ support and safety",
+        "es": "Apoyo y seguridad LGBTQ+"
+      },
+      "description": {
+        "en": "Find affirming crisis, housing, health, youth, family, and victim-service starting points.",
+        "es": "Encuentre puntos de partida afirmativos para crisis, vivienda, salud, jóvenes, familia y servicios a víctimas."
+      },
+      "sourceIds": [
+        "988",
+        "211"
+      ]
+    },
+    {
+      "id": "disaster-recovery",
+      "label": {
+        "en": "Disaster and emergency recovery",
+        "es": "Desastres y recuperación de emergencias"
+      },
+      "description": {
+        "en": "Find official disaster assistance, temporary housing, food, health, unemployment, and recovery resources.",
+        "es": "Encuentre asistencia oficial, vivienda temporal, alimentos, salud, desempleo y recuperación."
+      },
+      "sourceIds": [
+        "disaster-assistance"
+      ]
+    },
+    {
+      "id": "reentry-community",
+      "label": {
+        "en": "Reentry and community stabilization",
+        "es": "Reintegración y estabilidad comunitaria"
+      },
+      "description": {
+        "en": "Find local help with housing, identification, work, benefits, treatment, supervision requirements, and legal barriers after incarceration.",
+        "es": "Encuentre ayuda local con vivienda, identificación, trabajo, beneficios, tratamiento y barreras legales después del encarcelamiento."
+      },
+      "sourceIds": [
+        "211"
+      ]
+    },
+    {
+      "id": "legal-help",
+      "label": {
+        "en": "Legal starting help",
+        "es": "Ayuda legal inicial"
+      },
+      "description": {
+        "en": "Use Smarter Justice to choose among ten equal legal and tax practice areas or locate a professional profile.",
+        "es": "Use Smarter Justice para elegir un área legal o tributaria o encontrar un perfil profesional."
+      },
+      "sourceIds": []
+    },
+    {
+      "id": "help-someone-else",
+      "label": {
+        "en": "Help for another person",
+        "es": "Ayudar a otra persona"
+      },
+      "description": {
+        "en": "Build a short, printable next-step list to share without entering the person’s private facts.",
+        "es": "Prepare una lista breve e imprimible de próximos pasos sin ingresar datos privados."
+      },
+      "sourceIds": []
+    }
+  ],
+  "sourceLedger": [
+    {
+      "id": "211",
+      "label": "Call or search 211",
+      "url": "https://www.211.org/",
+      "organization": "United Way 211",
+      "scope": "Local housing, food, health, transportation, utilities, reentry, and other community referrals",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "hud-find-shelter",
+      "label": "HUD Find Shelter",
+      "url": "https://www.hud.gov/FindShelter",
+      "organization": "U.S. Department of Housing and Urban Development",
+      "scope": "Shelter, food pantries, health clinics, clothing, and homelessness assistance",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "usagov-benefits",
+      "label": "Government benefits",
+      "url": "https://www.usa.gov/benefits",
+      "organization": "USAGov",
+      "scope": "Food, housing, health care, utilities, Social Security, welfare, disability, and financial assistance",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "usagov-benefit-finder",
+      "label": "Benefit finder",
+      "url": "https://www.usa.gov/benefit-finder",
+      "organization": "USAGov",
+      "scope": "Customized government-benefit starting points by life event and category",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "domestic-violence-aid",
+      "label": "Domestic Violence Aid",
+      "url": "https://domesticviolenceaid.com/",
+      "organization": "Domestic Violence Aid",
+      "scope": "Safety-first domestic-violence information, legal navigation, and community support pathways",
+      "officialOrPrimary": true,
+      "verificationState": "PORTFOLIO_CONTROLLED_DESTINATION_RECHECK_LIVE_STATE_BEFORE_PUBLICATION",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "national-domestic-violence-hotline",
+      "label": "National Domestic Violence Hotline",
+      "url": "https://www.thehotline.org/",
+      "organization": "National Domestic Violence Hotline",
+      "scope": "Free, confidential domestic-violence support, safety planning, and local service referrals",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "rainn",
+      "label": "RAINN sexual-assault support",
+      "url": "https://rainn.org/help-and-healing/hotline/",
+      "organization": "RAINN",
+      "scope": "Confidential sexual-assault support and local medical, legal, and service referrals",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "sparc",
+      "label": "Stalking safety resources",
+      "url": "https://www.stalkingawareness.org/what-to-do-if-you-are-being-stalked/",
+      "organization": "Stalking Prevention, Awareness & Resource Center",
+      "scope": "Stalking education, documentation, safety, and victim-service starting points",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "childhelp",
+      "label": "Childhelp National Child Abuse Hotline",
+      "url": "https://childhelphotline.org/",
+      "organization": "Childhelp",
+      "scope": "Confidential guidance and support for people affected by or concerned about child abuse or neglect",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "elderjustice",
+      "label": "Elder Justice help and reporting",
+      "url": "https://www.justice.gov/elderjustice/find-help-or-report-abuse",
+      "organization": "U.S. Department of Justice Elder Justice Initiative",
+      "scope": "Help, reporting, and local-resource pathways for elder abuse, neglect, and financial exploitation",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "samhsa-find-treatment",
+      "label": "Find substance-use treatment",
+      "url": "https://findtreatment.gov/locator",
+      "organization": "SAMHSA",
+      "scope": "Confidential and anonymous locator for mental health and substance-use treatment facilities and related care",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "samhsa-national-helpline",
+      "label": "SAMHSA helplines",
+      "url": "https://www.samhsa.gov/find-help/helplines",
+      "organization": "SAMHSA",
+      "scope": "Treatment referral and information for mental health and substance-use disorders, prevention, and recovery",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "poison-control",
+      "label": "Poison Control",
+      "url": "https://www.poison.org/",
+      "organization": "Poison Control",
+      "scope": "Free, confidential, 24/7 expert help for possible poison, medication, chemical, or drug exposure in the United States",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "cdc-overdose-response",
+      "label": "Overdose response and naloxone",
+      "url": "https://www.cdc.gov/stop-overdose/response/index.html",
+      "organization": "Centers for Disease Control and Prevention",
+      "scope": "Public guidance for recognizing and responding to a suspected overdose, including naloxone",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "human-trafficking-hotline",
+      "label": "National Human Trafficking Hotline",
+      "url": "https://humantraffickinghotline.org/en/get-help",
+      "organization": "National Human Trafficking Hotline",
+      "scope": "Confidential help, safety planning, service referrals, and reporting options for sex and labor trafficking, including child sex trafficking",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "ncmec",
+      "label": "Missing or exploited child help",
+      "url": "https://us.missingkids.org/gethelpnow",
+      "organization": "National Center for Missing & Exploited Children",
+      "scope": "24/7 help for missing children, child sex trafficking, and child sexual exploitation reports and recovery support",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "988",
+      "label": "Call, text, or chat 988",
+      "url": "https://988lifeline.org/",
+      "organization": "988 Suicide & Crisis Lifeline",
+      "scope": "Free confidential emotional and crisis support",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "disability-services",
+      "label": "Government disability services",
+      "url": "https://www.usa.gov/disability-services",
+      "organization": "USAGov",
+      "scope": "Government disability benefits, health, employment, housing, and accessibility starting points",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "veterans",
+      "label": "Veterans resources",
+      "url": "https://www.va.gov/resources/",
+      "organization": "U.S. Department of Veterans Affairs",
+      "scope": "Veteran health, benefits, housing, crisis, caregiver, and family resources",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "immigration-oasis",
+      "label": "Immigration Oasis",
+      "url": "https://immigrationoasis.com/",
+      "organization": "Immigration Oasis",
+      "scope": "Immigration information, preparation, and professional-referral starting points",
+      "officialOrPrimary": true,
+      "verificationState": "PORTFOLIO_CONTROLLED_DESTINATION_RECHECK_LIVE_STATE_BEFORE_PUBLICATION",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "disaster-assistance",
+      "label": "DisasterAssistance.gov",
+      "url": "https://www.disasterassistance.gov/",
+      "organization": "U.S. Government",
+      "scope": "Official disaster assistance and recovery starting points",
+      "officialOrPrimary": true,
+      "verificationState": "CURRENT_OFFICIAL_OR_PRIMARY_URL_RECHECKED_2026-08-05",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "smarter-justice-portals",
+      "label": "Browse legal practice areas",
+      "url": "/portals.html",
+      "organization": "Smarter Justice",
+      "scope": "Ten equal legal and tax launch areas",
+      "officialOrPrimary": true,
+      "verificationState": "LOCAL_ROUTE_VALIDATE_IN_EXACT_PRODUCT",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    },
+    {
+      "id": "smarter-justice-professionals",
+      "label": "Find a professional profile",
+      "url": "/professionals.html",
+      "organization": "Smarter Justice",
+      "scope": "Professional profile discovery and claim pathways",
+      "officialOrPrimary": true,
+      "verificationState": "LOCAL_ROUTE_VALIDATE_IN_EXACT_PRODUCT",
+      "lastVerifiedAt": "2026-08-05T23:08:00-04:00"
+    }
+  ],
+  "safetyModel": {
+    "genericSelectionsOnly": true,
+    "noNarrativeInput": true,
+    "noLocationInput": true,
+    "noCaseCreation": true,
+    "immediateDanger": "CALL_911",
+    "monitoredDeviceWarning": true,
+    "domesticViolenceQuickExit": true,
+    "traffickingDigitalSafetyNotice": true,
+    "childExploitationSeparatePath": true,
+    "drugScope": "ALL_SUBSTANCES_WITHOUT_STIGMA",
+    "specializedSitesRemainIndependent": true
+  },
+  "drugAndSubstancePolicy": {
+    "allSubstanceTypesCovered": true,
+    "treatmentRecoveryPreventionHarmReductionFamilySupport": true,
+    "overdoseNaloxonePoisonExposure": true,
+    "stigmatizingLanguageForbidden": true,
+    "drugTestingScreeningOrDrugCheckServiceIncluded": false
+  },
+  "requiredLanguages": [
+    "en",
+    "es"
+  ],
+  "sourceReviewDate": "2026-08-05"
+}

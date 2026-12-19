@@ -1,0 +1,23 @@
+{
+  "version": "0.1.104",
+  "review_date": "2026-07-22",
+  "scope": "Official IRS recordkeeping, transcript, filing, and identity-protection resources used only as public links. The planner does not retrieve records.",
+  "sources": [
+    {
+      "label": "Get transcripts and tax records",
+      "url": "https://www.irs.gov/individuals/get-transcript"
+    },
+    {
+      "label": "Individual filing information",
+      "url": "https://www.irs.gov/filing/individuals/filing-information"
+    },
+    {
+      "label": "Business recordkeeping",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping"
+    },
+    {
+      "label": "Identity protection",
+      "url": "https://www.irs.gov/identity-theft-fraud-scams/identity-protection"
+    }
+  ]
+}

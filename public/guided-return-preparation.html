@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Prepare Your 2025 Federal Return Step by Step | Justice Tax Solutions</title>
+  <meta name="description" content="Continue from your starting tax plan into a one-question-at-a-time 2025 federal return preparation experience with clear calculations, customer verification, a downloadable review draft, and optional professional review."/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <script>try{if(new URL(location.href).searchParams.get('language')==='es'||localStorage.getItem('jts_language')==='es')document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('jts-es'))}catch(e){}</script>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0C5C78"></head>
+<body data-public-page="true" data-guided-return-preparation-page="true">
+<header class="header" data-uniform-public-header="true"><nav class="nav"><a class="logo" href="/"><img alt="" aria-hidden="true" src="/brand-mark.svg"/><span>Justice Tax<small>Solutions</small></span></a><div class="navlinks"></div></nav></header>
+<main class="section" id="main-content">
+  <section class="card wide return-prep-intro" id="return-prep-empty">
+    <div data-lang-panel="en">
+      <p class="kicker">Guided return preparation</p>
+      <h1>Begin with your tax story. Then prepare the return one clear question at a time.</h1>
+      <p class="lead">This first guided service covers a 2025 federal personal return with W-2 wages, interest, common filing statuses, the standard deduction, common dependents and child credits, childcare, and common education-credit questions.</p>
+      <div class="guided-trust-row"><span>Current software cost: $0</span><span>Save and return</span><span>No guessing required</span><span>Optional human review</span></div>
+      <div class="notice warning"><strong>Secure build mode:</strong> This preview does not accept real taxpayer information yet. Use fictional or sample information while exploring it. Do not enter a real Social Security number, bank number, identity PIN, or other highly sensitive identifier.</div>
+      <div class="actions"><a class="button" href="/guided-tax-journey.html">Start with the guided tax questions</a><a class="button secondary" href="/human-only-tax-help.html">Talk with a person instead</a></div>
+    </div>
+    <div data-lang-panel="es">
+      <p class="kicker">Preparación guiada de la declaración</p>
+      <h1>Comience con su situación tributaria. Luego prepare la declaración una pregunta clara a la vez.</h1>
+      <p class="lead">Este primer servicio guiado cubre una declaración federal personal de 2025 con salarios W-2, intereses, estados civiles tributarios comunes, la deducción estándar, dependientes y créditos comunes, cuidado de dependientes y preguntas comunes sobre educación.</p>
+      <div class="guided-trust-row"><span>Costo actual del programa: $0</span><span>Guarde y regrese</span><span>No tiene que adivinar</span><span>Revisión humana opcional</span></div>
+      <div class="notice warning"><strong>Modo seguro de desarrollo:</strong> Esta vista previa todavía no acepta información real del contribuyente. Use información ficticia o de muestra mientras la explora. No ingrese un Seguro Social real, número bancario, PIN de identidad ni otro identificador muy sensible.</div>
+      <div class="actions"><a class="button" href="/guided-tax-journey.html?language=es">Comenzar con las preguntas guiadas</a><a class="button secondary" href="/human-only-tax-help.html?language=es">Hablar con una persona</a></div>
+    </div>
+  </section>
+
+  <section class="return-prep-shell hidden" id="return-prep-shell" aria-labelledby="return-prep-question-heading">
+    <div class="return-prep-main">
+      <section class="card return-prep-progress-card">
+        <div class="guided-progress-copy"><strong id="return-prep-section">Confirm this return</strong><span id="return-prep-progress">Your next question is ready.</span></div>
+        <div class="guided-progress-track" aria-hidden="true"><span id="return-prep-progress-fill"></span></div>
+        <p class="small" id="return-prep-progress-note">We may add or skip questions as your answers change.</p>
+      </section>
+
+      <section class="card return-prep-question-card" id="return-prep-question-card">
+        <div class="return-prep-badges"><span class="status-badge" id="return-prep-cost">Current cost: $0</span><span class="status-badge" id="return-prep-status">Draft — not filed</span></div>
+        <h2 id="return-prep-question-heading">Loading your next question…</h2>
+        <p id="return-prep-question-hint"></p>
+        <div class="guided-uncertainty-reminder" id="return-prep-uncertainty-reminder" role="note"><strong>It is okay not to know yet.</strong> Do not guess. We will save the question for follow-up and never treat it as “No.”</div>
+        <form id="return-prep-answer-form">
+          <div id="return-prep-answer-control"></div>
+          <fieldset class="guided-uncertainty-panel hidden" id="return-prep-uncertainty-panel">
+            <legend id="return-prep-uncertainty-legend">What would help?</legend>
+            <div id="return-prep-uncertainty-options">
+              <label class="guided-uncertainty-reason"><input type="radio" name="return_uncertainty_reason" value="unsure_general" checked/><span>Save this for follow-up</span></label>
+              <label class="guided-uncertainty-reason"><input type="radio" name="return_uncertainty_reason" value="need_explanation"/><span>I need an explanation</span></label>
+              <label class="guided-uncertainty-reason"><input type="radio" name="return_uncertainty_reason" value="need_document"/><span>I need to find a document or record</span></label>
+              <label class="guided-uncertainty-reason"><input type="radio" name="return_uncertainty_reason" value="answer_later"/><span>Ask me again later</span></label>
+              <label class="guided-uncertainty-reason"><input type="radio" name="return_uncertainty_reason" value="human_help"/><span>I need help from a person</span></label>
+            </div>
+          </fieldset>
+          <div class="return-prep-help-row"><button class="text-button" type="button" id="return-prep-why">Why are you asking this?</button><a href="/human-only-tax-help.html" id="return-prep-human-link">Talk with a person instead</a></div>
+          <div class="guided-help-box hidden" id="return-prep-help" role="status" aria-live="polite"></div>
+          <div class="output" id="return-prep-output" role="status" aria-live="polite"></div>
+          <div class="guided-actions"><button class="secondary" type="button" id="return-prep-back">Back</button><button type="submit" id="return-prep-continue">Continue</button></div>
+        </form>
+      </section>
+
+      <section class="card hidden" id="return-prep-review-card">
+        <p class="kicker">Review before any next step</p>
+        <h2>Your 2025 federal review draft is ready.</h2>
+        <p>This is a preparation and verification summary. It is not signed, filed, submitted, accepted, or approved by a tax agency.</p>
+        <div class="return-prep-review-grid" id="return-prep-review-grid"></div>
+        <section class="return-prep-blockers" aria-labelledby="return-prep-blockers-heading"><h2 id="return-prep-blockers-heading">Items to confirm or resolve</h2><div id="return-prep-blockers"></div></section>
+        <div class="actions return-prep-download-actions">
+          <button type="button" id="return-prep-download-review">Download my review draft</button>
+          <button class="secondary hidden" type="button" id="return-prep-download-official">Download controlled Form 1040 sample</button>
+          <button class="secondary hidden" type="button" id="return-prep-download-schedule-eic">Download controlled Schedule EIC sample</button>
+          <button class="secondary hidden" type="button" id="return-prep-download-schedule-8812">Download controlled Schedule 8812 sample</button>
+          <button class="secondary" type="button" id="return-prep-request-review">Ask about optional professional review</button>
+          <a class="button secondary" href="/human-only-tax-help.html">Talk with a person</a>
+        </div>
+        <div class="output" id="return-prep-review-output" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <aside class="return-prep-side" id="return-prep-side" aria-label="Return calculation so far">
+      <section class="card"><p class="kicker" id="return-prep-calculation-heading">Calculation so far</p><div id="return-prep-calculation"><p id="return-prep-calculation-empty">We will show the calculation as you answer.</p></div></section>
+      <section class="card"><h2 id="return-prep-safeguards-heading">Your safeguards</h2><ul class="checklist" id="return-prep-safeguards"><li>One question at a time</li><li>Unknown answers stay unresolved</li><li>No automatic filing</li><li>Your free work stays saved</li><li>Optional human review</li></ul></section>
+      <section class="card"><h2 id="return-prep-coverage-heading">Current coverage</h2><p id="return-prep-coverage-copy">2025 federal guided service. State and local preparation is added as each jurisdiction becomes available for customer use.</p></section>
+    </aside>
+  </section>
+</main>
+<footer class="footer"><div class="footer-inner"><p>Justice Tax Solutions is independent and is not the IRS, a state or local tax agency, or a law firm.</p><p><a href="/privacy.html">Privacy</a> · <a href="/security.html">Security</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/contact.html">Contact</a></p></div></footer>
+<script src="/app.js"></script>
+<script src="/guided-return-preparation.js"></script>
+</body>
+</html>

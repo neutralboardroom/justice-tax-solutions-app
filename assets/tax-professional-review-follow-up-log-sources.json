@@ -1,0 +1,26 @@
+{
+  "version": "0.1.120",
+  "review_date": "2026-07-27",
+  "capability": "Tax Professional Review & Follow-Up Log",
+  "route": "/tax-professional-review-follow-up-log.html",
+  "jurisdiction_state": "national general information; not localized advice",
+  "sources": [
+    {
+      "title": "IRS — Taxpayer Advocate Service: getting help",
+      "url": "https://www.taxpayeradvocate.irs.gov/get-help/",
+      "supported_use": "General preparation and follow-up context; not a substitute for the taxpayer's actual professional or agency communication.",
+      "review_trigger": "Review when the official help pathway or contact-preparation guidance materially changes."
+    },
+    {
+      "title": "IRS — Get your tax records and transcripts",
+      "url": "https://www.irs.gov/individuals/get-transcript",
+      "supported_use": "Official record-source context for user-entered follow-up items.",
+      "review_trigger": "Review when transcript access methods or official warnings materially change."
+    }
+  ],
+  "limitations": [
+    "The tool does not record a meeting or confirm professional advice.",
+    "The tool does not calculate tax or deadlines, contact anyone, file, pay, route an inquiry, or create representation.",
+    "All entries and dates are user-entered unless copied as general labels from the imported consultation packet."
+  ]
+}

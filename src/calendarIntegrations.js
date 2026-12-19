@@ -2,8 +2,8 @@ const crypto = require('crypto');
 
 const CALENDAR_INTEGRATION_POLICY = {
   positioning: 'Justice Tax Solutions should support live online and phone/in-person professional sessions without forcing every professional to abandon their existing calendar workflow.',
-  firstBuildApproach: 'Provider-agnostic scheduling layer with manual staff-entered links first; API integrations can be added later for Google Calendar, Calendly, Outlook/Microsoft 365, Teams, Zoom, and other scheduling tools.',
-  manualFallback: 'During pilot, staff can paste a Calendly booking page, Google Meet link, Zoom link, Microsoft Teams link, phone-call instructions, or in-person location into the professional-session request.',
+  firstBuildApproach: 'Customers can request an appointment method and receive confirmed booking details when professional help is available.',
+  manualFallback: 'Appointment details may be confirmed by an approved booking link, video meeting link, phone instructions, or an in-person location where available.',
   privacyRule: 'Do not expose private professional calendar details to customers. Customers should see only available booking options, confirmed appointment details, meeting method, meeting link when confirmed, and reschedule/cancel instructions.',
   complianceRule: 'Do not claim real-time availability, calendar sync, automatic meeting generation, or reminders unless the integration is actually configured and tested.'
 };
@@ -139,6 +139,11 @@ function buildCalendarIntegrationGuide() {
   };
   return {
     policy: CALENDAR_INTEGRATION_POLICY,
+    customerMethods: [
+      { label: 'Online video appointment', description: 'Receive a confirmed meeting link and appointment time.' },
+      { label: 'Phone appointment', description: 'Receive clear instructions about who will call and when.' },
+      { label: 'In-person appointment where available', description: 'Availability depends on location and the qualified professional assigned.' }
+    ],
     providers: CALENDAR_PROVIDERS,
     statuses: SCHEDULING_STATUSES,
     environmentPlaceholders: ENVIRONMENT_PLACEHOLDERS,

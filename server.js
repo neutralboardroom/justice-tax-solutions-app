@@ -1,16 +1,23 @@
 require('dotenv').config();
+if(process.env.RENDER==='true') process.env.NODE_ENV='production';
+const hosted=process.env.NODE_ENV==='production';
+const configuredKey=process.env.JWT_SECRET||process.env.SESSION_SECRET||'';
+const keyReady=configuredKey.length>=32&&!configuredKey.includes('dev-change-me');
+if(hosted&&!keyReady)process.env.JWT_SECRET=require('node:crypto').randomBytes(48).toString('hex');
 
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const multer = require('multer');
+const { UPLOAD_LIMITS, uploadErrorPayload, isMultipartRequest } = require('./src/uploadSafety');
 const QRCode = require('qrcode');
 const PDFDocument = require('pdfkit');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const Stripe = require('stripe');
+const { Webhook: SvixWebhook } = require('svix');
 const cookieParser = require('cookie-parser');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -21,17 +28,44 @@ const { VERSION: INDIVIDUAL_ENGINE_VERSION, QUESTIONS: INDIVIDUAL_TAX_QUESTIONS,
 const { VERSION: SIMPLE_1040_VERSION, SOURCE: SIMPLE_1040_SOURCE, PILOT_POLICY: SIMPLE_1040_POLICY, INTERVIEW_QUESTIONS: SIMPLE_1040_QUESTIONS, buildFieldMapReport: buildSimple1040FieldMapReport, buildInterviewState: buildSimple1040InterviewState, buildCompletionPlan: buildSimple1040CompletionPlan, createDraftPdfBuffer: createSimple1040DraftPdfBuffer, buildReadiness: buildSimple1040Readiness } = require('./src/form1040SimpleW2');
 const { VERSION: CREDITS_DEPENDENTS_VERSION, SOURCES: CREDITS_DEPENDENTS_SOURCES, FORM_POLICIES: CREDITS_DEPENDENTS_POLICIES, ROUTING_QUESTIONS: CREDITS_DEPENDENTS_QUESTIONS, buildLibrary: buildCreditsDependentsLibrary, recommendForms: recommendCreditsDependentsForms, organizer: buildCreditsDependentsOrganizer, buildEicCompletionPlan, eicFieldMapReport, createEicDraftPdfBuffer, build8880CompletionPlan, form8880FieldMapReport, create8880DraftPdfBuffer, calculate8880, readiness: buildCreditsDependentsReadiness } = require('./src/creditsDependentsFormEngine');
 const { VERSION: OPERATIONAL_GATE_VERSION, EXTERNAL_CONTROLS, mappingSummary: buildSemanticMappingSummary, sampleQaSummary: buildSampleQaSummary, normalizeEvidence: normalizeOperationalEvidence, evaluateOperationalLaunch } = require('./src/productionOperationalGate');
+const { VERSION: OFFICIAL_IRS_WORKSPACE_VERSION, buildCatalog: buildOfficialIrsCatalog, buildGuidedSchema: buildOfficialIrsGuidedSchema, validateAnswers: validateOfficialIrsAnswers, createOfficialDraftPdfBuffer: createOfficialIrsDraftPdfBuffer, buildSafeSampleAnswers: buildOfficialIrsSafeSampleAnswers, buildControlledPaidPilotGate: buildOfficialIrsPaidPilotGate, buildReadinessMatrix: buildComprehensiveOfficialIrsReadinessMatrix } = require('./src/officialIrsFormWorkspace');
+const mfa = require('./src/mfa');
+const transactionalEmail = require('./src/transactionalEmail');
+const privacyAssurance = require('./src/privacyAssurance');
+const operationalPolicies = require('./src/operationalPolicies');
+const commercialTerms = require('./src/commercialTerms');
+const professionalMembershipPricing = require('./src/professionalMembershipPricing');
+const { buildStartHere: buildV24StartHere } = require('./src/v24StartHere');
+const taxCalculationEngine = require('./src/taxCalculationEngine');
+const xfaCompatibility = require('./src/xfaCompatibility');
+const { VERSION: FREE_SERVICE_VERSION, buildFreeServiceModel, evaluateFreeEligibility, newYorkReadinessCatalog } = require('./src/freeServiceModel');
+const { VERSION: NATIONWIDE_FREEMIUM_VERSION, buildNationwideFreemiumModel, comparisonSnapshot, stateCoverage, evaluateNationwideJurisdiction } = require('./src/nationwideFreemium');
+const guidedJourney = require('./src/guidedJourney');
+const guidedReturnPreparation = require('./src/guidedReturnPreparation');
+const guidedExpansionLedger = require('./src/guidedExpansionLedger');
+const { dependencyEvidenceSummary, dependencySbom } = require('./src/dependencyProvenance');
+const professionalDirectory = require('./src/professionalDirectory');
+const professionalProfileOperations = require('./src/professionalProfileOperations');
+const { buildV20LiveReadiness, publicV20Readiness } = require('./src/v20LivePortfolio');
+const { buildV22ControlPlane, publicV22ControlPlane } = require('./src/v22ControlPlane');
+const { buildActivationReadiness, publicActivationReadiness } = require('./src/v22ActivationReadiness');
+
 
 const store = require('./src/storage');
 const { STARTING_PATHS, FEDERAL_MVP_FORMS, NY_MVP_FORMS, NYC_MVP_WORKFLOWS, analyzeCase } = require('./src/taxRules');
-const { configuredVendors, runAiSummary } = require('./src/aiVendors');
+const { configuredVendors, runAiSummary, runGuidedQuestionHelp, aiDocumentReadiness } = require('./src/aiVendors');
 const { TAX_FORM_CATALOG, catalogSummary, workflowCoverage, ioReferenceAuditForTaxBuild } = require('./src/taxCatalog');
 const { REVIEW_ROLES, REVIEW_TIERS, buildReviewPlan, professionalPublicView } = require('./src/proReview');
 const { ROLE_PERMISSIONS, hasPermission, publicPermissions } = require('./src/permissions');
+const { INTERNAL_HTML_PAGES, htmlAccessLevel, isNoindexHtmlPath, isInternalApiPath, buildAllowedOrigins, corsOriginCallback, normalizeOrigin, adminTokenFromHeader, hasAdminTokenQuery } = require('./src/accessPolicy');
 const { PREPARER_COMPLIANCE_REQUIREMENTS, checklistForCase, professionalComplianceScore, releaseGateStatus } = require('./src/compliance');
 const { COMPETITOR_MAP, WORKFLOW_PATTERNS, FEATURE_INSPIRATION_LEDGER, competitorSummary } = require('./src/competitorIntel');
 const { TAX_DOCUMENT_TYPES, FIELD_FILL_TARGETS, classifyDocument, buildFieldFillPlan, workpaperBinderForCase } = require('./src/documentIntelligence');
-const { buildDocumentExtractionProfile, buildVerificationQueue } = require('./src/documentExtraction');
+const { buildVerificationQueue } = require('./src/documentExtraction');
+const { validateDocumentFile } = require('./src/documentValidation');
+const { verifyScannerCallback } = require('./src/malwareScanning');
+const { documentPipelineReadiness, ingestUploadedDocument, resumeDocumentProcessing, analysisForReview, reviewDocumentAnalysis, releaseCustomerSummary, customerSummary, safeDocumentSummary } = require('./src/documentPipeline');
+const privateObjectStorage = require('./src/privateObjectStorage');
 const { NOTICE_ACTION_CATALOG, noticeCatalogSummary } = require('./src/noticeCatalog');
 const { FIRST_FORM_WAVES, FIELD_MAPPING_POLICY, ingestOfficialFormsZip, mappingQueue, buildMappingDraft, uploadReadinessGuide, formPrioritySummary, OFFICIAL_FORM_SOURCE_CATALOG, FORM_SOURCE_COLLECTION_POLICY, CONTROLLED_MAPPING_STAGES, officialSourceCatalog, validateOfficialSourceUrl, seedOfficialSourceCatalog, createOfficialSourceRecord, listOfficialFormSources, buildOfficialSourceInventory, buildSourceDrivenMappingDraft, buildDownloadVsUploadGuide, buildControlledMappingPlan, buildOfficialUrlDiscoveryGuide, buildOfficialUrlCaptureGuide, captureOfficialPdfFromSource, captureOfficialPdfBuffer } = require('./src/officialForms');
 const { TAX_PROBLEM_PLAYBOOKS, TOMORROW_FORM_UPLOAD_CHECKLIST, buildCaseActionPlan, buildStaffTasks, mergeTaskBoard } = require('./src/workflowEngine');
@@ -43,7 +77,7 @@ const { IMPROVEMENT_AUDIT, buildLivePilotGate, buildFounderNextActions, buildSec
 const { buildProductionConfigReport, buildSensitiveUploadPolicy, validateSensitiveUploadRequest, scanUploadBuffer, STORAGE_PROVIDERS, MALWARE_SCAN_PROVIDERS, EMAIL_TEMPLATES, RENDER_DEPLOYMENT_CHECKLIST, DATABASE_ADAPTERS, STORAGE_ADAPTER_INTERFACE, MALWARE_QUARANTINE_WORKFLOW, TRANSACTIONAL_EMAIL_DELIVERY_POLICY, STAFF_APPROVAL_MFA_POLICY, PILOT_STAGE_GATES, renderChecklistStatus, emailProviderStatus, databaseAdapterStatus, storageAdapterStatus, staffApprovalMfaStatus, pilotStageGateReport } = require('./src/productionConfig');
 const { buildCustomerStatusCopy, buildStaffWorkflowBoard, buildUploadSafetyGuide, buildLaunchStageChecklist, buildOfficialFormReadinessMatrix, buildReferralPartnerGuide, buildDemoDataPreview, seedDemoData } = require('./src/pilotWorkflow');
 const { AI_FIRST_FORM_COMPLETION_POLICY, FORM_COMPLETION_PIPELINE, FORM_INTERVIEW_LIBRARY, buildQuestionnaire, buildFormCompletionPlan, buildAutomationRoadmap, buildSampleFillAudit, buildExceptionReviewQueue, normalizeFormNumber } = require('./src/formAutomation');
-const { PRICING_TIERS, buildPublicPricingSchedule, estimatePrice, buildStaffPricingGuide, buildReviewLevelPricing, recommendReviewLevel } = require('./src/pricingCatalog');
+const { PRICING_TIERS, FREEMIUM_SERVICE_LADDER, buildPublicPricingSchedule, estimatePrice, buildStaffPricingGuide, buildReviewLevelPricing, recommendReviewLevel } = require('./src/pricingCatalog');
 const { buildCompetitorMarketResearch, buildLiveOnlineConsultationProducts, estimateLiveConsultation } = require('./src/consultationMarket');
 const { buildProfessionalSessionProducts, buildSessionRouting, buildPreSessionReadiness, buildProfessionalAgenda, estimateProfessionalSession, createSessionRequest, buildSessionBoard, buildProfessionalRoom } = require('./src/professionalSessions');
 const { buildCalendarIntegrationGuide, buildAppointmentOptions, professionalCalendarRecord, listProfessionalCalendarConfigs, buildSchedulingReadiness, createAppointmentSchedulingRequest, updateProfessionalSessionSchedule, buildAppointmentSchedulingBoard } = require('./src/calendarIntegrations');
@@ -103,75 +137,199 @@ const PAYMENT_CANCEL_URL = process.env.PAYMENT_CANCEL_URL || `${PUBLIC_BASE_URL}
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 20 * 1024 * 1024, files: 10 }
+  limits: UPLOAD_LIMITS
 });
 
-app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: true, credentials: true }));
+const ALLOWED_CORS_ORIGINS = buildAllowedOrigins({ publicBaseUrl: PUBLIC_BASE_URL, defaultPublicBaseUrl: DEFAULT_PUBLIC_BASE_URL, env: process.env, port: PORT });
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many account requests. Please wait and try again.' }
+});
+const professionalInterestLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 8,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many professional inquiries from this connection. Please try again later.' }
+});
+const professionalProfileFeedbackLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 8,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many profile correction requests from this connection. Please try again later.' }
+});
+const guidedJourneyLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 180,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many guided tax requests from this connection. Please wait and try again.' }
+});
+const humanConsultationLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many consultation requests from this connection. Please wait and try again.' }
+});
 
-app.post('/api/payments/stripe/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+app.disable('x-powered-by');
+app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
+app.use(helmet({
+  contentSecurityPolicy: false,
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  hsts: process.env.NODE_ENV === 'production' ? { maxAge: 15552000, includeSubDomains: true, preload: false } : false
+}));
+app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), browsing-topics=()');
+  next();
+});
+app.use(cors({ origin: corsOriginCallback(ALLOWED_CORS_ORIGINS), credentials: true }));
+// Keep the public reference tools available during a storage or key migration.
+app.get('/release.json',(req,res)=>res.set('Cache-Control','no-store').json({
+ product:'justice-tax-solutions',version:APP_VERSION,commit:process.env.RENDER_GIT_COMMIT||null
+}));
+if(hosted)app.use((req,res,next)=>{
+ if(['GET','HEAD','OPTIONS'].includes(req.method))return next();
+ if(!keyReady||!store.status().operational_postgres)
+  return res.status(503).json({ok:false,error:'Account changes and submissions are temporarily unavailable. Please use the public planning tools.'});
+ return next();
+});
+app.use(store.requestTransactionMiddleware);
+
+app.post('/api/payments/stripe/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
   try {
-    if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) {
-      return res.status(501).json({ ok: false, error: 'Stripe webhook is not configured.' });
-    }
+    if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) return res.status(501).json({ ok: false, error: 'Stripe webhook is not configured.' });
     const signature = req.headers['stripe-signature'];
     const event = stripe.webhooks.constructEvent(req.body, signature, process.env.STRIPE_WEBHOOK_SECRET);
+    const prior = store.find('stripe_webhook_events', (row) => row.stripe_event_id === event.id && !row.deleted_at);
+    if (prior && prior.status === 'processed') return res.json({ received: true, duplicate: true });
+    const eventRecord = prior || store.insert('stripe_webhook_events', { stripe_event_id: event.id, stripe_event_type: event.type, status: 'processing', livemode: Boolean(event.livemode), created_by_stripe: event.created || 0 });
+    const object = event.data && event.data.object ? event.data.object : {};
     if (event.type === 'checkout.session.completed') {
-      const session = event.data.object || {};
+      const session = object;
       const metadata = session.metadata || {};
       const paymentId = metadata.payment_id || `stripe_${session.id}`;
       const existing = store.find('payments', (p) => p.id === paymentId || p.stripe_checkout_session_id === session.id);
-      const product = safeDisplay(metadata.product_type || 'tax_debt_notice_review', 80);
+      const product = commercialTerms.normalizeServiceKey(safeDisplay(metadata.product_type || 'tax_debt_ea_review', 80));
       const tier = pricingTierForProduct(product);
-      const paymentPayload = {
-        id: paymentId,
-        case_id: metadata.case_id || '',
-        email: session.customer_details ? session.customer_details.email : (metadata.email || ''),
-        product_type: product,
-        amount_total_cents: Number(session.amount_total || (tier ? tier.publicPriceCents : 0)),
-        status: 'paid',
-        stripe_checkout_session_id: session.id,
-        stripe_payment_intent_id: session.payment_intent || '',
-        referral_code: normalizeReferralCode(metadata.referral_code || ''),
-        paid_at: new Date().toISOString()
-      };
+      const paymentPayload = { id: paymentId, quote_id: metadata.quote_id || '', engagement_acceptance_id: metadata.engagement_acceptance_id || '', case_id: metadata.case_id || '', email: session.customer_details ? session.customer_details.email : (metadata.email || ''), product_type: product, amount_total_cents: Number(session.amount_total || (tier ? tier.publicPriceCents : 0)), status: session.payment_status === 'paid' ? 'paid' : 'processing', stripe_checkout_session_id: session.id, stripe_payment_intent_id: session.payment_intent || '', referral_code: normalizeReferralCode(metadata.referral_code || ''), paid_at: session.payment_status === 'paid' ? new Date().toISOString() : '' };
       const payment = existing ? store.update('payments', existing.id, paymentPayload) : store.insert('payments', paymentPayload);
-      if (payment.case_id) store.update('cases', payment.case_id, { payment_status: 'paid', selected_tier: product, paid_at: new Date().toISOString(), payment_id: payment.id, status: 'paid_review_ready_for_assignment' });
-      const reward = createReferralRewardForPayment(payment);
+      if (payment.case_id && payment.status === 'paid') store.update('cases', payment.case_id, { payment_status: 'paid', selected_tier: product, paid_at: payment.paid_at, payment_id: payment.id, status: 'paid_review_ready_for_assignment' });
+      const reward = payment.status === 'paid' ? createReferralRewardForPayment(payment) : null;
+      store.insert('payment_events', { payment_id: payment.id, case_id: payment.case_id || '', event_type: 'checkout_session_completed', provider_event_id: event.id, status: payment.status, amount_cents: payment.amount_total_cents });
+      const account = payment.case_id ? store.find('cases', (row) => row.id === payment.case_id && !row.deleted_at) : null;
+      if (payment.status === 'paid' && payment.email) await deliverTransactionalEmailSafely({ to: payment.email, templateKey: 'payment_confirmation', language: account ? account.language : 'English', displayName: account ? account.name : '', caseId: payment.case_id, userId: account ? account.user_id : '', portalPath: payment.case_id ? `/dashboard.html?case=${encodeURIComponent(payment.case_id)}` : '/dashboard.html' }, req);
       store.addEvent('stripe_checkout_completed', { payment_id: payment.id, case_id: payment.case_id, product_type: product, reward_created: Boolean(reward) }, req);
-    } else if (event.type === 'charge.refunded' || event.type === 'checkout.session.expired') {
-      store.addEvent('stripe_payment_non_success_event', { stripe_event_type: event.type, object_id: event.data && event.data.object ? event.data.object.id : '' }, req);
+    } else if (event.type === 'checkout.session.expired') {
+      const payment = store.find('payments', (row) => row.stripe_checkout_session_id === object.id && !row.deleted_at);
+      if (payment) store.update('payments', payment.id, { status: 'checkout_expired', expired_at: new Date().toISOString() });
+      store.insert('payment_events', { payment_id: payment ? payment.id : '', case_id: payment ? payment.case_id : '', event_type: event.type, provider_event_id: event.id, status: 'expired' });
+    } else if (event.type === 'payment_intent.payment_failed') {
+      const payment = store.find('payments', (row) => row.stripe_payment_intent_id === object.id && !row.deleted_at);
+      if (payment) store.update('payments', payment.id, { status: 'failed', failure_code: object.last_payment_error ? object.last_payment_error.code : '', failed_at: new Date().toISOString() });
+      store.insert('payment_events', { payment_id: payment ? payment.id : '', case_id: payment ? payment.case_id : '', event_type: event.type, provider_event_id: event.id, status: 'failed' });
+    } else if (event.type === 'charge.refunded') {
+      const payment = store.find('payments', (row) => row.stripe_payment_intent_id === object.payment_intent && !row.deleted_at);
+      const amount = Number(object.amount_refunded || 0);
+      const refund = store.insert('refunds', { payment_id: payment ? payment.id : '', case_id: payment ? payment.case_id : '', stripe_charge_id: object.id || '', amount_cents: amount, status: amount >= Number(object.amount || 0) ? 'refunded' : 'partially_refunded', provider_event_id: event.id, refunded_at: new Date().toISOString() });
+      if (payment) store.update('payments', payment.id, { status: refund.status, refunded_amount_cents: amount });
+      store.insert('payment_events', { payment_id: payment ? payment.id : '', case_id: payment ? payment.case_id : '', event_type: event.type, provider_event_id: event.id, status: refund.status, amount_cents: amount });
+    } else if (event.type === 'charge.dispute.created' || event.type === 'charge.dispute.closed') {
+      const payment = store.find('payments', (row) => row.stripe_payment_intent_id === object.payment_intent && !row.deleted_at);
+      const status = event.type.endsWith('created') ? 'disputed' : (object.status === 'won' ? 'dispute_won' : 'dispute_closed');
+      if (payment) store.update('payments', payment.id, { status, dispute_id: object.id || '', dispute_status: object.status || status });
+      store.insert('payment_events', { payment_id: payment ? payment.id : '', case_id: payment ? payment.case_id : '', event_type: event.type, provider_event_id: event.id, status });
     }
+    store.update('stripe_webhook_events', eventRecord.id, { status: 'processed', processed_at: new Date().toISOString() });
     return res.json({ received: true });
   } catch (error) {
     store.addEvent('stripe_webhook_error', { message: error.message }, req);
-    return res.status(400).json({ ok: false, error: error.message });
+    return res.status(400).json({ ok: false, error: 'Stripe webhook verification or processing failed.' });
+  }
+});
+
+app.post('/api/email/resend/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+  try {
+    if (!process.env.RESEND_WEBHOOK_SECRET) return res.status(501).json({ ok: false, error: 'Resend webhook verification is not configured.' });
+    const eventId = String(req.headers['svix-id'] || '');
+    const timestamp = String(req.headers['svix-timestamp'] || '');
+    const signature = String(req.headers['svix-signature'] || '');
+    if (!eventId || !timestamp || !signature) return res.status(400).json({ ok: false, error: 'Missing signed webhook headers.' });
+    const webhook = new SvixWebhook(process.env.RESEND_WEBHOOK_SECRET);
+    const payloadText = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : String(req.body || '');
+    const event = webhook.verify(payloadText, { 'svix-id': eventId, 'svix-timestamp': timestamp, 'svix-signature': signature });
+    const eventType = String(event.type || 'unknown').slice(0, 80);
+    const providerMessageId = String((event.data && (event.data.email_id || event.data.id)) || '').slice(0, 180);
+    const applied = transactionalEmail.applyProviderEvent({ store, provider: 'resend', providerEventId: eventId, eventType, providerMessageId });
+    if (!applied.duplicate) store.addEvent('resend_email_webhook_processed', { event_type: eventType, matched_message: Boolean(applied.message) }, req);
+    return res.json({ received: true, duplicate: applied.duplicate, matched_message: Boolean(applied.message) });
+  } catch (error) {
+    store.addEvent('resend_email_webhook_error', { error: String(error.message || error).slice(0, 300) }, req);
+    return res.status(400).json({ ok: false, error: 'Email webhook verification or processing failed.' });
   }
 });
 
 app.use(cookieParser());
 app.use(express.json({ limit: '3mb' }));
 app.use(express.urlencoded({ extended: true, limit: '3mb' }));
-app.use(rateLimit({ windowMs: 60 * 1000, limit: 180 }));
-
-const INTERNAL_HTML_PAGES = new Set(["admin.html", "brand-system.html", "competitive-intelligence.html", "controlled-public-launch-closeout.html", "customer-experience.html", "deployment-readiness.html", "document-verification.html", "experience-polish.html", "forms-upload-checklist.html", "founder-next-steps.html", "go-live.html", "launch-readiness.html", "live-client-flow.html", "official-form-release-center.html", "official-forms-admin.html", "official-pdf-intake.html", "pilot-readiness.html", "platform-continuity-polish.html", "platform-data-continuity.html", "platform-polish-audit.html", "platform-readiness-workbench.html", "prior-return-review-marketing.html", "private-pilot-release.html", "production-config.html", "production-operational-gates.html", "public-launch-audit.html", "public-launch-roadmap.html", "real-user-launch-center.html", "refund-efile-bank-products.html", "release-continuity.html", "security-plan.html", "spanish-language-audit.html", "staff-cockpit.html", "staff-pilot-ops.html", "staff-sla.html", "staff-tasks.html", "staff.html", "unified-tax-start-audit.html"]);
+app.use(rateLimit({ windowMs: 60 * 1000, limit: 180, standardHeaders: true, legacyHeaders: false }));
 
 app.use((req, res, next) => {
-  const requestedPage = String(req.path || '').replace(/^\/+/, '');
-  if (!INTERNAL_HTML_PAGES.has(requestedPage)) return next();
-  const user = currentUser(req);
-  if (!user || !isStaff(user)) {
-    const nextPath = encodeURIComponent(req.originalUrl || `/${requestedPage}`);
-    return res.redirect(302, `/signin.html?next=${nextPath}&reason=staff-access-required`);
+  const origin = normalizeOrigin(req.get('origin') || '');
+  const isStateChanging = !['GET', 'HEAD', 'OPTIONS'].includes(String(req.method || '').toUpperCase());
+  if (isStateChanging && req.cookies && req.cookies[SESSION_COOKIE] && origin && !ALLOWED_CORS_ORIGINS.has(origin)) {
+    return res.status(403).json({ ok: false, error: 'Cross-site authenticated request blocked.' });
   }
-  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   return next();
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use((req, res, next) => {
+  if (isInternalApiPath(req.path) || isNoindexHtmlPath(req.path)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    res.setHeader('Cache-Control', 'no-store');
+  }
+  next();
+});
+
+app.use((req, res, next) => {
+  const accessLevel = htmlAccessLevel(req.path);
+  if (accessLevel === 'public') return next();
+  const user = currentUser(req);
+  const allowed = accessLevel === 'admin' ? isAdmin(user) : (accessLevel === 'staff' ? isStaff(user) : Boolean(user));
+  if (!allowed) {
+    const nextPath = encodeURIComponent(req.originalUrl || req.path || '/');
+    const reason = accessLevel === 'admin' ? 'owner-admin-access-required' : (accessLevel === 'staff' ? 'staff-access-required' : 'account-access-required');
+    return res.redirect(302, `/signin.html?next=${nextPath}&reason=${reason}`);
+  }
+  return next();
+});
+
+app.use(express.static(path.join(__dirname, 'public'), {
+  setHeaders(res, filePath) {
+    const page = path.basename(filePath);
+    if (INTERNAL_HTML_PAGES.has(page)) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      res.setHeader('Cache-Control', 'no-store');
+    }
+  }
+}));
 
 function safeDisplay(value, max = 1000) {
   return String(value || '').trim().slice(0, max);
+}
+
+function normalizeEmail(value = '') {
+  return safeDisplay(value, 254).toLowerCase();
+}
+
+function isReasonableEmail(value = '') {
+  const email = normalizeEmail(value);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 function parseAnswers(value) {
@@ -192,6 +350,33 @@ function requestBaseUrl(req) {
     return `${proto}://${host}`.replace(/\/$/, '');
   }
   return DEFAULT_PUBLIC_BASE_URL;
+}
+
+async function deliverTransactionalEmailSafely(options = {}, req = null) {
+  try {
+    const result = await transactionalEmail.sendTransactionalEmail({ store, ...options, env: process.env });
+    store.addEvent('transactional_email_processed', { template_key: options.templateKey || '', delivered: Boolean(result.result && result.result.delivered), provider: result.result ? result.result.provider : '' }, req);
+    return result;
+  } catch (error) {
+    store.addEvent('transactional_email_failed', { template_key: options.templateKey || '', error: String(error.message || error).slice(0,300) }, req);
+    return { error: error.message };
+  }
+}
+
+function caseEmailRecipient(caseItem = {}) {
+  const account = caseItem && caseItem.user_id ? store.find('users', (user) => user.id === caseItem.user_id && !user.deleted_at) : null;
+  return {
+    to: String((account && account.email) || caseItem.email || '').trim().toLowerCase(),
+    language: (account && account.language) || caseItem.language || 'English',
+    displayName: (account && account.name) || caseItem.name || '',
+    userId: (account && account.id) || caseItem.user_id || ''
+  };
+}
+
+async function sendCaseTransactionalEmail(caseItem, templateKey, portalPath, req = null, metadata = {}) {
+  const recipient = caseEmailRecipient(caseItem || {});
+  if (!recipient.to) return { skipped: true, reason: 'No customer email is available.' };
+  return deliverTransactionalEmailSafely({ ...recipient, templateKey, caseId: caseItem.id || '', portalPath, metadata }, req);
 }
 
 function referralCodeFromEmail(email = '', role = 'client') {
@@ -241,9 +426,146 @@ function hashForAudit(value = '') {
   return crypto.createHash('sha256').update(`${salt}:${String(value || '')}`).digest('hex').slice(0, 24);
 }
 
-function issueSession(res, user) {
-  const token = jwt.sign({ sub: user.id, role: user.role || 'client' }, JWT_SECRET, { expiresIn: '30d' });
-  res.cookie(SESSION_COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 30 * 24 * 60 * 60 * 1000 });
+function hashGuidedJourneyToken(value = '') {
+  return crypto.createHash('sha256').update(`${JWT_SECRET}:guided-journey:${String(value || '')}`).digest('hex');
+}
+
+function guidedJourneyAccessToken(req) {
+  return safeDisplay(req.get('x-journey-token') || '', 240);
+}
+
+function findAuthorizedGuidedJourney(req, journeyId) {
+  const journey = store.find('guided_journeys', (row) => row.id === journeyId && !row.deleted_at);
+  if (!journey) return null;
+  const user = currentUser(req);
+  if (user && journey.user_id && journey.user_id === user.id) return journey;
+  const token = guidedJourneyAccessToken(req);
+  if (!token || !journey.access_token_hash) return null;
+  const actual = Buffer.from(hashGuidedJourneyToken(token));
+  const expected = Buffer.from(String(journey.access_token_hash));
+  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) return null;
+  return journey;
+}
+
+
+function hashGuidedReturnPreparationToken(value = '') {
+  return crypto.createHash('sha256').update(`${JWT_SECRET}:guided-return-preparation:${String(value || '')}`).digest('hex');
+}
+
+function guidedReturnPreparationAccessToken(req) {
+  return safeDisplay(req.get('x-return-preparation-token') || '', 240);
+}
+
+function sealGuidedReturnPreparation(record = {}) {
+  const {
+    answers = {}, uncertainty_reasons = {}, history = [], verification = {},
+    ...publicRecord
+  } = record;
+  return {
+    ...publicRecord,
+    secure_payload: store.sealSensitiveJson({ answers, uncertainty_reasons, history, verification }),
+    answer_count: Object.keys(answers).length,
+    uncertainty_count: Object.values(answers).filter((value) => value === 'not_sure').length
+  };
+}
+
+function openGuidedReturnPreparation(row = {}) {
+  if (!row) return null;
+  const secure = store.openSensitiveJson(row.secure_payload || {});
+  return {
+    ...row,
+    answers: secure.answers || {},
+    uncertainty_reasons: secure.uncertainty_reasons || {},
+    history: Array.isArray(secure.history) ? secure.history : [],
+    verification: secure.verification || { sections: {}, final_confirmed: false, confirmed_at: '' }
+  };
+}
+
+function findAuthorizedGuidedReturnPreparation(req, preparationId) {
+  const row = store.find('guided_return_preparations', (item) => item.id === preparationId && !item.deleted_at);
+  if (!row) return null;
+  const user = currentUser(req);
+  if (user && row.user_id && row.user_id === user.id) {
+    try { return openGuidedReturnPreparation(row); } catch { return null; }
+  }
+  const token = guidedReturnPreparationAccessToken(req);
+  if (!token || !row.access_token_hash) return null;
+  const actual = Buffer.from(hashGuidedReturnPreparationToken(token));
+  const expected = Buffer.from(String(row.access_token_hash));
+  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) return null;
+  try { return openGuidedReturnPreparation(row); } catch { return null; }
+}
+
+function saveGuidedReturnPreparation(record) {
+  const sealed = sealGuidedReturnPreparation(record);
+  const existing = store.find('guided_return_preparations', (item) => item.id === record.id && !item.deleted_at);
+  return existing ? store.update('guided_return_preparations', record.id, sealed) : store.insert('guided_return_preparations', sealed);
+}
+
+function saveGuidedReturnPreparationEvent(record, eventType, payload = {}, req = null) {
+  const event = store.insert('guided_return_preparation_events', {
+    id: `grpe_${uuidv4()}`,
+    preparation_id: record.id,
+    journey_id: record.journey_id || '',
+    case_id: record.case_id || '',
+    user_id: record.user_id || '',
+    event_type: safeDisplay(eventType, 100),
+    question_id: safeDisplay(payload.question_id || '', 120),
+    status: safeDisplay(payload.status || record.status || '', 120),
+    sample_mode: Boolean(record.sample_mode),
+    uncertainty_reason: safeDisplay(payload.uncertainty_reason || '', 80),
+    ...(Object.prototype.hasOwnProperty.call(payload, 'real_identifiers_included') ? { real_identifiers_included: payload.real_identifiers_included === true } : {}),
+    ...(Object.prototype.hasOwnProperty.call(payload, 'professional_verification_complete') ? { professional_verification_complete: payload.professional_verification_complete === true } : {})
+  });
+  store.addEvent(`guided_return_preparation_${eventType}`, {
+    preparation_id: record.id,
+    journey_id: record.journey_id || '',
+    question_id: event.question_id,
+    status: event.status,
+    sample_mode: event.sample_mode
+  }, req);
+  return event;
+}
+
+function guidedReturnRealUserGate() {
+  const officialGate = buildOfficialIrsPaidPilotGate(process.env, store.storageSummary());
+  const explicitOwnerApproval = process.env.OWNER_APPROVED_GUIDED_RETURN_REAL_USER_MODE === 'true';
+  return {
+    ready: Boolean(officialGate.readyForControlledPaidRealUserDrafts && explicitOwnerApproval),
+    official_gate_ready: Boolean(officialGate.readyForControlledPaidRealUserDrafts),
+    owner_approved: explicitOwnerApproval,
+    blockers: [
+      ...(officialGate.blockers || []),
+      ...(explicitOwnerApproval ? [] : ['Owner approval for real-user guided return entry has not been recorded.'])
+    ]
+  };
+}
+
+function saveGuidedJourneyEvent(journey, eventType, payload = {}, req = null) {
+  const event = store.insert('guided_journey_events', {
+    id: `gje_${uuidv4()}`,
+    journey_id: journey.id,
+    user_id: journey.user_id || '',
+    event_type: eventType,
+    question_id: safeDisplay(payload.question_id || '', 120),
+    status: safeDisplay(payload.status || journey.status || '', 120),
+    assistance_mode: safeDisplay(journey.assistance_mode || '', 60),
+    ai_preference: safeDisplay(journey.ai_preference || '', 60)
+  });
+  store.addEvent(`guided_journey_${eventType}`, { journey_id: journey.id, question_id: event.question_id, status: event.status, assistance_mode: event.assistance_mode }, req);
+  return event;
+}
+
+function sessionCookieOptions() {
+  return { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', priority: 'high', maxAge: 30 * 24 * 60 * 60 * 1000 };
+}
+
+function issueSession(res, user, { authStage = 'complete', mfaVerified = false, mfaAt = '', maxAgeSeconds = 30 * 24 * 60 * 60 } = {}) {
+  const sid = `sid_${uuidv4()}`;
+  const now = new Date().toISOString();
+  const token = jwt.sign({ sub: user.id, role: user.role || 'client', sid, auth_stage: authStage, mfa: Boolean(mfaVerified), mfa_at: mfaAt || (mfaVerified ? now : '') }, JWT_SECRET, { expiresIn: maxAgeSeconds });
+  res.cookie(SESSION_COOKIE, token, { ...sessionCookieOptions(), maxAge: maxAgeSeconds * 1000 });
+  return { sid, auth_stage: authStage, mfa: Boolean(mfaVerified), mfa_at: mfaAt || (mfaVerified ? now : '') };
 }
 
 function getToken(req) {
@@ -252,13 +574,52 @@ function getToken(req) {
   return req.cookies && req.cookies[SESSION_COOKIE];
 }
 
-function currentUser(req) {
+function currentSession(req) {
+  if (req && req.auth_session) return req.auth_session;
   const token = getToken(req);
   if (!token) return null;
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    return store.find('users', (u) => u.id === decoded.sub && !u.deleted_at) || null;
+    if (decoded.sid && store.find('session_revocations', (row) => row.session_id === decoded.sid && !row.deleted_at)) return null;
+    if (req) req.auth_session = decoded;
+    return decoded;
   } catch { return null; }
+}
+
+function currentUser(req) {
+  const decoded = currentSession(req);
+  if (!decoded) return null;
+  const user = store.find('users', (u) => u.id === decoded.sub && !u.deleted_at) || null;
+  if (req && user) req.auth_session = decoded;
+  return user;
+}
+
+function sessionMfaComplete(req, user = currentUser(req)) {
+  const session = currentSession(req);
+  if (!user || !session) return false;
+  return !mfa.mfaRequiredForUser(user) || (session.auth_stage === 'complete' && session.mfa === true);
+}
+
+function requireMfaSessionUser(req, res, next) {
+  const user = currentUser(req);
+  if (!user) return res.status(401).json({ ok: false, error: 'Please sign in.' });
+  req.user = user;
+  next();
+}
+
+function requireRecentMfa(maxAgeMinutes = Number(process.env.MFA_STEP_UP_MINUTES || 15)) {
+  return (req, res, next) => {
+    const user = currentUser(req);
+    if (!user) return res.status(401).json({ ok: false, error: 'Please sign in.' });
+    if (!mfa.mfaRequiredForUser(user)) { req.user = user; return next(); }
+    const session = currentSession(req) || {};
+    const verifiedAt = Date.parse(session.mfa_at || 0);
+    if (session.auth_stage !== 'complete' || session.mfa !== true || !verifiedAt || Date.now() - verifiedAt > maxAgeMinutes * 60000) {
+      return res.status(401).json({ ok: false, error: 'Recent multi-factor authentication is required for this action.', mfa_required: true, step_up_required: true });
+    }
+    req.user = user;
+    next();
+  };
 }
 
 function publicUser(user = {}) {
@@ -280,15 +641,28 @@ function publicUser(user = {}) {
 function requireUser(req, res, next) {
   const user = currentUser(req);
   if (!user) return res.status(401).json({ ok: false, error: 'Please sign in.' });
+  if (!sessionMfaComplete(req, user)) return res.status(401).json({ ok: false, error: 'Multi-factor authentication is required to continue.', mfa_required: true, enrollment_required: !mfa.publicMfaStatus(store, user).enrolled });
   req.user = user;
   next();
 }
 
+function isAdmin(user = {}) {
+  const account = user || {};
+  return ['admin', 'owner'].includes(String(account.role || '').toLowerCase());
+}
+
 function isStaff(user = {}) {
-  const role = String(user.role || '').toLowerCase();
+  const account = user || {};
+  const role = String(account.role || '').toLowerCase();
   if (!['staff','admin','owner','professional','human_tax_specialist'].includes(role)) return false;
-  if (['admin','owner'].includes(role)) return true;
-  return !user.staff_status || user.staff_status === 'active' || process.env.REQUIRE_STAFF_APPROVAL !== 'true';
+  if (isAdmin(user)) return true;
+  return !account.staff_status || account.staff_status === 'active' || process.env.REQUIRE_STAFF_APPROVAL !== 'true';
+}
+
+function secureTokenEquals(left = '', right = '') {
+  const a = Buffer.from(String(left || ''));
+  const b = Buffer.from(String(right || ''));
+  return a.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
 function requirePermission(permission) {
@@ -301,28 +675,47 @@ function requirePermission(permission) {
 }
 
 function requireStaff(req, res, next) {
-  const token = req.headers['x-admin-token'] || req.query.admin_token;
-  if (ADMIN_TOKEN && token === ADMIN_TOKEN) {
+  if (hasAdminTokenQuery(req)) return res.status(400).json({ ok: false, error: 'Admin tokens are accepted only in the x-admin-token request header.' });
+  const token = adminTokenFromHeader(req);
+  if (ADMIN_TOKEN && secureTokenEquals(token, ADMIN_TOKEN)) {
     req.staff = { id: 'admin-token', role: 'admin', email: 'admin-token' };
     return next();
   }
   const user = currentUser(req);
   if (!user || !isStaff(user)) return res.status(401).json({ ok: false, error: 'Authorized staff access required.' });
+  if (!sessionMfaComplete(req, user)) return res.status(401).json({ ok: false, error: 'Multi-factor authentication is required for staff and professional access.', mfa_required: true, enrollment_required: !mfa.publicMfaStatus(store, user).enrolled });
   req.staff = user;
-  next();
+  req.user = user;
+  return next();
+}
+
+function actorCanAccessDocumentReviewCase(actor = {}, taxCase = {}) {
+  const role = String(actor.role || '').toLowerCase();
+  if (['owner', 'admin', 'staff', 'human_tax_specialist'].includes(role)) return true;
+  if (role !== 'professional') return false;
+  const professional = store.find('professionals', (item) => !item.deleted_at && String(item.email || '').toLowerCase() === String(actor.email || '').toLowerCase());
+  return Boolean(professional && taxCase.assigned_professional_id && taxCase.assigned_professional_id === professional.id);
 }
 
 function adminGuard(req, res, next) {
-  const token = req.headers['x-admin-token'] || req.query.admin_token;
+  if (hasAdminTokenQuery(req)) return res.status(400).json({ ok: false, error: 'Admin tokens are accepted only in the x-admin-token request header.' });
+  const user = currentUser(req);
+  if (user && isAdmin(user)) {
+    if (!sessionMfaComplete(req, user)) return res.status(401).json({ ok: false, error: 'Multi-factor authentication is required for owner or administrator access.', mfa_required: true, enrollment_required: !mfa.publicMfaStatus(store, user).enrolled });
+    req.user = user;
+    req.staff = user;
+    return next();
+  }
   if (!ADMIN_TOKEN) return res.status(500).json({ ok: false, error: 'ADMIN_TOKEN is not configured.' });
-  if (token !== ADMIN_TOKEN) return res.status(401).json({ ok: false, error: 'Unauthorized.' });
-  next();
+  if (!secureTokenEquals(adminTokenFromHeader(req), ADMIN_TOKEN)) return res.status(401).json({ ok: false, error: 'Owner or admin authorization required.' });
+  req.staff = { id: 'admin-token', role: 'admin', email: 'admin-token' };
+  return next();
 }
 
 // Pricing tiers are centralized in src/pricingCatalog.js so public pricing, payments, referrals, and staff quote guidance stay aligned.
 
 function centsToDollars(cents = 0) { return `$${Math.round(Number(cents || 0) / 100)}`; }
-function pricingTierForProduct(key = '') { return PRICING_TIERS[String(key || '').trim()] || null; }
+function pricingTierForProduct(key = '') { return PRICING_TIERS[commercialTerms.normalizeServiceKey(key)] || null; }
 function referralRewardCentsFor(productType, amountTotal = 0) {
   const tier = pricingTierForProduct(productType);
   if (!tier) return 0;
@@ -413,12 +806,13 @@ function pricingLedger() {
     ok: true,
     version: APP_VERSION,
     ...schedule,
-    pricingTiers: schedule.publicTiers,
-    referralRule: 'Rewards apply only to eligible paid Justice Tax Solutions platform/professional-review fees, not taxes, penalties, interest, government payments, refunds, chargebacks, or separate third-party professional fees.',
+    platformBillingModel: professionalMembershipPricing.publicPricingModel(process.env),
+    pricingTiers: schedule.publicTiers.map((tier) => ({ ...tier, legacy_reference_only: Number(tier.publicPriceCents || 0) > 0, current_platform_user_price_cents: 0 })),
+    referralRule: 'Public-user platform access is free. Any future referral or membership incentive must apply only to an activated attorney or firm membership program and must be separately approved.',
     upgradeExamples: [
-      { sequence: '$49 quick summary then $99 notice action plan', firstRewardCents: 1000, upgradeCreditCents: 1500, totalRewardCents: 2500 },
-      { sequence: '$99 Form 9465 AI completion then $199 PTIN review', firstRewardCents: 2500, upgradeCreditCents: 2500, totalRewardCents: 5000 },
-      { sequence: '$199 PTIN return review then $499 CPA-level gig-worker review', firstRewardCents: 5000, upgradeCreditCents: 0, totalRewardCents: 5000 }
+      { sequence: 'Free notice summary then optional $99 action-plan service', firstRewardCents: 0, upgradeCreditCents: 2500, totalRewardCents: 2500 },
+      { sequence: 'Free supported self-service then optional $199 PTIN review', firstRewardCents: 0, upgradeCreditCents: 5000, totalRewardCents: 5000 },
+      { sequence: '$199 PTIN review then $499 CPA-level gig-worker review', firstRewardCents: 5000, upgradeCreditCents: 0, totalRewardCents: 5000 }
     ]
   };
 }
@@ -450,38 +844,38 @@ async function generateReferralFlyerPdf({ code, startLink, partnerName = '' }) {
     doc.fillColor(navy).font('Helvetica-Bold').fontSize(19).text('Justice Tax Solutions', 42, 36, { width: 220 });
     doc.fillColor(gray).font('Helvetica').fontSize(10.5).text('Tax help when you need more than software.', 42, 62, { width: 250 });
   }
-  doc.fillColor(ink).font('Helvetica-Bold').fontSize(18).text('IRS, NY State, or NYC tax problem?', 265, 38, { width: 290, align: 'right' });
-  doc.fillColor(gray).font('Helvetica').fontSize(10.5).text('Start free. Upload a notice, organize tax documents, or ask for return/tax-debt review.', 260, 66, { width: 300, align: 'right' });
+  doc.fillColor(ink).font('Helvetica-Bold').fontSize(16.5).text('Free tax start. Real help when you need it.', 305, 34, { width: 265, align: 'right', lineGap: 0 });
+  doc.fillColor(gray).font('Helvetica').fontSize(9.5).text('Every U.S. customer can start free. Supported self-service stays free.', 305, 80, { width: 265, align: 'right', lineGap: 0.5 });
 
   const topY = 124;
   doc.roundedRect(42, topY, 300, 210, 12).lineWidth(1).strokeColor(border).fillAndStroke(light, border);
   doc.fillColor(navy).font('Helvetica-Bold').fontSize(18).text('English', 60, topY + 15);
-  doc.fillColor(ink).font('Helvetica-Bold').fontSize(15).text('Need help with a tax notice, back taxes, or a return?', 60, topY + 43, { width: 260 });
+  doc.fillColor(ink).font('Helvetica-Bold').fontSize(15).text('Need a return, IRS form, notice review, or tax-pro help?', 60, topY + 43, { width: 260 });
   doc.fillColor(ink).font('Helvetica').fontSize(10.6)
-    .text('Scan to start free and get a plain-English tax concern summary.', 60, topY + 83, { width: 260, lineGap: 1.2 })
-    .text('Help available for IRS, New York State, NYC notices, tax debt, back taxes, gig worker taxes, and return review.', 60, topY + 116, { width: 260, lineGap: 1.2 })
-    .text('Human tax review is used when the issue is risky or a return/agency response needs professional review.', 60, topY + 163, { width: 260, lineGap: 1.2 });
+    .text('Scan for one-question-at-a-time guidance and a free federal, state, and local starting path.', 60, topY + 83, { width: 260, lineGap: 1.2 })
+    .text('Prepare supported returns and forms for $0. Prefer a person? Request a free consultation with a no-AI option. Paid work is explained first.', 60, topY + 116, { width: 260, lineGap: 1.2 })
+    .text('No bait-and-switch pricing. We show what is free up front and preserve your work if you decline an optional upgrade.', 60, topY + 163, { width: 260, lineGap: 1.2 });
 
   doc.roundedRect(365, topY, 205, 210, 12).lineWidth(1).strokeColor(border).fillAndStroke('#FFFFFF', border);
   doc.image(qrBuffer, 397, topY + 16, { fit: [142, 142], align: 'center' });
   doc.roundedRect(385, topY + 164, 165, 26, 9).fill(teal);
   doc.fillColor('white').font('Helvetica-Bold').fontSize(11).text('SCAN TO START FREE', 385, topY + 172, { width: 165, align: 'center' });
-  doc.fillColor(gray).font('Helvetica').fontSize(8.3).text('Notice help | Tax debt | Return review', 372, topY + 195, { width: 190, align: 'center' });
+  doc.fillColor(gray).font('Helvetica').fontSize(8.3).text('Guided start | No-AI option | Tax help', 372, topY + 195, { width: 190, align: 'center' });
 
   const bottomY = 370;
   doc.roundedRect(42, bottomY, 528, 268, 12).lineWidth(1).strokeColor(border).fillAndStroke(light, border);
   doc.fillColor(navy).font('Helvetica-Bold').fontSize(18).text('Español', 60, bottomY + 16);
-  doc.fillColor(ink).font('Helvetica-Bold').fontSize(15).text('¿Necesita ayuda con una carta de impuestos, deudas o una declaración?', 60, bottomY + 44, { width: 490 });
+  doc.fillColor(ink).font('Helvetica-Bold').fontSize(15).text('¿Necesita una declaración, un formulario, ayuda con una carta o revisión profesional?', 60, bottomY + 44, { width: 490 });
   doc.fillColor(ink).font('Helvetica').fontSize(10.8)
-    .text('Escanee para empezar gratis y recibir un resumen en lenguaje claro.', 60, bottomY + 83, { width: 490, lineGap: 1.2 })
-    .text('Ayuda disponible para cartas del IRS, Estado de Nueva York, NYC, deudas de impuestos, años no presentados, trabajadores independientes y revisión de declaraciones.', 60, bottomY + 116, { width: 490, lineGap: 1.2 })
-    .text('Usamos revisión humana cuando el asunto es riesgoso o necesita revisión profesional antes de presentar, firmar o responder.', 60, bottomY + 172, { width: 490, lineGap: 1.2 });
+    .text('Escanee para recibir preguntas paso a paso y una ruta inicial federal, estatal y local gratis.', 60, bottomY + 83, { width: 490, lineGap: 1.2 })
+    .text('Prepare declaraciones y formularios compatibles por $0. ¿Prefiere una persona? Solicite una consulta gratis con opción sin IA. El trabajo pagado se explica primero.', 60, bottomY + 116, { width: 490, lineGap: 1.2 })
+    .text('Sin precios engañosos ni cambios sorpresivos. Mostramos lo que es gratis desde el principio y conservamos su trabajo si rechaza una mejora opcional.', 60, bottomY + 172, { width: 490, lineGap: 1.2 });
   doc.roundedRect(60, bottomY + 226, 492, 27, 10).fill(teal);
   doc.fillColor('white').font('Helvetica-Bold').fontSize(12).text('Escanee aquí para empezar gratis / Scan here to start free', 60, bottomY + 234, { width: 492, align: 'center' });
 
   doc.roundedRect(42, 648, 528, 24, 10).fill('#ECF7F5');
   doc.fillColor(navy).font('Helvetica-Bold').fontSize(11).text(`Community Partner / location code: ${code}${partnerName ? ` · ${partnerName}` : ''}`, 52, 655, { width: 508, align: 'center' });
-  doc.fillColor(gray).font('Helvetica').fontSize(8.2).text('Justice Tax Solutions is not the IRS, New York State, NYC, or a law firm. No refund, tax debt reduction, payment plan, penalty relief, offer-in-compromise, audit result, or government outcome is guaranteed. Tax return preparation/filing and legal advice require qualified professionals where required.', 42, 678, { width: 528, align: 'center' });
+  doc.fillColor(gray).font('Helvetica').fontSize(8.2).text('Justice Tax Solutions is independent and is not the IRS, a state or local tax agency, or a law firm. No refund, tax debt reduction, payment plan, penalty relief, audit result, filing acceptance, or government outcome is guaranteed. Preparation is not filing unless a separately verified filing path is shown.', 42, 678, { width: 528, align: 'center' });
   doc.end();
   return done;
 }
@@ -491,34 +885,41 @@ function productionReadinessSummary() {
   const hasJwt = Boolean(process.env.JWT_SECRET && process.env.JWT_SECRET !== 'dev-change-me-before-production');
   const hasAdmin = Boolean(ADMIN_TOKEN);
   const hasPublicUrl = Boolean(process.env.PUBLIC_BASE_URL);
-  const hasDb = Boolean(process.env.DATABASE_URL);
+  const storageStatus = store.status();
+  const hasDb = Boolean(storageStatus.operational_postgres && String(process.env.PERSISTENCE_ADAPTER || '').toLowerCase() === 'postgres');
   const hasStripe = Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET);
   const hasDocumentKey = Boolean(process.env.DOCUMENT_ENCRYPTION_KEY || (process.env.JWT_SECRET && process.env.JWT_SECRET !== 'dev-change-me-before-production'));
   const hasSecureUploads = Boolean(process.env.SECURE_OBJECT_STORAGE_CONFIGURED === 'true' || hasDocumentKey);
   const hasOwnerEmail = Boolean(process.env.OWNER_EMAIL);
-  const hasEmailProvider = Boolean(process.env.SMTP_HOST || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || process.env.OWNER_EMAIL);
+  const emailStatus = transactionalEmail.providerStatus(process.env);
+  const freeServiceStatus = buildFreeServiceModel(process.env);
+  let dependencyEvidence = null;
+  try { dependencyEvidence = dependencyEvidenceSummary(); } catch (_error) {}
+  const hasEmailProvider = Boolean(emailStatus.live_ready);
   const hasStaffApproval = Boolean(process.env.REQUIRE_STAFF_APPROVAL === 'true' || process.env.STAFF_SIGNUP_CODE);
   const checks = [
     { key: 'jwt_secret', label: 'Strong JWT/session secret configured', ok: hasJwt },
     { key: 'admin_token', label: 'Admin token configured', ok: hasAdmin },
     { key: 'public_base_url', label: 'Public base URL configured', ok: hasPublicUrl },
-    { key: 'database', label: 'Managed database configured', ok: hasDb, note: hasDb ? 'DATABASE_URL present; production database adapter readiness remains tracked while local JSON remains the development fallback.' : 'Local JSON storage only. Use Render PostgreSQL before live production.' },
+    { key: 'database', label: 'Operational managed PostgreSQL adapter configured', ok: hasDb, note: hasDb ? 'The PostgreSQL adapter initialized successfully and required migrations are current.' : 'The application is not running on the operational PostgreSQL adapter. A DATABASE_URL alone does not count.' },
     { key: 'document_encryption', label: 'Document encryption key configured', ok: hasDocumentKey, note: 'Encrypted local uploaded files are for development/pilot testing only; live sensitive uploads remain blocked unless database, private storage, malware, staff, calendar/session, security, and private-pilot operating gates are enabled.' },
     { key: 'secure_document_storage', label: 'Secure object storage/private bucket configured', ok: process.env.SECURE_OBJECT_STORAGE_CONFIGURED === 'true', note: 'Encrypted local storage is acceptable for development; live tax documents should use managed private object storage.' },
     { key: 'stripe', label: 'Stripe payments/webhooks configured', ok: hasStripe },
-    { key: 'email_recovery', label: 'Email provider or owner fallback configured for verification/password reset', ok: hasEmailProvider },
+    { key: 'email_recovery', label: 'Authenticated transactional email configured and domain verified', ok: hasEmailProvider, note: emailStatus.live_ready ? `Provider: ${emailStatus.provider}.` : 'Configure a supported provider, EMAIL_FROM, and verified SPF/DKIM/DMARC domain state.' },
     { key: 'staff_permissions', label: 'Staff signup/approval controls configured', ok: hasStaffApproval },
     { key: 'owner_email', label: 'Owner/staff notification email configured', ok: hasOwnerEmail },
     { key: 'ai_vendors', label: 'At least one AI vendor configured', ok: configuredVendors().length > 0 },
-    { key: 'ocr_provider', label: 'Production OCR/document extraction provider configured', ok: process.env.OCR_PROVIDER_CONFIGURED === 'true' || process.env.TEXTRACT_CONFIGURED === 'true' || process.env.GOOGLE_DOCUMENT_AI_CONFIGURED === 'true', note: 'Local text/PDF extraction heuristics support development and redacted/sample pilot testing; production should use OCR/document AI plus client/professional verification gates.' },
-    { key: 'official_form_library', label: 'Official IRS/NYS/NYC form source and PDF library enabled', ok: true, note: 'The platform can seed official government source URLs, validate official domains, capture official PDFs when enabled, build AI-first interviews/completion plans, route verified professionals, show output gates before any print-ready draft, route marketing pages into safe intake paths, and report private-pilot go/no-go status.' }
+    { key: 'ocr_provider', label: 'Approved OCR/document extraction provider configured', ok: Boolean(process.env.OCR_PROVIDER && process.env.OCR_PROVIDER !== 'disabled' && process.env.OCR_VENDOR_PRIVACY_APPROVED === 'true'), note: 'Native text extraction can handle text PDFs locally. Image-only documents require an approved OCR provider and privacy review before production use.' },
+    { key: 'official_form_library', label: 'Official IRS PDF library and New York official-source registry available', ok: true, note: 'The IRS PDFs captured in the package remain separately gated. The 2025 New York source registry validates official tax.ny.gov/nyc.gov sources, but source registration or PDF capture does not release a workflow.' },
+    { key: 'free_self_service_release', label: 'Free self-service policy and individually released lanes approved', ok: Boolean(freeServiceStatus.live_release_state.policy_enabled && freeServiceStatus.live_release_state.owner_approved), note: freeServiceStatus.live_completion_message },
+    { key: 'dependency_evidence', label: 'Packaged dependency provenance and CycloneDX SBOM available', ok: Boolean(dependencyEvidence && dependencyEvidence.sbom && dependencyEvidence.npm_audit), note: dependencyEvidence ? `CycloneDX ${dependencyEvidence.sbom.spec_version}; ${dependencyEvidence.component_count} components; audit snapshot: ${dependencyEvidence.npm_audit.status}.` : 'Dependency evidence is missing or unreadable.' }
   ];
   return {
-    ready_for_sensitive_tax_documents: checks.every((c) => c.ok),
+    ready_for_sensitive_tax_documents: buildSensitiveUploadPolicy().accept_live_sensitive_documents,
     checks,
     role_permissions: ROLE_PERMISSIONS,
     reviewer_compliance_requirements: PREPARER_COMPLIANCE_REQUIREMENTS,
-    warning: 'v0.1.68 adds a controlled IRS Tax Debt Resolution Form Engine and checksum-tracked official PDF library. Final official form output, e-file, agency submission, Refund Transfer/refund advance, live sensitive uploads, and guaranteed-result claims remain blocked until real mapping, QA, security, and professional release gates pass.'
+    warning: 'v0.1.101 preserves the mature visual system, controlled 2025 tax lanes, and 101-profile neutral public directory, explicit professional-firm relationships, Phase One regional facets, and protected professional-profile operations with fail-closed evidence, source-review, credential-review, approved-draft, recent-MFA, and separate owner-approval gates. Seeded profiles remain unclaimed and unranked. Real identifiers, sensitive claim documents, automatic publication, automatic inquiry routing, subscriptions, state completion, e-file, live sensitive information, and agency submission remain disabled until their separate requirements are completed.'
   };
 }
 
@@ -529,6 +930,14 @@ function publicCaseSummary(taxCase = {}) {
     status: taxCase.status,
     pathway: taxCase.pathway,
     selected_tier: taxCase.selected_tier,
+    assistance_mode: taxCase.assistance_mode || 'guided',
+    ai_preference: taxCase.ai_preference || '',
+    human_only_requested: Boolean(taxCase.human_only_requested),
+    ai_case_analysis_allowed: Boolean(taxCase.ai_case_analysis_allowed),
+    guided_journey_id: taxCase.guided_journey_id || '',
+    guided_tax_map: taxCase.guided_tax_map || [],
+    guided_summary: taxCase.guided_summary || null,
+    preparation_status: taxCase.preparation_status || '',
     risk_level: taxCase.risk_level,
     risk_score: taxCase.risk_score,
     agency: taxCase.agency,
@@ -562,6 +971,11 @@ function publicCaseSummary(taxCase = {}) {
     intake_summary_type: taxCase.intake_summary_type || '',
     free_truth_check_confirmed: Boolean(taxCase.free_truth_check_confirmed),
     initial_amendment_screening_free: Boolean(taxCase.initial_amendment_screening_free),
+    free_service_version: taxCase.free_service_version || '',
+    free_eligibility: taxCase.free_eligibility || null,
+    free_service_status: taxCase.free_service_status || '',
+    free_work_preserved: taxCase.free_work_preserved !== false,
+    state_local_free_treatment: taxCase.state_local_free_treatment || '',
     staff_tax_intake_record: taxCase.staff_tax_intake_record || null,
     save_resume_status: taxCase.save_resume_status || '',
     last_progress_save_id: taxCase.last_progress_save_id || '',
@@ -594,17 +1008,50 @@ function summarizeCaseExtraction(documents = []) {
   };
 }
 
+app.get('/api/v20/live-readiness', (req, res) => {
+  res.json({ ok: true, readiness: publicV20Readiness({ version: APP_VERSION, env: process.env }) });
+});
+
+app.get('/api/v20/owner-readiness', adminGuard, (req, res) => {
+  res.json({ ok: true, readiness: buildV20LiveReadiness({ version: APP_VERSION, env: process.env }) });
+});
+
+app.get('/api/v22/control-plane', (req, res) => {
+  res.json({ ok: true, control_plane: publicV22ControlPlane({ version: APP_VERSION, env: process.env }) });
+});
+
+app.get('/api/v22/owner-control-plane', adminGuard, (req, res) => {
+  res.json({ ok: true, control_plane: buildV22ControlPlane({ version: APP_VERSION, env: process.env }) });
+});
+
+
+app.get('/api/v22/activation-readiness', (req, res) => {
+  res.json({ ok: true, activation_readiness: publicActivationReadiness({ version: APP_VERSION, env: process.env, language: req.query.language, audience: req.query.audience }) });
+});
+
+app.get('/api/v22/owner-activation-readiness', adminGuard, (req, res) => {
+  res.json({ ok: true, activation_readiness: buildActivationReadiness({ version: APP_VERSION, env: process.env, language: req.query.language, audience: req.query.audience }) });
+});
+
+app.get('/api/v22/release-gates', (req, res) => {
+  const plane = publicV22ControlPlane({ version: APP_VERSION, env: process.env });
+  res.json({ ok: true, version: APP_VERSION, overall_state: plane.overallState, gates: plane.gates });
+});
+
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
     app: 'Justice Tax Solutions',
     version: APP_VERSION,
-    focus: 'tax filing, business taxes, prior-return review, Free Truth Check, IRS resolution workflows, automated official-form field inventory, and fail-closed per-form operational/security/mapping/review release gates for controlled paid use',
+    focus: 'adaptive guided tax questions, free self-service starts, human-first and no-AI consultation choices, personal and business returns, prior-return review, tax notices, and protected document assistance',
     storage: store.storageSummary(),
     ai_vendors_configured: configuredVendors(),
     io_reference_adapted: true,
     production_readiness: productionReadinessSummary(),
     production_config_stage: buildProductionConfigReport({ store, configuredVendors: configuredVendors() }).stage,
+    v20_live_readiness: publicV20Readiness({ version: APP_VERSION, env: process.env }),
+    v22_control_plane: publicV22ControlPlane({ version: APP_VERSION, env: process.env }),
+    v22_activation_readiness: publicActivationReadiness({ version: APP_VERSION, env: process.env }),
     sensitive_upload_policy: buildSensitiveUploadPolicy(),
     time: new Date().toISOString()
   });
@@ -735,6 +1182,147 @@ app.get('/api/platform/upload-safety-guide', (req, res) => {
   res.json({ ok: true, version: APP_VERSION, guide: buildUploadSafetyGuide(buildSensitiveUploadPolicy()) });
 });
 
+
+app.get('/api/platform/document-intelligence-readiness', (req, res) => {
+  res.json({ ok: true, version: APP_VERSION, readiness: documentPipelineReadiness(), ai_provider_readiness: aiDocumentReadiness() });
+});
+
+app.post('/api/internal/malware-scan/callback', async (req, res) => {
+  const payload = req.body || {};
+  const signature = String(req.headers['x-jts-scan-signature'] || '');
+  const timestamp = String(req.headers['x-jts-scan-timestamp'] || '');
+  if (!verifyScannerCallback(payload, signature, timestamp, process.env)) return res.status(401).json({ ok: false, error: 'Invalid, missing, or expired malware-scan callback signature.' });
+  const document = store.getDocument(String(payload.document_id || ''));
+  if (!document) return res.status(404).json({ ok: false, error: 'Document not found.' });
+  if (!payload.sha256 || String(payload.sha256).toLowerCase() !== String(document.sha256 || '').toLowerCase()) {
+    return res.status(409).json({ ok: false, error: 'Malware-scan callback checksum does not match the quarantined document.' });
+  }
+  const status = String(payload.status || '').toLowerCase();
+  if (!['clean', 'infected', 'error'].includes(status)) return res.status(400).json({ ok: false, error: 'Callback status must be clean, infected, or error.' });
+  const normalizedExistingStatus = String(document.malware_scan_status || '').toLowerCase();
+  if ((status === 'clean' && normalizedExistingStatus === 'clean') || (status === 'infected' && normalizedExistingStatus === 'infected')) {
+    return res.json({ ok: true, document: safeDocumentSummary(document), processing_resumed: false, idempotent_replay: true });
+  }
+  let updated = store.update('documents', document.id, {
+    malware_scan_status: status === 'clean' ? 'clean' : (status === 'infected' ? 'infected' : 'scan_error'),
+    malware_scan_provider: safeDisplay(payload.provider || document.malware_scan_provider || 'cloud-native', 80),
+    malware_signature: status === 'infected' ? safeDisplay(payload.signature || 'malware_detected', 180) : '',
+    malware_scanned_at: new Date().toISOString(),
+    quarantine_status: status === 'clean' ? 'clean_ready_for_release' : (status === 'infected' ? 'rejected' : 'blocked_scanner_error'),
+    document_state: status === 'clean' ? 'clean' : (status === 'infected' ? 'security_rejected' : 'scan_pending'),
+    staff_access_allowed: status === 'clean'
+  }) || document;
+  store.insert('storage_scan_events', {
+    id: `scan_${uuidv4()}`,
+    case_id: document.case_id,
+    document_id: document.id,
+    original_name: document.original_name,
+    size_bytes: document.size_bytes,
+    mime_type: document.mime_type,
+    scan_status: status,
+    scan_provider: payload.provider || document.malware_scan_provider || 'cloud-native',
+    sha256: document.sha256,
+    signature: payload.signature || '',
+    upload_mode: document.upload_mode || '',
+    note: 'Authenticated asynchronous malware scan result.'
+  });
+  if (status === 'infected') {
+    updated = await privateObjectStorage.rejectObject(updated, `Malware detected: ${payload.signature || 'unknown signature'}`);
+    store.addEvent('document_malware_rejected', { case_id: updated.case_id, document_id: updated.id, provider: updated.malware_scan_provider }, req);
+    return res.json({ ok: true, document: safeDocumentSummary(updated), processing_resumed: false });
+  }
+  if (status === 'clean') {
+    try {
+      const processed = await resumeDocumentProcessing(updated.id);
+      store.addEvent('document_processing_resumed_after_clean_scan', { case_id: updated.case_id, document_id: updated.id }, req);
+      return res.json({ ok: true, document: safeDocumentSummary(processed.document), processing_resumed: true });
+    } catch (error) {
+      store.addEvent('document_processing_resume_error', { case_id: updated.case_id, document_id: updated.id, message: error.message }, req);
+      return res.status(500).json({ ok: false, error: error.message, document: safeDocumentSummary(updated) });
+    }
+  }
+  return res.json({ ok: true, document: safeDocumentSummary(updated), processing_resumed: false });
+});
+
+app.get('/api/cases/:caseId/document-intelligence', requireUser, (req, res) => {
+  const taxCase = store.find('cases', (item) => item.id === req.params.caseId && !item.deleted_at);
+  if (!taxCase || (!isStaff(req.user) && (!taxCase.user_id || taxCase.user_id !== req.user.id))) return res.status(404).json({ ok: false, error: 'Case not found.' });
+  const documents = store.list('documents', (item) => item.case_id === taxCase.id && !item.deleted_at).map(safeDocumentSummary);
+  res.json({ ok: true, case: publicCaseSummary(taxCase), documents, filing_or_submission_status: 'not_submitted' });
+});
+
+app.get('/api/cases/:caseId/documents/:documentId/customer-summary', requireUser, (req, res) => {
+  const taxCase = store.find('cases', (item) => item.id === req.params.caseId && !item.deleted_at);
+  if (!taxCase || (!isStaff(req.user) && (!taxCase.user_id || taxCase.user_id !== req.user.id))) return res.status(404).json({ ok: false, error: 'Case not found.' });
+  const summary = customerSummary(req.params.documentId, taxCase.id);
+  if (!summary) return res.status(404).json({ ok: false, error: 'No reviewed document summary has been released yet.' });
+  store.logAccess('customer_document_summary_viewed', { case_id: taxCase.id, document_id: req.params.documentId, actor_user_id: req.user.id }, req);
+  res.json({ ok: true, case: publicCaseSummary(taxCase), ...summary });
+});
+
+app.get('/api/staff/cases/:caseId/document-intelligence', requireStaff, (req, res) => {
+  const taxCase = store.find('cases', (item) => item.id === req.params.caseId && !item.deleted_at);
+  const actor = req.user || req.staff || {};
+  if (!taxCase || !actorCanAccessDocumentReviewCase(actor, taxCase)) return res.status(404).json({ ok: false, error: 'Case not found or not assigned to this reviewer.' });
+  const documents = store.list('documents', (item) => item.case_id === taxCase.id && !item.deleted_at).map((document) => analysisForReview(document.id)).filter(Boolean);
+  store.logAccess('staff_document_intelligence_viewed', { case_id: taxCase.id, actor_user_id: actor.id || '', actor_role: actor.role || '' }, req);
+  res.json({ ok: true, case: publicCaseSummary(taxCase), documents, token_vaults_exposed: false, filing_or_submission_status: 'not_submitted' });
+});
+
+app.post('/api/staff/cases/:caseId/documents/:documentId/process', requireStaff, async (req, res) => {
+  const taxCase = store.find('cases', (item) => item.id === req.params.caseId && !item.deleted_at);
+  const actor = req.user || req.staff || {};
+  if (!taxCase || !actorCanAccessDocumentReviewCase(actor, taxCase)) return res.status(404).json({ ok: false, error: 'Case not found or not assigned to this reviewer.' });
+  const document = store.getDocument(req.params.documentId);
+  if (!document || document.case_id !== taxCase.id) return res.status(404).json({ ok: false, error: 'Document not found.' });
+  try {
+    const processed = await resumeDocumentProcessing(document.id, { taxCase });
+    store.addEvent('staff_document_processing_requested', { case_id: taxCase.id, document_id: document.id, actor_role: actor.role || '' }, req);
+    res.json({ ok: true, document: safeDocumentSummary(processed.document), review_data: analysisForReview(document.id) });
+  } catch (error) {
+    res.status(409).json({ ok: false, error: error.message, document: safeDocumentSummary(document) });
+  }
+});
+
+app.post('/api/staff/cases/:caseId/documents/:documentId/review', requireStaff, async (req, res) => {
+  const taxCase = store.find('cases', (item) => item.id === req.params.caseId && !item.deleted_at);
+  const actor = req.user || req.staff || {};
+  if (!taxCase || !actorCanAccessDocumentReviewCase(actor, taxCase)) return res.status(404).json({ ok: false, error: 'Case not found or not assigned to this reviewer.' });
+  const document = store.getDocument(req.params.documentId);
+  if (!document || document.case_id !== taxCase.id) return res.status(404).json({ ok: false, error: 'Document not found.' });
+  try {
+    const result = reviewDocumentAnalysis(document.id, {
+      actor,
+      decision: String((req.body || {}).decision || ''),
+      corrections: (req.body || {}).corrections || {},
+      notes: (req.body || {}).notes || ''
+    });
+    const decision = String((req.body || {}).decision || '');
+    store.addEvent('document_intelligence_review_completed', { case_id: taxCase.id, document_id: document.id, decision, actor_role: actor.role || '' }, req);
+    const templateKey = ['corrections_requested','needs_correction','request_corrections'].includes(decision) ? 'correction_requested' : 'professional_review_complete';
+    await sendCaseTransactionalEmail(taxCase, templateKey, `/dashboard.html?case=${encodeURIComponent(taxCase.id)}`, req, { document_id: document.id, decision });
+    res.json({ ok: true, result, document: safeDocumentSummary(store.getDocument(document.id)) });
+  } catch (error) {
+    res.status(400).json({ ok: false, error: error.message });
+  }
+});
+
+app.post('/api/staff/cases/:caseId/documents/:documentId/release-summary', requireStaff, async (req, res) => {
+  const taxCase = store.find('cases', (item) => item.id === req.params.caseId && !item.deleted_at);
+  const actor = req.user || req.staff || {};
+  if (!taxCase || !actorCanAccessDocumentReviewCase(actor, taxCase)) return res.status(404).json({ ok: false, error: 'Case not found or not assigned to this reviewer.' });
+  const document = store.getDocument(req.params.documentId);
+  if (!document || document.case_id !== taxCase.id) return res.status(404).json({ ok: false, error: 'Document not found.' });
+  try {
+    const summary = releaseCustomerSummary(document.id, { actor });
+    store.addEvent('customer_document_summary_released', { case_id: taxCase.id, document_id: document.id, summary_id: summary.id, actor_role: actor.role || '' }, req);
+    await sendCaseTransactionalEmail(taxCase, 'professional_review_complete', `/dashboard.html?case=${encodeURIComponent(taxCase.id)}`, req, { document_id: document.id, summary_id: summary.id, released: true });
+    res.json({ ok: true, summary, document: safeDocumentSummary(store.getDocument(document.id)) });
+  } catch (error) {
+    res.status(409).json({ ok: false, error: error.message });
+  }
+});
+
 app.get('/api/platform/launch-stage-checklist', (req, res) => {
   const productionReadiness = productionReadinessSummary();
   const liveReadiness = buildLiveReadiness({ store, configuredVendors: configuredVendors() });
@@ -751,7 +1339,378 @@ app.get('/api/platform/demo-data-preview', (req, res) => {
 });
 
 app.get('/api/tax/official-form-readiness-matrix', (req, res) => {
-  res.json({ ok: true, version: APP_VERSION, matrix: buildOfficialFormReadinessMatrix({ store }) });
+  const storage = store.storageSummary();
+  res.json({
+    ok: true,
+    version: APP_VERSION,
+    engine_version: OFFICIAL_IRS_WORKSPACE_VERSION,
+    matrix: buildComprehensiveOfficialIrsReadinessMatrix(process.env, storage),
+    legacy_matrix: buildOfficialFormReadinessMatrix({ store })
+  });
+});
+
+app.get('/api/tax/official-irs-forms/catalog', (req, res) => {
+  res.json({ ok: true, version: APP_VERSION, engine_version: OFFICIAL_IRS_WORKSPACE_VERSION, catalog: buildOfficialIrsCatalog() });
+});
+
+app.get('/api/tax/official-irs-forms/controlled-paid-pilot-status', (req, res) => {
+  const gate = buildOfficialIrsPaidPilotGate(process.env, store.storageSummary());
+  res.json({
+    ok: true,
+    version: APP_VERSION,
+    ready_for_controlled_paid_real_user_drafts: gate.readyForControlledPaidRealUserDrafts,
+    scope_when_ready: gate.scopeWhenReady,
+    render_note: gate.renderNote,
+    public_blocker_count: gate.blockers.length
+  });
+});
+
+app.get('/api/tax/official-irs-forms/:formKey/guided-schema', requireUser, (req, res) => {
+  const schema = buildOfficialIrsGuidedSchema(req.params.formKey, { includeTechnical: false, includeBlocked: false });
+  if (!schema) return res.status(404).json({ ok: false, error: 'Official IRS form not found.' });
+  return res.json({ ok: true, version: APP_VERSION, schema });
+});
+
+app.post('/api/tax/official-irs-forms/:formKey/validate', requireUser, (req, res) => {
+  const body = req.body || {};
+  const sampleMode = body.sample_mode === true || body.sample_mode === 'true';
+  const gate = buildOfficialIrsPaidPilotGate(process.env, store.storageSummary());
+  const allowSensitive = !sampleMode && gate.readyForControlledPaidRealUserDrafts;
+  const validation = validateOfficialIrsAnswers(req.params.formKey, body.answers || {}, { allowSensitive, allowPreparerFields: false });
+  return res.status(validation.ok ? 200 : 400).json({
+    ok: validation.ok,
+    version: APP_VERSION,
+    validation,
+    real_user_gate_ready: gate.readyForControlledPaidRealUserDrafts,
+    sample_mode: sampleMode
+  });
+});
+
+function officialIrsCase(req, res) {
+  const taxCase = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
+  if (!taxCase || !userCanAccessCase(req.user, taxCase)) {
+    res.status(404).json({ ok: false, error: 'Case not found.' });
+    return null;
+  }
+  return taxCase;
+}
+
+app.get('/api/cases/:id/official-irs-forms/:formKey/session', requireUser, (req, res) => {
+  const taxCase = officialIrsCase(req, res);
+  if (!taxCase) return;
+  const session = store.find('official_form_sessions', (item) => item.case_id === taxCase.id && item.form_key === req.params.formKey && !item.deleted_at);
+  if (!session) return res.json({ ok: true, version: APP_VERSION, session: null });
+  try {
+    const answers = store.openSensitiveJson(session.secure_payload || {});
+    return res.json({
+      ok: true,
+      version: APP_VERSION,
+      session: {
+        id: session.id,
+        case_id: session.case_id,
+        form_key: session.form_key,
+        form_number: session.form_number,
+        language: session.language,
+        status: session.status,
+        sample_mode: Boolean(session.sample_mode),
+        answer_count: session.answer_count,
+        updated_at: session.updated_at,
+        answers
+      }
+    });
+  } catch (error) {
+    return res.status(500).json({ ok: false, error: 'The encrypted form session could not be opened safely.' });
+  }
+});
+
+app.post('/api/cases/:id/official-irs-forms/:formKey/session', requireUser, (req, res) => {
+  const taxCase = officialIrsCase(req, res);
+  if (!taxCase) return;
+  const body = req.body || {};
+  const sampleMode = body.sample_mode === true || body.sample_mode === 'true';
+  const gate = buildOfficialIrsPaidPilotGate(process.env, store.storageSummary());
+  if (!sampleMode && !gate.readyForControlledPaidRealUserDrafts) {
+    return res.status(503).json({ ok: false, error: 'Real taxpayer form entry remains blocked until the controlled paid-pilot security and review gates pass.', blockers: gate.blockers });
+  }
+  const validation = validateOfficialIrsAnswers(req.params.formKey, body.answers || {}, { allowSensitive: !sampleMode, allowPreparerFields: false });
+  if (!validation.ok) return res.status(400).json({ ok: false, validation });
+  const securePayload = store.sealSensitiveJson(validation.accepted);
+  const existing = store.find('official_form_sessions', (item) => item.case_id === taxCase.id && item.form_key === req.params.formKey && !item.deleted_at);
+  const payload = {
+    case_id: taxCase.id,
+    user_id: req.user.id,
+    form_key: validation.form.key,
+    form_number: validation.form.formNumber,
+    language: validation.form.language,
+    status: 'saved_for_review',
+    sample_mode: sampleMode,
+    answer_count: validation.acceptedCount,
+    rejected_count: validation.rejectedCount,
+    secure_payload: securePayload,
+    professional_review_required: true,
+    not_filed: true
+  };
+  const session = existing ? store.update('official_form_sessions', existing.id, payload) : store.insert('official_form_sessions', payload);
+  store.addEvent('official_irs_form_session_saved', { case_id: taxCase.id, form_key: validation.form.key, answer_count: validation.acceptedCount, sample_mode: sampleMode }, req);
+  return res.json({ ok: true, version: APP_VERSION, session: { id: session.id, form_key: session.form_key, form_number: session.form_number, status: session.status, sample_mode: session.sample_mode, answer_count: session.answer_count, updated_at: session.updated_at }, validation: { warnings: validation.warnings, rejected: validation.rejected } });
+});
+
+app.post('/api/cases/:id/official-irs-forms/:formKey/draft-pdf', requireUser, async (req, res) => {
+  const taxCase = officialIrsCase(req, res);
+  if (!taxCase) return;
+  const body = req.body || {};
+  const sampleMode = body.sample_mode === true || body.sample_mode === 'true';
+  const gate = buildOfficialIrsPaidPilotGate(process.env, store.storageSummary());
+  if (!sampleMode && !gate.readyForControlledPaidRealUserDrafts) {
+    return res.status(503).json({ ok: false, error: 'Real taxpayer draft generation remains blocked until the controlled paid-pilot security and review gates pass.', blockers: gate.blockers });
+  }
+  try {
+    const answers = body.use_safe_sample === true ? buildOfficialIrsSafeSampleAnswers(req.params.formKey, { maxFields: 30 }) : (body.answers || {});
+    const result = await createOfficialIrsDraftPdfBuffer(req.params.formKey, answers, { allowSensitive: !sampleMode || body.use_safe_sample === true, allowPreparerFields: false });
+    let artifact = store.insert('official_form_draft_artifacts', {
+      case_id: taxCase.id,
+      user_id: req.user.id,
+      form_key: result.form.key,
+      form_number: result.form.formNumber,
+      language: result.form.language,
+      status: 'review_copy_generated_not_filed',
+      sample_mode: sampleMode || body.use_safe_sample === true,
+      sha256: result.sha256,
+      byte_length: result.buffer.length,
+      written_field_count: result.writtenCount,
+      write_failure_count: result.writeFailureCount,
+      professional_review_required: true,
+      professional_review_status: 'not_reviewed',
+      owner_release_status: 'not_released',
+      signature_fields_blank: true,
+      government_fields_blank: true,
+      not_filed: true,
+      filing_status: 'not_submitted'
+    });
+    const safeName = String(result.form.formNumber || 'irs-form').replace(/[^A-Za-z0-9_-]+/g, '-').toLowerCase();
+    const storedDocument = store.saveGeneratedDocument(taxCase.id, {
+      buffer: result.buffer,
+      originalname: `justice-tax-solutions-${safeName}-review-draft-not-filed.pdf`,
+      mimetype: 'application/pdf',
+      documentType: 'official_irs_review_draft_not_filed',
+      sourceArtifactId: artifact.id
+    });
+    artifact = store.update('official_form_draft_artifacts', artifact.id, { document_id: storedDocument.id, encrypted_storage_status: 'stored_encrypted' }) || artifact;
+    store.addEvent('official_irs_review_draft_generated', { case_id: taxCase.id, form_key: result.form.key, artifact_id: artifact.id, document_id: storedDocument.id, sample_mode: artifact.sample_mode, written_field_count: result.writtenCount }, req);
+    await sendCaseTransactionalEmail(taxCase, 'draft_ready', `/official-irs-form-preparation.html?case=${encodeURIComponent(taxCase.id)}&form=${encodeURIComponent(result.form.key)}`, req, { artifact_id: artifact.id, form_key: result.form.key, sample_mode: artifact.sample_mode });
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="justice-tax-solutions-${safeName}-review-draft-not-filed.pdf"`);
+    res.setHeader('X-JTS-Draft-Sha256', result.sha256);
+    res.setHeader('X-JTS-Artifact-Id', artifact.id);
+    res.setHeader('X-JTS-Document-Id', storedDocument.id);
+    return res.send(result.buffer);
+  } catch (error) {
+    return res.status(400).json({ ok: false, error: error.message });
+  }
+});
+
+app.get('/api/staff/official-irs-forms/:formKey/guided-schema', requireStaff, (req, res) => {
+  const schema = buildOfficialIrsGuidedSchema(req.params.formKey, { includeTechnical: true, includeBlocked: req.query.include_blocked === 'true' });
+  if (!schema) return res.status(404).json({ ok: false, error: 'Official IRS form not found.' });
+  return res.json({ ok: true, version: APP_VERSION, schema });
+});
+
+app.post('/api/staff/official-irs-forms/:formKey/draft-pdf', requireStaff, async (req, res) => {
+  const body = req.body || {};
+  const sampleMode = body.sample_mode === true || body.sample_mode === 'true' || body.use_safe_sample === true;
+  const gate = buildOfficialIrsPaidPilotGate(process.env, store.storageSummary());
+  if (!sampleMode && !gate.readyForControlledPaidRealUserDrafts) {
+    return res.status(503).json({ ok: false, error: 'Real taxpayer draft generation remains blocked until the controlled paid-pilot gates pass.', blockers: gate.blockers });
+  }
+  const actor = req.user || req.staff || {};
+  const allowPreparerFields = ['professional', 'admin', 'owner'].includes(String(actor.role || '').toLowerCase()) && body.include_preparer_fields === true;
+  try {
+    const answers = body.use_safe_sample === true ? buildOfficialIrsSafeSampleAnswers(req.params.formKey, { maxFields: 30 }) : (body.answers || {});
+    const result = await createOfficialIrsDraftPdfBuffer(req.params.formKey, answers, { allowSensitive: !sampleMode || body.use_safe_sample === true, allowPreparerFields });
+    const safeName = String(result.form.formNumber || 'irs-form').replace(/[^A-Za-z0-9_-]+/g, '-').toLowerCase();
+    let artifact = null;
+    let storedDocument = null;
+    const linkedCase = body.case_id ? store.find('cases', (item) => item.id === body.case_id && !item.deleted_at) : null;
+    if (linkedCase) {
+      artifact = store.insert('official_form_draft_artifacts', {
+        case_id: linkedCase.id,
+        user_id: linkedCase.user_id || '',
+        generated_by_user_id: actor.id || '',
+        form_key: result.form.key,
+        form_number: result.form.formNumber,
+        language: result.form.language,
+        status: 'staff_review_copy_generated_not_filed',
+        sample_mode: sampleMode,
+        sha256: result.sha256,
+        byte_length: result.buffer.length,
+        written_field_count: result.writtenCount,
+        write_failure_count: result.writeFailureCount,
+        professional_review_required: true,
+        professional_review_status: 'not_reviewed',
+        owner_release_status: 'not_released',
+        signature_fields_blank: true,
+        government_fields_blank: true,
+        not_filed: true,
+        filing_status: 'not_submitted'
+      });
+      storedDocument = store.saveGeneratedDocument(linkedCase.id, {
+        buffer: result.buffer,
+        originalname: `justice-tax-solutions-${safeName}-staff-review-draft-not-filed.pdf`,
+        mimetype: 'application/pdf',
+        documentType: 'official_irs_staff_review_draft_not_filed',
+        sourceArtifactId: artifact.id
+      });
+      artifact = store.update('official_form_draft_artifacts', artifact.id, { document_id: storedDocument.id, encrypted_storage_status: 'stored_encrypted' }) || artifact;
+    }
+    store.addEvent('staff_official_irs_review_draft_generated', { case_id: linkedCase ? linkedCase.id : '', form_key: result.form.key, artifact_id: artifact ? artifact.id : '', document_id: storedDocument ? storedDocument.id : '', actor_role: actor.role || 'staff', sample_mode: sampleMode, written_field_count: result.writtenCount }, req);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="justice-tax-solutions-${safeName}-staff-review-draft-not-filed.pdf"`);
+    res.setHeader('X-JTS-Draft-Sha256', result.sha256);
+    if (artifact) res.setHeader('X-JTS-Artifact-Id', artifact.id);
+    if (storedDocument) res.setHeader('X-JTS-Document-Id', storedDocument.id);
+    return res.send(result.buffer);
+  } catch (error) {
+    return res.status(400).json({ ok: false, error: error.message });
+  }
+});
+
+
+app.get('/api/staff/official-irs-forms/controlled-paid-pilot-gate', requireStaff, (req, res) => {
+  return res.json({ ok: true, version: APP_VERSION, gate: buildOfficialIrsPaidPilotGate(process.env, store.storageSummary()) });
+});
+
+app.get('/api/cases/:id/official-irs-form-artifacts', requireUser, (req, res) => {
+  const taxCase = officialIrsCase(req, res);
+  if (!taxCase) return;
+  const artifacts = store.list('official_form_draft_artifacts', (item) => item.case_id === taxCase.id && !item.deleted_at).map((item) => ({
+    id: item.id,
+    case_id: item.case_id,
+    form_key: item.form_key,
+    form_number: item.form_number,
+    language: item.language,
+    document_id: item.document_id || '',
+    status: item.status,
+    sample_mode: Boolean(item.sample_mode),
+    professional_review_status: item.professional_review_status || 'not_reviewed',
+    owner_release_status: item.owner_release_status || 'not_released',
+    not_filed: item.not_filed !== false,
+    filing_status: item.filing_status || 'not_submitted',
+    created_at: item.created_at,
+    updated_at: item.updated_at
+  }));
+  return res.json({ ok: true, version: APP_VERSION, artifacts });
+});
+
+app.get('/api/staff/official-irs-form-artifacts/:id/download', requireStaff, (req, res) => {
+  const artifact = store.find('official_form_draft_artifacts', (item) => item.id === req.params.id && !item.deleted_at);
+  if (!artifact || !artifact.document_id) return res.status(404).json({ ok: false, error: 'Stored review draft not found.' });
+  const document = store.getDocument(artifact.document_id);
+  const buffer = document && document.case_id === artifact.case_id ? store.readUploadedFile(document) : null;
+  if (!document || !buffer) return res.status(404).json({ ok: false, error: 'Stored review draft not found.' });
+  store.logAccess('official_irs_artifact_downloaded', { artifact_id: artifact.id, case_id: artifact.case_id, document_id: document.id, actor_user_id: req.user && req.user.id, actor_role: req.user && req.user.role }, req);
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `attachment; filename="${String(document.original_name || 'official-irs-review-draft-not-filed.pdf').replace(/"/g, '')}"`);
+  res.setHeader('X-JTS-Draft-Sha256', artifact.sha256 || document.sha256 || '');
+  return res.send(buffer);
+});
+
+app.get('/api/staff/official-irs-form-artifacts', requireStaff, (req, res) => {
+  const artifacts = store.list('official_form_draft_artifacts', (item) => !item.deleted_at).map((item) => ({
+    id: item.id,
+    case_id: item.case_id,
+    form_key: item.form_key,
+    form_number: item.form_number,
+    language: item.language,
+    document_id: item.document_id || '',
+    status: item.status,
+    sample_mode: Boolean(item.sample_mode),
+    written_field_count: item.written_field_count,
+    professional_review_status: item.professional_review_status || 'not_reviewed',
+    owner_release_status: item.owner_release_status || 'not_released',
+    not_filed: item.not_filed !== false,
+    created_at: item.created_at,
+    updated_at: item.updated_at
+  }));
+  return res.json({ ok: true, version: APP_VERSION, artifacts });
+});
+
+app.post('/api/professional/official-irs-form-artifacts/:id/signoff', requirePermission('review:signoff'), (req, res) => {
+  const actor = req.user || {};
+  if (String(actor.role || '').toLowerCase() !== 'professional') {
+    return res.status(403).json({ ok: false, error: 'A verified professional account is required for professional form signoff.' });
+  }
+  const professional = store.find('professionals', (item) => !item.deleted_at && String(item.email || '').toLowerCase() === String(actor.email || '').toLowerCase());
+  if (!professional) return res.status(403).json({ ok: false, error: 'No verified professional profile is linked to this account.' });
+  const verification = buildCredentialVerificationPlan(professional);
+  if (!verification.approved_for_final_release) {
+    return res.status(403).json({ ok: false, error: 'Professional credentials or scope are not approved for final review.', verification });
+  }
+  const artifact = store.find('official_form_draft_artifacts', (item) => item.id === req.params.id && !item.deleted_at);
+  if (!artifact) return res.status(404).json({ ok: false, error: 'Draft artifact not found.' });
+  const body = req.body || {};
+  const status = String(body.status || '').toLowerCase();
+  if (!['professionally_approved', 'changes_requested'].includes(status)) {
+    return res.status(400).json({ ok: false, error: 'Status must be professionally_approved or changes_requested.' });
+  }
+  const signoff = store.insert('professional_signoffs', {
+    case_id: artifact.case_id || '',
+    artifact_id: artifact.id,
+    form_key: artifact.form_key,
+    form_number: artifact.form_number,
+    professional_id: professional.id,
+    user_id: actor.id,
+    role_key: professional.role_key,
+    credential_status: professional.credential_status,
+    status,
+    scope_confirmed: body.scope_confirmed === true,
+    official_instructions_checked: body.official_instructions_checked === true,
+    source_records_checked: body.source_records_checked === true,
+    calculations_checked: body.calculations_checked === true,
+    visual_review_completed: body.visual_review_completed === true,
+    signature_fields_confirmed_blank: body.signature_fields_confirmed_blank === true,
+    government_fields_confirmed_blank: body.government_fields_confirmed_blank === true,
+    notes: safeDisplay(body.notes || '', 2000),
+    signed_at: new Date().toISOString()
+  });
+  const requiredConfirmations = ['scope_confirmed','official_instructions_checked','source_records_checked','visual_review_completed','signature_fields_confirmed_blank','government_fields_confirmed_blank'];
+  const missingConfirmations = requiredConfirmations.filter((key) => !signoff[key]);
+  if (status === 'professionally_approved' && missingConfirmations.length) {
+    store.remove('professional_signoffs', signoff.id);
+    return res.status(400).json({ ok: false, error: 'All required professional-review confirmations must be completed before approval.', missing_confirmations: missingConfirmations });
+  }
+  const updated = store.update('official_form_draft_artifacts', artifact.id, {
+    professional_review_status: status,
+    professional_signoff_id: signoff.id,
+    professional_id: professional.id,
+    professional_reviewed_at: new Date().toISOString(),
+    status: status === 'professionally_approved' ? 'professional_review_complete_owner_release_pending' : 'changes_requested'
+  });
+  store.addEvent('official_irs_form_professional_signoff_recorded', { artifact_id: artifact.id, form_key: artifact.form_key, professional_id: professional.id, status }, req);
+  return res.json({ ok: true, version: APP_VERSION, artifact: updated, signoff: { id: signoff.id, status: signoff.status, signed_at: signoff.signed_at } });
+});
+
+app.post('/api/admin/official-irs-form-artifacts/:id/owner-release', adminGuard, (req, res) => {
+  const artifact = store.find('official_form_draft_artifacts', (item) => item.id === req.params.id && !item.deleted_at);
+  if (!artifact) return res.status(404).json({ ok: false, error: 'Draft artifact not found.' });
+  if (artifact.professional_review_status !== 'professionally_approved') {
+    return res.status(409).json({ ok: false, error: 'Professional approval is required before owner release.' });
+  }
+  const gate = buildOfficialIrsPaidPilotGate(process.env, store.storageSummary());
+  if (!gate.readyForControlledPaidRealUserDrafts) {
+    return res.status(503).json({ ok: false, error: 'Owner release remains blocked until the controlled paid-pilot gates pass.', blockers: gate.blockers });
+  }
+  const body = req.body || {};
+  if (body.approve !== true) return res.status(400).json({ ok: false, error: 'Set approve=true to record owner release.' });
+  const updated = store.update('official_form_draft_artifacts', artifact.id, {
+    owner_release_status: 'released_for_customer_signature_review',
+    owner_released_by: (req.user && req.user.id) || (req.staff && req.staff.id) || 'admin-token',
+    owner_released_at: new Date().toISOString(),
+    status: 'released_for_customer_signature_review_not_filed',
+    not_filed: true,
+    filing_status: 'not_submitted'
+  });
+  store.addEvent('official_irs_form_owner_release_recorded', { artifact_id: artifact.id, form_key: artifact.form_key, filing_status: 'not_submitted' }, req);
+  return res.json({ ok: true, version: APP_VERSION, artifact: updated, warning: 'Owner release does not sign, file, transmit, or guarantee IRS acceptance.' });
 });
 
 app.get('/api/tax/ai-form-completion-policy', (req, res) => {
@@ -903,11 +1862,162 @@ app.get('/api/me', (req, res) => {
   res.json({ ok: true, user: user ? publicUser(ensureReferralCode(user)) : null });
 });
 
-app.post('/api/signup', async (req, res) => {
+
+app.get('/api/platform/privacy-assurance', (req, res) => {
+  res.json({ ok: true, version: APP_VERSION, assurance: privacyAssurance.publicAssurance(req.query.language || 'English'), ai_document_consent: privacyAssurance.AI_DOCUMENT_CONSENT, live_document_processing_enabled: process.env.ACCEPT_LIVE_SENSITIVE_DOCUMENTS === 'true' && process.env.OWNER_APPROVED_LIVE_DOCUMENT_INTELLIGENCE === 'true' });
+});
+
+app.get('/api/account/mfa/status', requireMfaSessionUser, (req, res) => {
+  res.json({ ok: true, mfa: mfa.publicMfaStatus(store, req.user), session: { auth_stage: (currentSession(req) || {}).auth_stage || '', mfa_verified: Boolean((currentSession(req) || {}).mfa) } });
+});
+
+app.post('/api/account/mfa/enroll', authLimiter, requireMfaSessionUser, async (req, res) => {
+  const enrollment = mfa.startEnrollment(store, req.user);
+  const qr_data_url = await QRCode.toDataURL(enrollment.otpauth_uri, { errorCorrectionLevel: 'M', margin: 1, width: 240 });
+  store.addEvent('mfa_enrollment_started', { user_id: req.user.id, role: req.user.role || '' }, req);
+  res.json({ ok: true, secret: enrollment.secret, otpauth_uri: enrollment.otpauth_uri, qr_data_url, warning: 'Store the recovery codes securely after confirmation. The QR code and secret will not be shown again in production.' });
+});
+
+app.post('/api/account/mfa/confirm', authLimiter, requireMfaSessionUser, (req, res) => {
+  try {
+    const result = mfa.confirmEnrollment(store, req.user, (req.body || {}).code || '');
+    issueSession(res, req.user, { authStage: 'complete', mfaVerified: true });
+    store.addEvent('mfa_enrollment_confirmed', { user_id: req.user.id, role: req.user.role || '' }, req);
+    res.json({ ok: true, mfa: mfa.publicMfaStatus(store, req.user), recovery_codes: result.recovery_codes, warning: 'Save these one-time recovery codes now. They will not be shown again.' });
+  } catch (error) { res.status(400).json({ ok: false, error: error.message }); }
+});
+
+app.post('/api/account/mfa/verify', authLimiter, requireMfaSessionUser, (req, res) => {
+  const result = mfa.verifyUserCode(store, req.user, (req.body || {}).code || '');
+  if (!result.ok) return res.status(401).json({ ok: false, error: result.error, mfa_required: true });
+  issueSession(res, req.user, { authStage: 'complete', mfaVerified: true });
+  store.addEvent('mfa_login_completed', { user_id: req.user.id, method: result.method }, req);
+  res.json({ ok: true, user: publicUser(req.user), mfa: mfa.publicMfaStatus(store, req.user) });
+});
+
+app.post('/api/account/mfa/recovery-codes/regenerate', requireUser, requireRecentMfa(), (req, res) => {
+  try {
+    const codes = mfa.regenerateRecoveryCodes(store, req.user, (req.body || {}).code || '');
+    res.json({ ok: true, recovery_codes: codes, warning: 'Save these one-time codes now. Existing unused codes were revoked.' });
+  } catch (error) { res.status(400).json({ ok: false, error: error.message }); }
+});
+
+app.get('/api/cases/:caseId/privacy-choice', requireUser, (req, res) => {
+  const taxCase = store.find('cases', (row) => row.id === req.params.caseId && !row.deleted_at);
+  if (!taxCase || (!isStaff(req.user) && taxCase.user_id !== req.user.id)) return res.status(404).json({ ok: false, error: 'Case not found.' });
+  res.json({ ok: true, choice: privacyAssurance.activePrivacyChoice(store, { userId: taxCase.user_id, caseId: taxCase.id }), policy: privacyAssurance.AI_DOCUMENT_CONSENT, assurance: privacyAssurance.publicAssurance(taxCase.language || 'English') });
+});
+
+app.post('/api/cases/:caseId/privacy-choice', requireUser, (req, res) => {
+  const taxCase = store.find('cases', (row) => row.id === req.params.caseId && !row.deleted_at);
+  if (!taxCase || (!isStaff(req.user) && taxCase.user_id !== req.user.id)) return res.status(404).json({ ok: false, error: 'Case not found.' });
   const body = req.body || {};
-  const email = String(body.email || '').trim().toLowerCase();
+  const consented = body.ai_redacted_analysis_authorized === true || String(body.choice || '') === 'ai_redacted_analysis';
+  const humanOnly = body.human_only === true || String(body.choice || '') === 'human_only';
+  if (!consented && !humanOnly) return res.status(400).json({ ok: false, error: 'Choose AI-assisted redacted analysis or a human-only path.' });
+  const choice = privacyAssurance.recordPrivacyChoice(store, { userId: taxCase.user_id || req.user.id, caseId: taxCase.id, consented, humanOnly, source: isStaff(req.user) ? 'staff_with_customer_instruction' : 'customer' });
+  store.addEvent('document_privacy_choice_recorded', { case_id: taxCase.id, status: choice.status }, req);
+  res.json({ ok: true, choice });
+});
+
+app.get('/api/platform/transactional-email-readiness', adminGuard, (req, res) => {
+  res.json({ ok: true, version: APP_VERSION, email: transactionalEmail.providerStatus(process.env), templates: Object.keys(transactionalEmail.TEMPLATES) });
+});
+
+app.get('/api/admin/production-foundation', adminGuard, async (req, res) => {
+  try {
+    const [databaseHealth, migrations, xfa] = await Promise.all([
+      store.health(),
+      store.migrationStatus(),
+      xfaCompatibility.inventory(path.join(__dirname, 'assets', 'official-forms'))
+    ]);
+    const users = store.list('users', (row) => !row.deleted_at);
+    const privileged = users.filter((row) => mfa.isPrivilegedRole(row.role));
+    const enrolledPrivileged = privileged.filter((row) => mfa.publicMfaStatus(store, row).enrolled);
+    const ai = aiDocumentReadiness(process.env);
+    const policies = operationalPolicies.readiness(store);
+    const commercial = { templates: commercialTerms.ensureTemplates(store), approval: commercialTerms.currentCommercialApproval(store), pricing_snapshot: commercialTerms.pricingSnapshot() };
+    const externalGates = {
+      stripe_key: Boolean(process.env.STRIPE_SECRET_KEY),
+      stripe_webhook: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
+      live_sensitive_documents: process.env.ALLOW_LIVE_SENSITIVE_UPLOADS === 'true' && process.env.ACCEPT_LIVE_SENSITIVE_DOCUMENTS === 'true' && process.env.SECURITY_GO_LIVE_APPROVED === 'true',
+      private_storage_configured: ['s3','r2'].includes(String(process.env.DOCUMENT_STORAGE_PROVIDER || '').toLowerCase()) || process.env.PERSISTENT_DISK_CONFIRMED === 'true',
+      malware_scanner_configured: String(process.env.MALWARE_SCANNING_PROVIDER || 'disabled').toLowerCase() !== 'disabled',
+      backup_restore_tested: process.env.BACKUP_RESTORE_TESTED === 'true',
+      owner_paid_pilot_approved: process.env.OWNER_APPROVED_CONTROLLED_PAID_FORM_PILOT === 'true'
+    };
+    res.json({
+      ok: true,
+      version: APP_VERSION,
+      storage: store.storageSummary(),
+      database_health: databaseHealth,
+      migrations,
+      mfa: { privileged_accounts: privileged.length, enrolled_privileged: enrolledPrivileged.length, required_in_production: String(process.env.PRIVILEGED_MFA_REQUIRED || (process.env.NODE_ENV === 'production' ? 'true' : 'false')).toLowerCase() === 'true' },
+      email: transactionalEmail.providerStatus(process.env),
+      policies,
+      commercial,
+      ai: { provider_count: ai.policies.length, approved_ready_count: ai.eligible_document_vendors.length, configured_vendors: ai.configured_vendors, policies: ai.policies },
+      xfa: { total_pdfs: xfa.total_pdfs, xfa_count: xfa.xfa_count, blocked_count: xfa.blocked_count, decision: xfa.sdk_evaluation.current_decision },
+      tax_calculations: taxCalculationEngine.readiness ? taxCalculationEngine.readiness() : { version: taxCalculationEngine.VERSION || '0.1.84' },
+      external_gates: externalGates,
+      truth_boundary: 'Code readiness, configuration fields, and owner approval records do not prove that an external provider, production backup, restore, payment, email, scanner, OCR, AI, or professional workflow has passed a live end-to-end test.'
+    });
+  } catch (error) {
+    res.status(503).json({ ok: false, error: 'Production foundation status could not be verified safely.', detail: process.env.NODE_ENV === 'production' ? undefined : error.message });
+  }
+});
+
+app.get('/api/admin/guided-expansion-ledger', adminGuard, (req, res) => res.json({ ok: true, version: APP_VERSION, ledger: guidedExpansionLedger.summary() }));
+
+app.get('/api/admin/operational-policies', adminGuard, (req, res) => {
+  res.json({ ok: true, version: APP_VERSION, readiness: operationalPolicies.readiness(store) });
+});
+
+app.post('/api/admin/operational-policies/:policyKey/approve', adminGuard, requireRecentMfa(), (req, res) => {
+  try { res.json({ ok: true, policy: operationalPolicies.approvePolicy(store, { policyKey: req.params.policyKey, actor: req.user || req.staff || {}, notes: (req.body || {}).notes || '', reviewDate: (req.body || {}).next_review_at || '' }) }); }
+  catch (error) { res.status(400).json({ ok: false, error: error.message }); }
+});
+
+app.post('/api/admin/security-incidents', adminGuard, requireRecentMfa(), (req, res) => {
+  res.json({ ok: true, incident: operationalPolicies.createIncident(store, { actor: req.user || req.staff || {}, category: (req.body || {}).category, severity: (req.body || {}).severity, summary: (req.body || {}).summary }) });
+});
+
+app.post('/api/admin/incident-tabletop-exercises', adminGuard, requireRecentMfa(), (req, res) => {
+  res.json({ ok: true, exercise: operationalPolicies.recordTabletopExercise(store, { actor: req.user || req.staff || {}, scenario: (req.body || {}).scenario, participants: (req.body || {}).participants, findings: (req.body || {}).findings, actions: (req.body || {}).actions }) });
+});
+
+app.get('/api/admin/commercial-terms', adminGuard, (req, res) => {
+  res.json({ ok: true, version: APP_VERSION, templates: commercialTerms.ensureTemplates(store), pricing: commercialTerms.pricingSnapshot(), approval: commercialTerms.currentCommercialApproval(store) });
+});
+
+app.post('/api/admin/commercial-terms/approve', adminGuard, requireRecentMfa(), (req, res) => {
+  try { res.json({ ok: true, approval: commercialTerms.approveCommercialTerms(store, { actor: req.user || req.staff || {}, notes: (req.body || {}).notes || '' }) }); }
+  catch (error) { res.status(400).json({ ok: false, error: error.message }); }
+});
+
+app.get('/api/cases/:caseId/engagement/:serviceKey', requireUser, (req, res) => {
+  const taxCase = store.find('cases', (row) => row.id === req.params.caseId && !row.deleted_at);
+  if (!taxCase || (!isStaff(req.user) && taxCase.user_id !== req.user.id)) return res.status(404).json({ ok: false, error: 'Case not found.' });
+  const quote = store.list('quotes', (row) => row.case_id === taxCase.id && !row.deleted_at).sort((a,b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0))[0] || null;
+  res.json({ ok: true, engagement: commercialTerms.buildEngagement(store, { caseData: taxCase, user: req.user, serviceKey: req.params.serviceKey, quote }) });
+});
+
+app.post('/api/cases/:caseId/engagement/:serviceKey/accept', requireUser, (req, res) => {
+  const taxCase = store.find('cases', (row) => row.id === req.params.caseId && !row.deleted_at);
+  if (!taxCase || (!isStaff(req.user) && taxCase.user_id !== req.user.id)) return res.status(404).json({ ok: false, error: 'Case not found.' });
+  try {
+    const quote = store.list('quotes', (row) => row.case_id === taxCase.id && !row.deleted_at).sort((a,b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0))[0] || null;
+    const engagement = commercialTerms.buildEngagement(store, { caseData: taxCase, user: req.user, serviceKey: req.params.serviceKey, quote });
+    const acceptance = commercialTerms.acceptEngagement(store, { engagement, user: req.user, acknowledgments: (req.body || {}).acknowledgments || {} });
+    res.json({ ok: true, acceptance, checkout: commercialTerms.checkoutAllowed(store, { caseId: taxCase.id, serviceKey: req.params.serviceKey, userId: req.user.id }) });
+  } catch (error) { res.status(400).json({ ok: false, error: error.message }); }
+});
+
+app.post('/api/signup', authLimiter, async (req, res) => {
+  const body = req.body || {};
+  const email = normalizeEmail(body.email || '');
   const password = String(body.password || '');
-  if (!email || !email.includes('@') || password.length < 6) return res.status(400).json({ ok: false, error: 'Enter an email and a password of at least 6 characters.' });
+  if (!isReasonableEmail(email) || password.length < 8) return res.status(400).json({ ok: false, error: 'Enter an email and a password of at least 8 characters.' });
   const existing = store.find('users', (u) => !u.deleted_at && String(u.email || '').toLowerCase() === email);
   if (existing) return res.status(409).json({ ok: false, error: 'That email already has an account. Please sign in.' });
   const requestedRole = String(body.role || 'client').toLowerCase();
@@ -930,36 +2040,427 @@ app.post('/api/signup', async (req, res) => {
   });
   const verification = store.createTokenRecord('email_verification_tokens', { user_id: user.id, email: user.email, purpose: 'email_verification' }, 24 * 60);
   store.addEvent('signup_completed', { user_id: user.id, role: user.role, referred: Boolean(user.referred_by_code), verification_created: true }, req);
-  issueSession(res, user);
-  res.json({ ok: true, user: publicUser(user), email_verification_required: true, dev_verification_token: process.env.NODE_ENV === 'production' ? undefined : verification.rawToken });
+  const mfaStatus = mfa.publicMfaStatus(store, user);
+  const authStage = mfaStatus.required ? 'password' : 'complete';
+  issueSession(res, user, { authStage, mfaVerified: false, maxAgeSeconds: mfaStatus.required ? 10 * 60 : 30 * 24 * 60 * 60 });
+  await deliverTransactionalEmailSafely({ to: user.email, templateKey: 'account_confirmation', language: user.language, displayName: user.name, userId: user.id, portalPath: `/verify-email.html?token=${encodeURIComponent(verification.rawToken)}` }, req);
+  res.status(mfaStatus.required ? 202 : 200).json({ ok: true, user: publicUser(user), email_verification_required: true, mfa: mfaStatus, mfa_required: mfaStatus.required, enrollment_required: mfaStatus.required && !mfaStatus.enrolled, dev_verification_token: process.env.NODE_ENV === 'production' ? undefined : verification.rawToken });
 });
 
-app.post('/api/login', async (req, res) => {
-  const email = String((req.body || {}).email || '').trim().toLowerCase();
+app.post('/api/professional-interest', professionalInterestLimiter, (req, res) => {
+  const body = req.body || {};
+  const honeypot = safeDisplay(body.website || body.company_website || '', 200);
+  const name = safeDisplay(body.name || '', 160);
+  const email = normalizeEmail(body.email || '');
+  const credential = safeDisplay(body.credential || '', 120);
+  const serviceArea = safeDisplay(body.service_area || '', 160);
+  const firmName = safeDisplay(body.firm_name || '', 200);
+  const professionalWebsite = safeDisplay(body.professional_website || '', 500);
+  const practiceFocus = safeDisplay(body.practice_focus || '', 1200);
+  const clientTypes = safeDisplay(body.client_types || '', 800);
+  const serviceMode = safeDisplay(body.service_mode || '', 120);
+  const languages = safeDisplay(body.languages || '', 300);
+  const availability = safeDisplay(body.availability || '', 500);
+  const teamSize = safeDisplay(body.team_size || '', 60);
+  const planPreference = safeDisplay(body.plan_preference || '', 60);
+  const professionalGoals = (Array.isArray(body.professional_goals) ? body.professional_goals : [body.professional_goals])
+    .map((value) => safeDisplay(value || '', 80))
+    .filter((value) => ['claim-profile','qualified-inquiries','paid-review-services','team-tools','professional-workspace'].includes(value));
+  const experience = safeDisplay(body.experience || '', 2000);
+  const message = safeDisplay(body.message || '', 1500);
+  const acknowledgment = String(body.accuracy_acknowledgment || '').toLowerCase();
+  if (honeypot) return res.json({ ok: true, message: 'Thank you. Your professional inquiry has been received.' });
+  if (name.length < 2 || !isReasonableEmail(email) || !credential) {
+    return res.status(400).json({ ok: false, error: 'Please enter your name, professional email, and credential or professional role.' });
+  }
+  if (!['yes','true','on','1'].includes(acknowledgment)) {
+    return res.status(400).json({ ok: false, error: 'Please confirm the accuracy and confidentiality acknowledgment.' });
+  }
+  const duplicateCutoff = Date.now() - (15 * 60 * 1000);
+  const recentDuplicate = store.find('professional_interest_inquiries', (item) => !item.deleted_at && normalizeEmail(item.email || '') === email && new Date(item.created_at || 0).getTime() >= duplicateCutoff);
+  if (recentDuplicate) {
+    store.addEvent('professional_interest_duplicate_suppressed', { inquiry_id: recentDuplicate.id, email_hash: hashForAudit(email) }, req);
+    return res.json({ ok: true, message: 'Thank you. Your professional inquiry has already been received and is awaiting review.' });
+  }
+  const inquiry = store.insert('professional_interest_inquiries', {
+    id: `proinq_${uuidv4()}`,
+    name,
+    email,
+    credential,
+    service_area: serviceArea,
+    firm_name: firmName,
+    professional_website: /^https:\/\//i.test(professionalWebsite) ? professionalWebsite : '',
+    practice_focus: practiceFocus,
+    client_types: clientTypes,
+    service_mode: serviceMode,
+    languages,
+    availability,
+    team_size: teamSize,
+    plan_preference: planPreference,
+    professional_goals: [...new Set(professionalGoals)],
+    experience,
+    message,
+    language: safeDisplay(body.language || 'English', 40),
+    status: 'new',
+    source_page: safeDisplay(body.source_page || '/tax-professionals.html', 200)
+  });
+  store.addEvent('professional_interest_submitted', { inquiry_id: inquiry.id, credential: inquiry.credential, service_area: inquiry.service_area, professional_goal_count: inquiry.professional_goals.length, plan_preference: inquiry.plan_preference }, req);
+  return res.json({ ok: true, message: 'Thank you. Your professional inquiry has been received. Our team will review it and contact you if there may be a fit.' });
+});
+
+app.get('/api/staff/professional-interest', requireStaff, (req, res) => {
+  const inquiries = store.list('professional_interest_inquiries').slice(0, Math.min(Number(req.query.limit) || 100, 250));
+  res.json({ ok: true, version: APP_VERSION, inquiries });
+});
+
+
+app.get('/api/professional-directory', (req, res) => {
+  try { res.json({ ok: true, ...professionalDirectory.listProfiles(store, req.query || {}) }); }
+  catch (error) { res.status(503).json({ ok: false, error: 'The professional directory is temporarily unavailable.' }); }
+});
+
+app.get('/api/professional-directory/:slug', (req, res) => {
+  try {
+    const profile = professionalDirectory.getProfile(store, req.params.slug);
+    if (!profile) return res.status(404).json({ ok: false, error: 'Professional profile not found.' });
+    return res.json({ ok: true, profile });
+  } catch (error) { return res.status(503).json({ ok: false, error: 'The professional profile is temporarily unavailable.' }); }
+});
+
+app.post('/api/professional-directory/:slug/correction-request', professionalProfileFeedbackLimiter, (req, res) => {
+  const profile = professionalDirectory.getProfile(store, req.params.slug);
+  if (!profile) return res.status(404).json({ ok: false, error: 'Professional profile not found.' });
+  const body = req.body || {};
+  const requestType = safeDisplay(body.request_type || '', 40).toLowerCase();
+  const relationship = safeDisplay(body.relationship || '', 160);
+  const explanation = safeDisplay(body.explanation || '', 2000);
+  const sourceUrl = safeDisplay(body.source_url || '', 500);
+  const contactEmail = normalizeEmail(body.contact_email || '');
+  const acknowledgment = String(body.accuracy_acknowledgment || '').toLowerCase();
+  if (!['correction','removal','duplicate','outdated-source','other'].includes(requestType)) return res.status(400).json({ ok: false, error: 'Choose the type of profile request.' });
+  if (explanation.length < 20) return res.status(400).json({ ok: false, error: 'Please provide enough detail for us to review the request.' });
+  if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) return res.status(400).json({ ok: false, error: 'Use an https link to a public source.' });
+  if (contactEmail && !isReasonableEmail(contactEmail)) return res.status(400).json({ ok: false, error: 'Enter a valid email address or leave it blank.' });
+  if (!['yes','true','on','1'].includes(acknowledgment)) return res.status(400).json({ ok: false, error: 'Confirm that the request is accurate and contains no confidential taxpayer information.' });
+  const correction = store.insert('professional_profile_corrections', {
+    id: `ppcorr_${uuidv4()}`,
+    slug: profile.slug,
+    profile_name: profile.name,
+    profile_type: profile.profile_type,
+    request_type: requestType,
+    relationship,
+    explanation,
+    source_url: sourceUrl,
+    contact_email: contactEmail,
+    status: 'new',
+    submitted_at: new Date().toISOString()
+  });
+  store.addEvent('professional_profile_correction_requested', { correction_id: correction.id, slug: correction.slug, request_type: correction.request_type }, req);
+  return res.json({ ok: true, request: { id: correction.id, status: correction.status }, message: 'Thank you. We received the profile request and will review the public sources before making any change.' });
+});
+
+app.post('/api/professional-directory/:slug/claim-request', requireUser, (req, res) => {
+  const profile = professionalDirectory.getProfile(store, req.params.slug);
+  if (!profile) return res.status(404).json({ ok: false, error: 'Professional profile not found.' });
+  if (!profile.claimable || !profile.category_policy) return res.status(409).json({ ok: false, error: 'This profile category is not enabled for claims.' });
+  const body = req.body || {};
+  const relationship = safeDisplay(body.relationship || '', 120);
+  const website = safeDisplay(body.website || '', 500);
+  const explanation = safeDisplay(body.explanation || '', 1200);
+  const acknowledgment = String(body.accuracy_acknowledgment || '').toLowerCase();
+  if (!relationship || !['yes','true','on','1'].includes(acknowledgment)) return res.status(400).json({ ok: false, error: 'Please explain your relationship to the profile and confirm the accuracy statement.' });
+  if (website && !/^https:\/\//i.test(website)) return res.status(400).json({ ok: false, error: 'Use an https link from the professional or firm website.' });
+  const existing = professionalDirectory.claimForUser(store, req.user.id, profile.slug);
+  if (existing && ['pending','approved','needs_more_information'].includes(existing.status)) return res.json({ ok: true, claim: existing, message: 'Your profile claim is already being reviewed.' });
+  const claim = store.insert('professional_profile_claims', {
+    id: `ppc_${uuidv4()}`,
+    slug: profile.slug,
+    profile_type: profile.profile_type,
+    profile_name: profile.name,
+    professional_category: profile.professional_category,
+    professional_category_label: profile.professional_category_label,
+    credential_policy: profile.category_policy.credential_review,
+    representation_scope: profile.category_policy.representation_scope,
+    claimable_category: true,
+    user_id: req.user.id,
+    user_email: req.user.email,
+    relationship,
+    website,
+    explanation,
+    status: 'pending',
+    identity_check_complete: false,
+    authority_check_complete: false,
+    credential_check_complete: false,
+    public_source_check_complete: false,
+    owner_approved: false
+  });
+  store.addEvent('professional_profile_claim_requested', { claim_id: claim.id, slug: claim.slug, profile_type: claim.profile_type, professional_category: claim.professional_category }, req);
+  return res.json({ ok: true, claim, message: 'Your claim request was received. The public profile will not change unless the required checks and final approval are completed.' });
+});
+
+app.get('/api/professional-profile/me', requireUser, (req, res) => {
+  const claims = store.list('professional_profile_claims', (row) => !row.deleted_at && row.user_id === req.user.id);
+  const drafts = store.list('professional_profile_drafts', (row) => !row.deleted_at && row.user_id === req.user.id);
+  const profiles = claims.map((claim) => professionalDirectory.getProfile(store, claim.slug)).filter(Boolean);
+  res.json({ ok: true, claims, drafts, profiles });
+});
+
+app.post('/api/professional-directory/:slug/draft', requireUser, (req, res) => {
+  const profile = professionalDirectory.getProfile(store, req.params.slug);
+  if (!profile) return res.status(404).json({ ok: false, error: 'Professional profile not found.' });
+  const claim = professionalDirectory.claimForUser(store, req.user.id, profile.slug);
+  if (!claim || !['pending','needs_more_information','approved'].includes(claim.status)) return res.status(403).json({ ok: false, error: 'Submit a profile claim before suggesting public changes.' });
+  try {
+    const approvedChanges = professionalDirectory.sanitizeDraft(req.body || {});
+    if (!Object.keys(approvedChanges).length) return res.status(400).json({ ok: false, error: 'Add at least one suggested profile change.' });
+    const draft = store.insert('professional_profile_drafts', {
+      id: `ppd_${uuidv4()}`,
+      slug: profile.slug,
+      claim_id: claim.id,
+      user_id: req.user.id,
+      approved_changes: approvedChanges,
+      status: 'submitted'
+    });
+    store.addEvent('professional_profile_draft_submitted', { draft_id: draft.id, claim_id: claim.id, slug: profile.slug }, req);
+    return res.json({ ok: true, draft, message: 'Your suggested changes were saved for review. They are not public yet.' });
+  } catch (error) { return res.status(400).json({ ok: false, error: error.message }); }
+});
+
+app.get('/api/staff/professional-profile-claims', requireStaff, (req, res) => {
+  const claims = store.list('professional_profile_claims').slice(0, Math.min(Number(req.query.limit) || 100, 250));
+  const drafts = store.list('professional_profile_drafts').slice(0, Math.min(Number(req.query.limit) || 100, 250));
+  res.json({ ok: true, version: APP_VERSION, claims, drafts });
+});
+
+app.get('/api/staff/professional-profile-operations', requireStaff, (req, res) => {
+  const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 250);
+  res.json({ ok: true, version: APP_VERSION, ...professionalProfileOperations.buildOperationsBoard(store, { limit }) });
+});
+
+app.post('/api/admin/professional-profile-corrections/:id/status', adminGuard, requireRecentMfa(), (req, res) => {
+  const request = store.find('professional_profile_corrections', (row) => row.id === req.params.id && !row.deleted_at);
+  if (!request) return res.status(404).json({ ok: false, error: 'Profile request not found.' });
+  const body = req.body || {};
+  const status = safeDisplay(body.status || '', 60);
+  if (!['new','under_review','needs_more_information','resolved','declined'].includes(status)) return res.status(400).json({ ok: false, error: 'Choose a supported request status.' });
+  const actionTaken = safeDisplay(body.action_taken || '', 500);
+  if (status === 'resolved' && !actionTaken) return res.status(400).json({ ok: false, error: 'Record the action taken before resolving a profile request.' });
+  const updated = store.update('professional_profile_corrections', request.id, {
+    status,
+    review_notes: safeDisplay(body.review_notes || '', 1600),
+    action_taken: actionTaken,
+    reviewed_at: new Date().toISOString(),
+    reviewed_by: (req.user || req.staff || {}).id || 'admin-token'
+  });
+  store.addEvent('professional_profile_correction_status_changed', { correction_id: request.id, slug: request.slug, status }, req);
+  res.json({ ok: true, request: updated });
+});
+
+app.post('/api/admin/professional-directory/:slug/source-review', adminGuard, requireRecentMfa(), (req, res) => {
+  const profile = professionalDirectory.getProfile(store, req.params.slug);
+  if (!profile) return res.status(404).json({ ok: false, error: 'Professional profile not found.' });
+  const body = req.body || {};
+  const status = safeDisplay(body.status || '', 60);
+  const sourceUrl = safeDisplay(body.source_url || profile.source_url || '', 500);
+  const nextReviewAt = safeDisplay(body.next_review_at || '', 40);
+  if (!['current','update_needed','unavailable','removed'].includes(status)) return res.status(400).json({ ok: false, error: 'Choose a supported source-review status.' });
+  if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) return res.status(400).json({ ok: false, error: 'Use an https public source link.' });
+  if (status === 'current' && !sourceUrl) return res.status(400).json({ ok: false, error: 'A current official public source is required.' });
+  if (status === 'current' && (!Number.isFinite(Date.parse(nextReviewAt)) || Date.parse(nextReviewAt) <= Date.now())) return res.status(400).json({ ok: false, error: 'Set a future source-review date before marking the source current.' });
+  const review = store.insert('professional_profile_source_reviews', {
+    id: `ppsrc_${uuidv4()}`,
+    slug: profile.slug,
+    status,
+    source_url: sourceUrl,
+    notes: safeDisplay(body.notes || '', 1600),
+    reviewed_at: new Date().toISOString(),
+    next_review_at: nextReviewAt,
+    reviewed_by: (req.user || req.staff || {}).id || 'admin-token'
+  });
+  store.addEvent('professional_profile_source_review_recorded', { review_id: review.id, slug: review.slug, status }, req);
+  res.json({ ok: true, review });
+});
+
+app.post('/api/admin/professional-directory/:slug/credential-review', adminGuard, requireRecentMfa(), (req, res) => {
+  const profile = professionalDirectory.getProfile(store, req.params.slug);
+  if (!profile) return res.status(404).json({ ok: false, error: 'Professional profile not found.' });
+  const body = req.body || {};
+  const status = safeDisplay(body.status || '', 60);
+  const sourceUrl = safeDisplay(body.source_url || '', 500);
+  const expiresAt = safeDisplay(body.expires_at || '', 40);
+  const nextReviewAt = safeDisplay(body.next_review_at || '', 40);
+  const dueAt = expiresAt || nextReviewAt;
+  if (!['pending','confirmed','could_not_confirm','expired','not_applicable'].includes(status)) return res.status(400).json({ ok: false, error: 'Choose a supported credential-review status.' });
+  if (status === 'confirmed' && !/^https:\/\//i.test(sourceUrl)) return res.status(400).json({ ok: false, error: 'A current official credential source is required before confirmation.' });
+  if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) return res.status(400).json({ ok: false, error: 'Use an https credential source link.' });
+  if (['confirmed','not_applicable'].includes(status) && (!Number.isFinite(Date.parse(dueAt)) || Date.parse(dueAt) <= Date.now())) return res.status(400).json({ ok: false, error: 'Set a future credential expiration or review date.' });
+  if (status === 'not_applicable' && safeDisplay(body.notes || '', 1600).length < 10) return res.status(400).json({ ok: false, error: 'Explain why credential verification is not applicable.' });
+  const review = store.insert('professional_profile_credential_reviews', {
+    id: `ppcred_${uuidv4()}`,
+    slug: profile.slug,
+    status,
+    credential_type: safeDisplay(body.credential_type || '', 120),
+    jurisdiction: safeDisplay(body.jurisdiction || '', 120),
+    public_label: safeDisplay(body.public_label || 'Credential information reviewed', 120),
+    source_url: sourceUrl,
+    notes: safeDisplay(body.notes || '', 1600),
+    reviewed_at: new Date().toISOString(),
+    expires_at: expiresAt,
+    next_review_at: nextReviewAt,
+    reviewed_by: (req.user || req.staff || {}).id || 'admin-token'
+  });
+  store.addEvent('professional_profile_credential_review_recorded', { review_id: review.id, slug: review.slug, status }, req);
+  res.json({ ok: true, review, profile: professionalDirectory.getProfile(store, profile.slug) });
+});
+
+app.post('/api/admin/professional-profile-claims/:id/evidence', adminGuard, requireRecentMfa(), (req, res) => {
+  const claim = store.find('professional_profile_claims', (row) => row.id === req.params.id && !row.deleted_at);
+  if (!claim) return res.status(404).json({ ok: false, error: 'Profile claim not found.' });
+  const body = req.body || {};
+  const evidenceType = safeDisplay(body.evidence_type || '', 40);
+  const status = safeDisplay(body.status || '', 60);
+  const sourceUrl = safeDisplay(body.source_url || '', 500);
+  const nextReviewAt = safeDisplay(body.next_review_at || '', 40);
+  if (!professionalProfileOperations.CLAIM_EVIDENCE_TYPES.includes(evidenceType)) return res.status(400).json({ ok: false, error: 'Choose identity or authority evidence.' });
+  if (!professionalProfileOperations.CLAIM_EVIDENCE_STATUSES.includes(status)) return res.status(400).json({ ok: false, error: 'Choose a supported evidence-review status.' });
+  if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) return res.status(400).json({ ok: false, error: 'Use an https public source link.' });
+  if (status === 'confirmed' && (!Number.isFinite(Date.parse(nextReviewAt)) || Date.parse(nextReviewAt) <= Date.now())) return res.status(400).json({ ok: false, error: 'Set a future evidence-review date before confirmation.' });
+  const notes = safeDisplay(body.notes || '', 1600);
+  if (status === 'confirmed' && notes.length < 10) return res.status(400).json({ ok: false, error: 'Record a concise, non-sensitive explanation of the evidence reviewed.' });
+  const evidence = store.insert('professional_profile_claim_evidence', {
+    id: `ppce_${uuidv4()}`,
+    claim_id: claim.id,
+    slug: claim.slug,
+    evidence_type: evidenceType,
+    status,
+    source_url: sourceUrl,
+    notes,
+    reviewed_at: new Date().toISOString(),
+    next_review_at: nextReviewAt,
+    reviewed_by: (req.user || req.staff || {}).id || 'admin-token'
+  });
+  const checks = professionalProfileOperations.claimReviewChecks(store, claim);
+  store.update('professional_profile_claims', claim.id, {
+    identity_check_complete: checks.identity_check_complete,
+    authority_check_complete: checks.authority_check_complete,
+    credential_check_complete: checks.credential_check_complete,
+    public_source_check_complete: checks.public_source_check_complete
+  });
+  store.addEvent('professional_profile_claim_evidence_recorded', { evidence_id: evidence.id, claim_id: claim.id, slug: claim.slug, evidence_type: evidenceType, status }, req);
+  res.json({ ok: true, evidence, checks });
+});
+
+app.post('/api/admin/professional-profile-drafts/:id/status', adminGuard, requireRecentMfa(), (req, res) => {
+  const draft = store.find('professional_profile_drafts', (row) => row.id === req.params.id && !row.deleted_at);
+  if (!draft) return res.status(404).json({ ok: false, error: 'Profile draft not found.' });
+  const body = req.body || {};
+  const status = safeDisplay(body.status || '', 60);
+  if (!professionalProfileOperations.DRAFT_REVIEW_STATUSES.includes(status)) return res.status(400).json({ ok: false, error: 'Choose a supported draft-review status.' });
+  const reviewNotes = safeDisplay(body.review_notes || '', 1600);
+  if (['needs_more_information','declined'].includes(status) && reviewNotes.length < 10) return res.status(400).json({ ok: false, error: 'Add review notes for this draft decision.' });
+  const updated = store.update('professional_profile_drafts', draft.id, {
+    status,
+    review_notes: reviewNotes,
+    reviewed_at: new Date().toISOString(),
+    reviewed_by: (req.user || req.staff || {}).id || 'admin-token'
+  });
+  store.addEvent('professional_profile_draft_status_changed', { draft_id: draft.id, claim_id: draft.claim_id, slug: draft.slug, status }, req);
+  res.json({ ok: true, draft: updated });
+});
+
+app.post('/api/admin/professional-profile-claims/:id/status', adminGuard, requireRecentMfa(), (req, res) => {
+  const claim = store.find('professional_profile_claims', (row) => row.id === req.params.id && !row.deleted_at);
+  if (!claim) return res.status(404).json({ ok: false, error: 'Profile claim not found.' });
+  const body = req.body || {};
+  const status = safeDisplay(body.status || '', 60);
+  if (!['pending','needs_more_information','approved','declined'].includes(status)) return res.status(400).json({ ok: false, error: 'Choose a supported claim status.' });
+  const checks = professionalProfileOperations.claimReviewChecks(store, claim);
+  if (status === 'approved' && !checks.all_complete) return res.status(400).json({ ok: false, error: 'Confirmed identity and authority evidence, a current public-source review, and a current credential review or documented not-applicable decision are required before approval.', checks });
+  const reviewNotes = safeDisplay(body.review_notes || '', 1200);
+  if (['needs_more_information','declined'].includes(status) && reviewNotes.length < 10) return res.status(400).json({ ok: false, error: 'Add review notes for this claim decision.' });
+  const updated = store.update('professional_profile_claims', claim.id, {
+    identity_check_complete: checks.identity_check_complete,
+    authority_check_complete: checks.authority_check_complete,
+    credential_check_complete: checks.credential_check_complete,
+    public_source_check_complete: checks.public_source_check_complete,
+    status,
+    review_notes: reviewNotes,
+    reviewed_at: new Date().toISOString(),
+    reviewed_by: (req.user || req.staff || {}).id || 'admin-token'
+  });
+  store.addEvent('professional_profile_claim_status_changed', { claim_id: claim.id, slug: claim.slug, status }, req);
+  res.json({ ok: true, claim: updated, checks });
+});
+
+app.post('/api/admin/professional-directory/:slug/publish', adminGuard, requireRecentMfa(), (req, res) => {
+  const profile = professionalDirectory.getProfile(store, req.params.slug);
+  if (!profile) return res.status(404).json({ ok: false, error: 'Professional profile not found.' });
+  const claim = store.list('professional_profile_claims', (row) => !row.deleted_at && row.slug === profile.slug && row.status === 'approved')
+    .sort((a,b) => Date.parse(b.reviewed_at || b.updated_at || 0) - Date.parse(a.reviewed_at || a.updated_at || 0))[0] || null;
+  const draft = claim ? store.list('professional_profile_drafts', (row) => !row.deleted_at && row.slug === profile.slug && row.claim_id === claim.id && row.status === 'approved_for_publication')
+    .sort((a,b) => Date.parse(b.reviewed_at || b.updated_at || b.created_at || 0) - Date.parse(a.reviewed_at || a.updated_at || a.created_at || 0))[0] || null : null;
+  const existingPublication = professionalDirectory.publicationFor(store, profile.slug);
+  const readiness = professionalProfileOperations.publicationReadiness(store, profile, claim, draft, existingPublication);
+  if (readiness.blockers.length) return res.status(400).json({ ok: false, error: 'The profile is not ready for owner publication.', readiness });
+  if ((req.body || {}).owner_approval !== true) return res.status(400).json({ ok: false, error: 'Explicit owner approval is required before publication.' });
+  const publication = store.insert('professional_profile_publications', {
+    id: `ppub_${uuidv4()}`,
+    slug: profile.slug,
+    claim_id: claim.id,
+    draft_id: draft.id,
+    status: 'published',
+    approved_changes: draft.approved_changes || {},
+    review_snapshot: {
+      identity_check_complete: readiness.checks.identity_check_complete,
+      authority_check_complete: readiness.checks.authority_check_complete,
+      credential_check_complete: readiness.checks.credential_check_complete,
+      public_source_check_complete: readiness.checks.public_source_check_complete
+    },
+    published_at: new Date().toISOString(),
+    published_by: (req.user || req.staff || {}).id || 'admin-token',
+    owner_approved: true
+  });
+  store.update('professional_profile_drafts', draft.id, { status: 'published', publication_id: publication.id });
+  store.update('professional_profile_claims', claim.id, { owner_approved: true, publication_id: publication.id });
+  store.addEvent('professional_profile_published', { publication_id: publication.id, claim_id: claim.id, slug: profile.slug }, req);
+  res.json({ ok: true, publication, profile: professionalDirectory.getProfile(store, profile.slug) });
+});
+
+app.post('/api/login', authLimiter, async (req, res) => {
+  const email = normalizeEmail((req.body || {}).email || '');
   const user = store.find('users', (u) => !u.deleted_at && String(u.email || '').toLowerCase() === email);
   if (!user || !(await bcrypt.compare(String((req.body || {}).password || ''), user.password_hash || ''))) return res.status(401).json({ ok: false, error: 'Invalid email or password.' });
-  issueSession(res, user);
+  const status = mfa.publicMfaStatus(store, user);
+  if (status.required) {
+    issueSession(res, user, { authStage: 'password', mfaVerified: false, maxAgeSeconds: 10 * 60 });
+    store.addEvent('login_password_verified_mfa_pending', { user_id: user.id, enrollment_required: !status.enrolled }, req);
+    return res.status(202).json({ ok: true, user: publicUser(ensureReferralCode(user)), mfa_required: true, enrollment_required: !status.enrolled, mfa: status });
+  }
+  issueSession(res, user, { authStage: 'complete', mfaVerified: false });
   store.addEvent('login_completed', { user_id: user.id }, req);
-  res.json({ ok: true, user: publicUser(ensureReferralCode(user)) });
+  res.json({ ok: true, user: publicUser(ensureReferralCode(user)), mfa: status });
 });
 
 app.post('/api/logout', (req, res) => {
-  res.clearCookie(SESSION_COOKIE);
+  const session = currentSession(req);
+  if (session && session.sid) store.insert('session_revocations', { session_id: session.sid, user_id: session.sub || '', reason: 'logout', revoked_at: new Date().toISOString() });
+  res.clearCookie(SESSION_COOKIE, { ...sessionCookieOptions(), maxAge: undefined });
   res.json({ ok: true });
 });
 
-app.post('/api/account/request-password-reset', (req, res) => {
-  const email = String((req.body || {}).email || '').trim().toLowerCase();
+app.post('/api/account/request-password-reset', authLimiter, async (req, res) => {
+  const email = normalizeEmail((req.body || {}).email || '');
   const user = store.find('users', (u) => !u.deleted_at && String(u.email || '').toLowerCase() === email);
   if (user) {
     const token = store.createTokenRecord('password_reset_tokens', { user_id: user.id, email, purpose: 'password_reset' }, 90);
-    store.addEvent('password_reset_requested', { user_id: user.id, email_hash: hashForAudit(email), delivery: process.env.SMTP_HOST || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY ? 'email-provider-configured' : 'dev-token-returned' }, req);
+    store.addEvent('password_reset_requested', { user_id: user.id, email_hash: hashForAudit(email), delivery: transactionalEmail.providerStatus(process.env).provider }, req);
+    await deliverTransactionalEmailSafely({ to: user.email, templateKey: 'password_reset', language: user.language, displayName: user.name, userId: user.id, portalPath: `/reset-password.html?token=${encodeURIComponent(token.rawToken)}` }, req);
     return res.json({ ok: true, message: 'If that email exists, a reset link will be sent.', dev_reset_token: process.env.NODE_ENV === 'production' ? undefined : token.rawToken });
   }
   res.json({ ok: true, message: 'If that email exists, a reset link will be sent.' });
 });
 
-app.post('/api/account/reset-password', async (req, res) => {
+app.post('/api/account/reset-password', authLimiter, async (req, res) => {
   const rawToken = String((req.body || {}).token || '');
   const password = String((req.body || {}).password || '');
   if (password.length < 8) return res.status(400).json({ ok: false, error: 'Use a password of at least 8 characters.' });
@@ -973,13 +2474,14 @@ app.post('/api/account/reset-password', async (req, res) => {
   res.json({ ok: true, message: 'Password updated. Please sign in.' });
 });
 
-app.post('/api/account/request-email-verification', requireUser, (req, res) => {
+app.post('/api/account/request-email-verification', authLimiter, requireUser, async (req, res) => {
   const token = store.createTokenRecord('email_verification_tokens', { user_id: req.user.id, email: req.user.email, purpose: 'email_verification' }, 24 * 60);
-  store.addEvent('email_verification_requested', { user_id: req.user.id, delivery: process.env.SMTP_HOST || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY ? 'email-provider-configured' : 'dev-token-returned' }, req);
+  store.addEvent('email_verification_requested', { user_id: req.user.id, delivery: transactionalEmail.providerStatus(process.env).provider }, req);
+  await deliverTransactionalEmailSafely({ to: req.user.email, templateKey: 'account_confirmation', language: req.user.language, displayName: req.user.name, userId: req.user.id, portalPath: `/verify-email.html?token=${encodeURIComponent(token.rawToken)}` }, req);
   res.json({ ok: true, message: 'Verification link created.', dev_verification_token: process.env.NODE_ENV === 'production' ? undefined : token.rawToken });
 });
 
-app.post('/api/account/verify-email', (req, res) => {
+app.post('/api/account/verify-email', authLimiter, (req, res) => {
   const token = store.findValidToken('email_verification_tokens', String((req.body || {}).token || ''));
   if (!token) return res.status(400).json({ ok: false, error: 'Invalid or expired verification token.' });
   const user = store.find('users', (u) => u.id === token.user_id && !u.deleted_at);
@@ -1000,6 +2502,482 @@ app.get('/r/:code', (req, res) => {
   store.addEvent('referral_qr_scan_logged', { code, source, campaign, known_referrer: Boolean(referrer) }, req);
   res.redirect(302, `/?ref=${encodeURIComponent(code)}&source=${encodeURIComponent(source)}#start`);
 });
+
+app.get('/api/platform/guided-tax-journey', (req, res) => {
+  const spanish = guidedJourney.langIsSpanish(req.query.language || 'English');
+  res.json({
+    ok: true,
+    version: APP_VERSION,
+    journey_version: guidedJourney.VERSION,
+    promise: spanish
+      ? 'Responda una pregunta a la vez. Omitimos lo que no aplica y su inicio sigue siendo gratis.'
+      : 'Answer one question at a time. We skip what does not apply, and your guided start remains free.',
+    modes: Object.values(guidedJourney.JOURNEY_MODES).map((mode) => ({
+      key: mode.key,
+      label: spanish ? mode.label_es : mode.label,
+      description: spanish ? mode.description_es : mode.description
+    })),
+    ai_choices: [
+      { key: 'off', label: spanish ? 'Sin ayuda de IA' : 'No AI help', description: spanish ? 'Use solamente las preguntas y explicaciones integradas.' : 'Use only the built-in questions and explanations.' },
+      { key: 'question_help_only', label: spanish ? 'Explicaciones opcionales con IA' : 'Optional AI explanations', description: spanish ? 'La IA puede explicar una pregunta solo cuando usted lo solicite. No recibe su caso completo.' : 'AI may explain a question only when you request it. It does not receive your full case.' }
+    ],
+    uncertainty_choices: Object.values(guidedJourney.UNCERTAINTY_REASONS).map((item) => ({
+      key: item.key,
+      label: spanish ? item.label_es : item.label
+    })),
+    uncertainty_policy: spanish
+      ? 'No tiene que adivinar. Guardamos las respuestas inciertas para seguimiento y nunca las tratamos automáticamente como “No”.'
+      : 'You do not have to guess. We save uncertain answers for follow-up and never automatically treat them as “No.”',
+    customer_promises: spanish ? [
+      'Una pregunta principal a la vez.',
+      'Puede elegir “No estoy seguro todavía”, decirnos qué le ayudaría y continuar sin adivinar.',
+      'Su trabajo no se borra si rechaza ayuda pagada.',
+      'La IA es opcional y permanece desactivada hasta que usted la active.',
+      'Puede cambiar a una consulta humana gratis.'
+    ] : [
+      'One main question at a time.',
+      "You can choose “I'm not sure yet,” tell us what would help, and keep going without guessing.",
+      'Your work is not erased if you decline paid help.',
+      'AI is optional and stays off until you turn it on.',
+      'You can switch to a free human consultation.'
+    ],
+    preparation_status: 'not_filed_or_submitted'
+  });
+});
+
+app.post('/api/guided-journeys', guidedJourneyLimiter, (req, res) => {
+  const body = req.body || {};
+  const user = currentUser(req);
+  const assistanceMode = ['guided','human_first','human_only'].includes(body.assistance_mode) ? body.assistance_mode : 'guided';
+  const aiPreference = assistanceMode === 'human_only' ? 'none' : (body.ai_preference === 'question_help_only' ? 'question_help_only' : 'off');
+  const created = guidedJourney.createJourneyRecord({
+    language: body.language || 'English',
+    assistanceMode,
+    aiPreference,
+    userId: user ? user.id : '',
+    referralCode: normalizeReferralCode(body.referral_code || body.ref || ''),
+    source: safeDisplay(body.source || 'public_guided_journey', 120)
+  });
+  created.record.access_token_hash = hashGuidedJourneyToken(created.accessToken);
+  if (aiPreference !== 'off' && aiPreference !== 'none') {
+    created.record.ai_question_help_consent = Boolean(body.ai_consent);
+    if (!created.record.ai_question_help_consent) created.record.ai_preference = 'off';
+  }
+  const saved = store.insert('guided_journeys', created.record);
+  saveGuidedJourneyEvent(saved, 'started', { status: saved.status }, req);
+  res.status(201).json({ ok: true, version: APP_VERSION, access_token: created.accessToken, journey: guidedJourney.publicJourney(saved) });
+});
+
+app.get('/api/guided-journeys/:id', guidedJourneyLimiter, (req, res) => {
+  const journey = findAuthorizedGuidedJourney(req, req.params.id);
+  if (!journey) return res.status(404).json({ ok: false, error: 'Guided tax session not found.' });
+  return res.json({ ok: true, version: APP_VERSION, journey: guidedJourney.publicJourney(journey) });
+});
+
+app.post('/api/guided-journeys/:id/answers', guidedJourneyLimiter, (req, res) => {
+  const journey = findAuthorizedGuidedJourney(req, req.params.id);
+  if (!journey) return res.status(404).json({ ok: false, error: 'Guided tax session not found.' });
+  if (journey.assistance_mode !== 'guided') return res.status(409).json({ ok: false, error: 'This selection uses a human consultation instead of the guided questions.' });
+  const questionId = safeDisplay((req.body || {}).question_id || '', 120);
+  const result = guidedJourney.applyAnswer(journey, questionId, (req.body || {}).answer);
+  if (!result.ok) return res.status(400).json({ ok: false, error: result.error });
+  const updated = store.update('guided_journeys', journey.id, result.journey);
+  saveGuidedJourneyEvent(updated, 'answered', {
+    question_id: questionId,
+    status: updated.status,
+    uncertainty_reason: result.uncertainty_confirmation ? result.uncertainty_confirmation.reason : ''
+  }, req);
+  return res.json({
+    ok: true,
+    version: APP_VERSION,
+    journey: guidedJourney.publicJourney(updated),
+    uncertainty_confirmation: result.uncertainty_confirmation || null
+  });
+});
+
+app.post('/api/guided-journeys/:id/back', guidedJourneyLimiter, (req, res) => {
+  const journey = findAuthorizedGuidedJourney(req, req.params.id);
+  if (!journey) return res.status(404).json({ ok: false, error: 'Guided tax session not found.' });
+  const result = guidedJourney.goBack(journey);
+  const updated = store.update('guided_journeys', journey.id, result.journey);
+  saveGuidedJourneyEvent(updated, 'moved_back', { status: updated.status }, req);
+  return res.json({ ok: true, version: APP_VERSION, journey: guidedJourney.publicJourney(updated) });
+});
+
+app.post('/api/guided-journeys/:id/ai-preference', guidedJourneyLimiter, (req, res) => {
+  const journey = findAuthorizedGuidedJourney(req, req.params.id);
+  if (!journey) return res.status(404).json({ ok: false, error: 'Guided tax session not found.' });
+  const result = guidedJourney.setAiPreference(journey, safeDisplay((req.body || {}).preference || 'off', 60), Boolean((req.body || {}).consent));
+  if (!result.ok) return res.status(409).json({ ok: false, error: result.error });
+  const updated = store.update('guided_journeys', journey.id, result.journey);
+  saveGuidedJourneyEvent(updated, 'ai_choice_changed', { status: updated.status }, req);
+  return res.json({ ok: true, version: APP_VERSION, journey: guidedJourney.publicJourney(updated) });
+});
+
+app.post('/api/guided-journeys/:id/question-help', guidedJourneyLimiter, async (req, res) => {
+  const journey = findAuthorizedGuidedJourney(req, req.params.id);
+  if (!journey) return res.status(404).json({ ok: false, error: 'Guided tax session not found.' });
+  const publicState = guidedJourney.publicJourney(journey);
+  const question = publicState.current_question;
+  if (!question) return res.status(409).json({ ok: false, error: 'The guided questions are complete.' });
+  const builtIn = guidedJourney.deterministicQuestionHelp(guidedJourney.QUESTIONS.find((item) => item.id === question.id), journey.language);
+  if (journey.assistance_mode === 'human_only' || journey.ai_preference === 'none' || journey.ai_preference === 'off' || !journey.ai_question_help_consent) {
+    store.insert('guided_question_help_events', { id: `gqh_${uuidv4()}`, journey_id: journey.id, question_id: question.id, help_type: 'built_in', ai_used: false });
+    return res.json({ ok: true, version: APP_VERSION, help: builtIn });
+  }
+  const userQuestion = safeDisplay((req.body || {}).question || '', 1200);
+  const aiResult = await runGuidedQuestionHelp({ question, user_question: userQuestion, language: journey.language }, { env: process.env });
+  const help = aiResult.ai_used && aiResult.help
+    ? { title: builtIn.title, explanation: safeDisplay(aiResult.help.explanation || builtIn.explanation, 1600), example: safeDisplay(aiResult.help.example || '', 1000), what_to_check: Array.isArray(aiResult.help.what_to_check) ? aiResult.help.what_to_check.map((item) => safeDisplay(item, 300)).slice(0, 8) : [], caution: safeDisplay(aiResult.help.caution || '', 600), needs_human_help: Boolean(aiResult.help.needs_human_help), ai_used: true }
+    : { ...builtIn, note: guidedJourney.langIsSpanish(journey.language) ? 'La explicación integrada está disponible. La ayuda opcional con IA no está disponible en este momento.' : 'The built-in explanation is available. Optional AI help is not available right now.' };
+  store.insert('guided_question_help_events', { id: `gqh_${uuidv4()}`, journey_id: journey.id, question_id: question.id, help_type: help.ai_used ? 'optional_ai' : 'built_in_fallback', ai_used: Boolean(help.ai_used), provider: help.ai_used ? safeDisplay(aiResult.vendor || '', 40) : '' });
+  return res.json({ ok: true, version: APP_VERSION, help });
+});
+
+app.post('/api/guided-journeys/:id/complete', guidedJourneyLimiter, async (req, res) => {
+  const journey = findAuthorizedGuidedJourney(req, req.params.id);
+  if (!journey) return res.status(404).json({ ok: false, error: 'Guided tax session not found.' });
+  const state = guidedJourney.publicJourney(journey);
+  if (state.current_question) return res.status(409).json({ ok: false, error: 'Please finish the remaining guided questions first.', journey: state });
+  const body = req.body || {};
+  const user = currentUser(req);
+  const email = normalizeEmail(body.email || (user && user.email) || '');
+  const name = safeDisplay(body.name || (user && user.name) || '', 160);
+  const phone = safeDisplay(body.phone || '', 60);
+  let savedCase = journey.case_id ? store.find('cases', (row) => row.id === journey.case_id && !row.deleted_at) : null;
+  if (!savedCase && (email || user)) {
+    const caseId = `case_${uuidv4()}`;
+    const aiAllowed = journey.ai_preference === 'redacted_assistance' && Boolean(journey.ai_document_analysis_consent);
+    const privacyChoice = privacyAssurance.recordPrivacyChoice(store, { userId: user ? user.id : '', caseId, consented: aiAllowed, humanOnly: !aiAllowed, source: 'guided_tax_journey' });
+    const taxMap = guidedJourney.buildTaxMap(journey);
+    const taxCase = {
+      id: caseId,
+      user_id: user ? user.id : '',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      status: 'guided_start_complete',
+      name,
+      email,
+      phone,
+      language: journey.language,
+      pathway: 'guided-tax-journey',
+      selected_tier: 'free_self_service',
+      guided_journey_id: journey.id,
+      guided_answers: journey.answers,
+      guided_tax_map: taxMap,
+      guided_summary: guidedJourney.buildJourneySummary(journey),
+      missing_items: guidedJourney.buildMissingChecklist(journey),
+      flags: guidedJourney.buildContradictions(journey),
+      professional_help_signals: guidedJourney.buildProfessionalSignals(journey),
+      assistance_mode: journey.assistance_mode,
+      ai_preference: journey.ai_preference,
+      human_only_requested: !aiAllowed,
+      ai_case_analysis_allowed: aiAllowed,
+      ai_document_analysis_choice: privacyChoice.status,
+      privacy_choice_id: privacyChoice.id,
+      referral_code: journey.referral_code || '',
+      free_work_preserved: true,
+      payment_status: 'not_required_for_free_guided_start',
+      preparation_status: 'not_filed_or_submitted',
+      documents: [],
+      document_count: 0
+    };
+    taxCase.ai_summary = await runAiSummary(taxCase);
+    taxCase.customer_status_copy = {
+      label: 'Guided start complete',
+      headline: guidedJourney.langIsSpanish(journey.language) ? 'Su plan tributario inicial está listo.' : 'Your starting tax plan is ready.',
+      next_step: guidedJourney.langIsSpanish(journey.language) ? 'Revise el resumen y continúe con el autoservicio disponible o solicite ayuda humana.' : 'Review the summary and continue with available self-service or request human help.'
+    };
+    savedCase = store.insert('cases', taxCase);
+    store.update('guided_journeys', journey.id, { status: 'completed_and_saved', case_id: savedCase.id, contact_email: email, updated_at: new Date().toISOString() });
+    if (email) await sendCaseTransactionalEmail(savedCase, 'intake_saved', `/dashboard.html?case=${encodeURIComponent(savedCase.id)}`, req, { source: 'guided_tax_journey' });
+  } else {
+    store.update('guided_journeys', journey.id, { status: 'completed', updated_at: new Date().toISOString() });
+  }
+  const finalJourney = store.find('guided_journeys', (row) => row.id === journey.id) || journey;
+  saveGuidedJourneyEvent(finalJourney, 'completed', { status: finalJourney.status }, req);
+  return res.json({ ok: true, version: APP_VERSION, journey: guidedJourney.publicJourney(finalJourney), case: savedCase ? publicCaseSummary(savedCase) : null, sign_in_required_to_view_saved_case: Boolean(savedCase && !user) });
+});
+
+
+app.get('/api/platform/guided-return-preparation', (req, res) => {
+  const language = String(req.query.language || '').toLowerCase();
+  const spanish = language === 'es' || language === 'español' || language === 'spanish';
+  const gate = guidedReturnRealUserGate();
+  return res.json({
+    ok: true,
+    version: APP_VERSION,
+    guided_return_version: guidedReturnPreparation.VERSION,
+    tax_year: guidedReturnPreparation.TAX_YEAR,
+    first_lane: {
+      current_year_form_1040: true,
+      w2_income: true,
+      taxable_and_tax_exempt_interest: true,
+      common_filing_statuses: true,
+      standard_deduction: true,
+      common_dependents_and_child_credits: true,
+      common_childcare_credit: true,
+      common_aotc_education_credit: true,
+      common_lifetime_learning_credit: true,
+      common_earned_income_credit_calculation: true,
+      controlled_schedule_eic_sample: true,
+      controlled_schedule_8812_sample: true,
+      one_two_and_three_or_more_child_actc_methods: true,
+      dependent_standard_deduction: true,
+      source_document_verification: true,
+      customer_verification: true,
+      downloadable_customer_review_draft: true,
+      optional_paid_review_request: true,
+      released_state_module: false
+    },
+    limitations: spanish ? [
+      'Este primer camino usa reglas federales de 2025 y no presenta una declaración.',
+      'El cálculo común del Crédito por Ingreso del Trabajo, una muestra controlada del Anexo EIC y un camino común controlado del Anexo 8812 están incluidos cuando se verifican los datos requeridos; los identificadores reales, la verificación profesional, las declaraciones estatales y las situaciones complejas todavía requieren pasos separados.',
+      'La entrada de datos reales permanece cerrada hasta que terminen los controles de seguridad y aprobación.'
+    ] : [
+      'This first lane uses 2025 federal rules and does not file a return.',
+      'Common Earned Income Credit, a controlled Schedule EIC sample, and a controlled Schedule 8812 common lane are included when required facts are verified; real identifiers, professional verification, state returns, Credit Limit Worksheet B situations, combat pay, Puerto Rico residency, and other complex situations still require separate steps.',
+      'Real taxpayer-data entry remains closed until security and approval controls are complete.'
+    ],
+    real_user_data_entry_ready: gate.ready,
+    sample_mode_required: !gate.ready,
+    preparation_status: 'not_signed_not_filed_not_submitted'
+  });
+});
+
+app.post('/api/guided-journeys/:id/return-preparation', guidedJourneyLimiter, (req, res) => {
+  const journey = findAuthorizedGuidedJourney(req, req.params.id);
+  if (!journey) return res.status(404).json({ ok: false, error: 'Guided tax session not found.' });
+  if (journey.assistance_mode === 'human_only') return res.status(409).json({ ok: false, error: 'This matter is set to human-only help. Request or continue the human consultation instead.' });
+  const journeyState = guidedJourney.publicJourney(journey);
+  if (journeyState.current_question) return res.status(409).json({ ok: false, error: 'Please finish the starting questions before continuing to return preparation.', journey: journeyState });
+  const existingRow = store.find('guided_return_preparations', (row) => row.journey_id === journey.id && !row.deleted_at);
+  if (existingRow) {
+    let existing = openGuidedReturnPreparation(existingRow);
+    const user = currentUser(req);
+    const replacementToken = crypto.randomBytes(32).toString('hex');
+    existing = {
+      ...existing,
+      user_id: user && !existing.user_id ? user.id : existing.user_id,
+      access_token_hash: hashGuidedReturnPreparationToken(replacementToken),
+      updated_at: new Date().toISOString()
+    };
+    saveGuidedReturnPreparation(existing);
+    return res.json({
+      ok: true,
+      version: APP_VERSION,
+      preparation: guidedReturnPreparation.publicRecord(existing),
+      access_token: replacementToken,
+      resumed_existing: true,
+      real_user_data_entry_ready: guidedReturnRealUserGate().ready
+    });
+  }
+  const requestedSample = (req.body || {}).sample_mode !== false && (req.body || {}).sample_mode !== 'false';
+  const user = currentUser(req);
+  const gate = guidedReturnRealUserGate();
+  const sampleMode = requestedSample || !gate.ready;
+  if (!sampleMode && !user) return res.status(401).json({ ok: false, error: 'Sign in before entering real taxpayer information.' });
+  if (!sampleMode && !gate.ready) return res.status(503).json({ ok: false, error: 'Real taxpayer information cannot be entered yet. The secure production controls are not complete.', blockers: gate.blockers });
+  const created = guidedReturnPreparation.createRecord({
+    journey,
+    userId: user ? user.id : '',
+    caseId: journey.case_id || '',
+    sampleMode
+  });
+  created.record.access_token_hash = hashGuidedReturnPreparationToken(created.accessToken);
+  const saved = saveGuidedReturnPreparation(created.record);
+  saveGuidedReturnPreparationEvent(created.record, 'started', { status: created.record.status }, req);
+  return res.status(201).json({
+    ok: true,
+    version: APP_VERSION,
+    access_token: created.accessToken,
+    preparation: guidedReturnPreparation.publicRecord(openGuidedReturnPreparation(saved)),
+    real_user_data_entry_ready: gate.ready,
+    sample_mode_required: !gate.ready
+  });
+});
+
+app.get('/api/guided-return-preparations/:id', guidedJourneyLimiter, (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  return res.json({ ok: true, version: APP_VERSION, preparation: guidedReturnPreparation.publicRecord(preparation), real_user_data_entry_ready: guidedReturnRealUserGate().ready });
+});
+
+app.post('/api/guided-return-preparations/:id/answers', guidedJourneyLimiter, (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  const questionId = safeDisplay((req.body || {}).question_id || '', 140);
+  const result = guidedReturnPreparation.applyAnswer(preparation, questionId, (req.body || {}).answer);
+  if (!result.ok) return res.status(400).json({ ok: false, error: result.error });
+  saveGuidedReturnPreparation(result.record);
+  saveGuidedReturnPreparationEvent(result.record, 'answered', {
+    question_id: questionId,
+    status: result.record.status,
+    uncertainty_reason: result.uncertainty_confirmation ? result.uncertainty_confirmation.reason : ''
+  }, req);
+  return res.json({ ok: true, version: APP_VERSION, preparation: guidedReturnPreparation.publicRecord(result.record), uncertainty_confirmation: result.uncertainty_confirmation || null });
+});
+
+app.post('/api/guided-return-preparations/:id/back', guidedJourneyLimiter, (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  const result = guidedReturnPreparation.goBack(preparation);
+  saveGuidedReturnPreparation(result.record);
+  saveGuidedReturnPreparationEvent(result.record, 'moved_back', { status: result.record.status }, req);
+  return res.json({ ok: true, version: APP_VERSION, preparation: guidedReturnPreparation.publicRecord(result.record) });
+});
+
+app.get('/api/guided-return-preparations/:id/review-draft.pdf', guidedJourneyLimiter, async (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  if (guidedReturnPreparation.nextQuestion(preparation)) return res.status(409).json({ ok: false, error: 'Finish the guided return questions before downloading the review draft.' });
+  try {
+    const pdf = await guidedReturnPreparation.createReviewDraftPdf(preparation);
+    saveGuidedReturnPreparationEvent(preparation, 'review_draft_downloaded', { status: preparation.status }, req);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="justice-tax-solutions-2025-federal-return-review-draft.pdf"');
+    res.setHeader('Cache-Control', 'no-store, private');
+    return res.send(pdf);
+  } catch (error) {
+    return res.status(500).json({ ok: false, error: 'The review draft could not be created safely.' });
+  }
+});
+
+app.get('/api/guided-return-preparations/:id/official-simple-1040-sample.pdf', guidedJourneyLimiter, async (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  if (!preparation.sample_mode) return res.status(409).json({ ok: false, error: 'This endpoint creates only a controlled sample official form.' });
+  try {
+    const pdf = await guidedReturnPreparation.createOfficialSimple1040Sample(preparation);
+    saveGuidedReturnPreparationEvent(preparation, 'official_simple_1040_sample_downloaded', { status: preparation.status }, req);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="sample-2025-form-1040-draft-not-filed.pdf"');
+    res.setHeader('Cache-Control', 'no-store, private');
+    return res.send(pdf);
+  } catch (error) {
+    return res.status(409).json({ ok: false, error: safeDisplay(error.message || 'The official sample could not be created.', 300) });
+  }
+});
+
+app.get('/api/guided-return-preparations/:id/official-schedule-eic-sample.pdf', guidedJourneyLimiter, async (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  if (!preparation.sample_mode) return res.status(409).json({ ok: false, error: 'This endpoint creates only a controlled sample official form.' });
+  try {
+    const pdf = await guidedReturnPreparation.createOfficialScheduleEicSample(preparation);
+    saveGuidedReturnPreparationEvent(preparation, 'official_schedule_eic_sample_downloaded', { status: preparation.status, real_identifiers_included: false, professional_verification_complete: false }, req);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="sample-2025-schedule-eic-draft-not-filed.pdf"');
+    res.setHeader('Cache-Control', 'no-store, private');
+    return res.send(pdf);
+  } catch (error) {
+    return res.status(409).json({ ok: false, error: safeDisplay(error.message || 'The Schedule EIC sample could not be created.', 300) });
+  }
+});
+
+app.get('/api/guided-return-preparations/:id/official-schedule-8812-sample.pdf', guidedJourneyLimiter, async (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  if (!preparation.sample_mode) return res.status(409).json({ ok: false, error: 'This endpoint creates only a controlled sample official form.' });
+  try {
+    const pdf = await guidedReturnPreparation.createOfficialSchedule8812Sample(preparation);
+    saveGuidedReturnPreparationEvent(preparation, 'official_schedule_8812_sample_downloaded', { status: preparation.status, real_identifiers_included: false, professional_verification_complete: false }, req);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="sample-2025-schedule-8812-draft-not-filed.pdf"');
+    res.setHeader('Cache-Control', 'no-store, private');
+    return res.send(pdf);
+  } catch (error) {
+    return res.status(409).json({ ok: false, error: safeDisplay(error.message || 'The Schedule 8812 sample could not be created.', 300) });
+  }
+});
+
+app.post('/api/guided-return-preparations/:id/request-review', guidedJourneyLimiter, async (req, res) => {
+  const preparation = findAuthorizedGuidedReturnPreparation(req, req.params.id);
+  if (!preparation) return res.status(404).json({ ok: false, error: 'Guided return session not found.' });
+  const existing = preparation.review_request_id ? store.find('professional_session_requests', (row) => row.id === preparation.review_request_id && !row.deleted_at) : null;
+  if (existing) return res.json({ ok: true, version: APP_VERSION, request: { id: existing.id, status: existing.status, payment_status: existing.payment_status }, duplicate_prevented: true });
+  const user = currentUser(req);
+  const taxCase = preparation.case_id ? store.find('cases', (row) => row.id === preparation.case_id && !row.deleted_at) : null;
+  const body = req.body || {};
+  const requestRecord = guidedReturnPreparation.buildReviewRequest(preparation, {
+    caseId: preparation.case_id || '',
+    userId: user ? user.id : preparation.user_id || '',
+    email: normalizeEmail(body.email || (taxCase && taxCase.email) || (user && user.email) || ''),
+    name: safeDisplay(body.name || (taxCase && taxCase.name) || (user && user.name) || '', 160)
+  });
+  const savedRequest = store.insert('professional_session_requests', requestRecord);
+  store.insert('review_requests', {
+    id: `review_${uuidv4()}`,
+    case_id: requestRecord.case_id,
+    user_id: requestRecord.user_id,
+    preparation_id: preparation.id,
+    professional_session_request_id: savedRequest.id,
+    requested_level: requestRecord.requested_level,
+    status: 'scope_and_quote_needed',
+    payment_status: 'not_requested',
+    free_work_preserved: true,
+    not_filed: true
+  });
+  const updated = { ...preparation, review_requested_at: new Date().toISOString(), review_request_id: savedRequest.id, status: 'optional_review_requested', updated_at: new Date().toISOString() };
+  saveGuidedReturnPreparation(updated);
+  saveGuidedReturnPreparationEvent(updated, 'optional_review_requested', { status: updated.status }, req);
+  if (requestRecord.email) {
+    await deliverTransactionalEmailSafely({
+      to: requestRecord.email,
+      templateKey: 'consultation_request',
+      language: preparation.language,
+      displayName: requestRecord.name,
+      caseId: requestRecord.case_id,
+      userId: requestRecord.user_id,
+      portalPath: '/guided-return-preparation.html',
+      metadata: { optional_return_confidence_check: true, no_payment_created: true }
+    }, req);
+  }
+  return res.status(201).json({
+    ok: true,
+    version: APP_VERSION,
+    request: { id: savedRequest.id, status: savedRequest.status, payment_status: savedRequest.payment_status },
+    payment_created: false,
+    message: guidedReturnPreparation.spanish(preparation.language)
+      ? 'Guardamos su solicitud de revisión opcional. No se creó ningún cobro. Verá el alcance y el precio antes de decidir.'
+      : 'Your optional review request was saved. No charge was created. You will see the scope and price before deciding.'
+  });
+});
+
+app.post('/api/human-consultations', humanConsultationLimiter, async (req, res) => {
+  const body = req.body || {};
+  const validation = guidedJourney.validateConsultationPayload(body);
+  if (!validation.ok) return res.status(400).json({ ok: false, error: validation.errors.join(' '), errors: validation.errors });
+  const user = currentUser(req);
+  let linkedJourney = null;
+  if (body.journey_id) linkedJourney = findAuthorizedGuidedJourney(req, safeDisplay(body.journey_id, 120));
+  const records = guidedJourney.buildHumanConsultationCase(body, { user, referralCode: normalizeReferralCode(body.referral_code || (linkedJourney && linkedJourney.referral_code) || '') });
+  const privacyChoice = privacyAssurance.recordPrivacyChoice(store, { userId: user ? user.id : '', caseId: records.caseRecord.id, consented: false, humanOnly: true, source: records.requestRecord.assistance_mode === 'human_only' ? 'public_no_ai_consultation' : 'public_human_first_consultation' });
+  records.caseRecord.privacy_choice_id = privacyChoice.id;
+  records.caseRecord.ai_document_analysis_choice = privacyChoice.status;
+  records.caseRecord.guided_journey_id = linkedJourney ? linkedJourney.id : '';
+  const savedCase = store.insert('cases', records.caseRecord);
+  const requestRecord = store.insert('human_consultation_requests', records.requestRecord);
+  const sessionRecord = store.insert('professional_session_requests', records.sessionRecord);
+  const appointmentRecord = store.insert('appointment_scheduling_events', records.appointmentRecord);
+  if (linkedJourney) store.update('guided_journeys', linkedJourney.id, { status: 'human_consultation_requested', case_id: savedCase.id, consultation_request_id: requestRecord.id, assistance_mode: records.caseRecord.assistance_mode, ai_preference: records.caseRecord.ai_preference, updated_at: new Date().toISOString() });
+  store.addEvent('free_human_consultation_requested', { case_id: savedCase.id, request_id: requestRecord.id, assistance_mode: savedCase.assistance_mode, meeting_mode: requestRecord.meeting_mode, professional_requested: requestRecord.preferred_person === 'tax_professional' }, req);
+  await deliverTransactionalEmailSafely({ to: savedCase.email, templateKey: 'consultation_request', language: savedCase.language, displayName: savedCase.name, caseId: savedCase.id, userId: savedCase.user_id || '', portalPath: '/human-only-tax-help.html?submitted=1', metadata: { free_introductory_consultation: true, assistance_mode: savedCase.assistance_mode } }, req);
+  return res.status(201).json({
+    ok: true,
+    version: APP_VERSION,
+    request_id: requestRecord.id,
+    case_id: savedCase.id,
+    free_introductory_consultation: true,
+    payment_required_now: false,
+    ai_assistance_active: false,
+    assistance_mode: savedCase.assistance_mode,
+    message: guidedJourney.langIsSpanish(savedCase.language)
+      ? 'Su solicitud de consulta gratis fue guardada. Una persona se comunicará con usted sobre un horario disponible. No se agregó ningún cargo.'
+      : 'Your free consultation request was saved. A person will follow up about an available time. No charge was added.'
+  });
+});
+
 
 app.post('/api/intake', upload.array('documents', 10), async (req, res) => {
   try {
@@ -1022,50 +3000,74 @@ app.post('/api/intake', upload.array('documents', 10), async (req, res) => {
       store.addEvent('sensitive_upload_blocked_by_production_gate', { reason: uploadGate.error, file_count: (req.files || []).length, pathway: body.pathway || '' }, req);
       return res.status(403).json({ ok: false, error: uploadGate.error, upload_policy: uploadGate.policy });
     }
-    const caseId = `case_${uuidv4()}`;
-    const docs = [];
-    for (const file of req.files || []) {
-      const scan = await scanUploadBuffer(file);
-      store.insert('storage_scan_events', { id: `scan_${uuidv4()}`, case_id: caseId, original_name: safeDisplay(file.originalname || '', 180), size_bytes: Number(file.size || 0), mime_type: safeDisplay(file.mimetype || '', 120), scan_status: scan.status, scan_provider: scan.provider, sha256: scan.sha256, upload_mode: uploadGate.upload_mode, live_sensitive_uploads_allowed: uploadGate.policy.accept_live_sensitive_documents, note: scan.rule });
-      if (uploadGate.policy.accept_live_sensitive_documents && !scan.ok) {
-        return res.status(403).json({ ok: false, error: 'Upload blocked because the malware scanner did not confirm the file is safe.', scan });
-      }
-      const savedDoc = store.saveUploadedFile(caseId, file);
-      const initialExtraction = buildDocumentExtractionProfile(file, { key: 'unknown_tax_document' });
-      const classification = classifyDocument({ original_name: savedDoc.original_name, mime_type: savedDoc.mime_type, extracted_text: initialExtraction.extracted_text_preview });
-      const extractionProfile = buildDocumentExtractionProfile(file, classification);
-      const updatedDoc = store.update('documents', savedDoc.id, {
-        classification,
-        document_workflow: classification.workflow,
-        classifier: classification.classifier,
-        extraction_profile: extractionProfile,
-        extraction_status: extractionProfile.extraction_status,
-        extraction_method: extractionProfile.extraction_method,
-        extraction_confidence_score: extractionProfile.extraction_confidence_score,
-        extraction_confidence_label: extractionProfile.extraction_confidence_label,
-        extracted_fields: extractionProfile.extracted_fields,
-        extracted_text_preview: extractionProfile.extracted_text_preview,
-        ocr_required: extractionProfile.ocr_required,
-        upload_mode: uploadGate.upload_mode,
-        malware_scan_status: scan.status,
-        malware_scan_provider: scan.provider,
-        live_sensitive_uploads_allowed: uploadGate.policy.accept_live_sensitive_documents
-      }) || savedDoc;
-      store.insert('extraction_jobs', {
-        id: `extract_${uuidv4()}`,
-        case_id: caseId,
-        document_id: savedDoc.id,
-        status: extractionProfile.ocr_required ? 'needs_ocr_or_manual_review' : 'local_extraction_complete_needs_verification',
-        method: extractionProfile.extraction_method,
-        confidence_score: extractionProfile.extraction_confidence_score,
-        confidence_label: extractionProfile.extraction_confidence_label,
-        warnings: extractionProfile.warnings || []
+    const files = req.files || [];
+    const validationFailures = files
+      .map((file) => validateDocumentFile(file))
+      .filter((result) => !result.ok);
+    if (validationFailures.length) {
+      return res.status(400).json({
+        ok: false,
+        error: 'One or more documents failed file-safety validation.',
+        document_validation_errors: validationFailures.map((result) => ({ original_name: result.original_name, errors: result.errors, warnings: result.warnings }))
       });
-      docs.push(updatedDoc);
+    }
+    const caseId = `case_${uuidv4()}`;
+    const assistanceMode = ['guided','human_first','human_only'].includes(String(body.assistance_mode || '').toLowerCase()) ? String(body.assistance_mode).toLowerCase() : 'guided';
+    const aiChoice = String(body.ai_document_analysis_choice || body.ai_document_consent || '').toLowerCase();
+    const aiConsentRequested = ['ai_redacted_analysis','yes','true','on','1'].includes(aiChoice);
+    const aiConsent = assistanceMode === 'human_only' ? false : aiConsentRequested;
+    const humanOnly = assistanceMode === 'human_only' || !aiConsent || ['human_only','no','false','off','0'].includes(aiChoice);
+    const privacyChoice = privacyAssurance.recordPrivacyChoice(store, { userId: user ? user.id : '', caseId, consented: aiConsent, humanOnly, source: user ? 'customer_intake' : 'guest_intake' });
+    const preliminaryTaxCase = {
+      id: caseId,
+      user_id: user ? user.id : '',
+      privacy_choice_id: privacyChoice.id,
+      assistance_mode: assistanceMode,
+      human_only_requested: assistanceMode === 'human_only',
+      ai_case_analysis_allowed: assistanceMode !== 'human_only' && aiConsent,
+      name: safeDisplay(body.name || (user && user.name) || '', 160),
+      email: safeDisplay(body.email || (user && user.email) || '', 180).toLowerCase(),
+      phone: safeDisplay(body.phone || '', 60),
+      language: safeDisplay(body.language || 'English', 60),
+      pathway: safeDisplay(body.pathway || 'not-sure', 80),
+      tax_years: safeDisplay(body.taxYears || '', 200),
+      agency: analysis.agency || '',
+      risk_level: analysis.risk_level || '',
+      flags: analysis.flags || []
+    };
+    const freeEligibility = evaluateFreeEligibility({
+      taxYear: String(body.taxYears || '').match(/20\d{2}/)?.[0] || 2025,
+      state: /new york|\bny\b|nyc/i.test(String(body.stateCityIssues || body.state || '')) ? 'NY' : safeDisplay(body.state || '', 20),
+      residenceStatus: body.residenceStatus || body.nyResidency || body.residency || '',
+      city: body.cityResidence || body.city || body.stateCityIssues || '',
+      incomeTypes: body.incomeTypes || '',
+      selfEmployed: /1099|gig|self.employ|schedule c/i.test(String(body.incomeTypes || body.description || '')),
+      amended: String(body.pathway || '') === 'past-return-review',
+      priorYear: /prior|unfiled|202[0-4]/i.test(String(body.taxYears || body.description || '')),
+      requestedHumanHelp: ['simple_return_ptin_review','gig_worker_cpa_review','tax_debt_ea_review','tax_attorney_review'].includes(commercialTerms.normalizeServiceKey(body.selectedTier || body.selected_tier || '')),
+      issueType: body.pathway || '',
+      description: body.description || '',
+      riskFlags: (analysis.flags || []).map((flag) => flag.key || flag.label || '').join(' ')
+    }, process.env);
+    const docs = [];
+    for (const file of files) {
+      const processed = await ingestUploadedDocument({
+        caseId,
+        file,
+        taxCase: preliminaryTaxCase,
+        uploadMode: uploadGate.upload_mode,
+        env: process.env
+      });
+      docs.push(safeDocumentSummary(processed.document));
     }
     const taxCase = {
       id: caseId,
       user_id: user ? user.id : '',
+      privacy_choice_id: privacyChoice.id,
+      ai_document_analysis_choice: privacyChoice.status,
+      assistance_mode: assistanceMode,
+      human_only_requested: assistanceMode === 'human_only',
+      ai_case_analysis_allowed: assistanceMode !== 'human_only' && aiConsent,
       created_at: new Date().toISOString(),
       status: 'started',
       name: safeDisplay(body.name || (user && user.name) || '', 160),
@@ -1078,6 +3080,11 @@ app.post('/api/intake', upload.array('documents', 10), async (req, res) => {
       intake_summary_type: unifiedStartResult.primary_summary ? unifiedStartResult.primary_summary.title : '',
       free_truth_check_confirmed: Boolean(unifiedStartResult.free_summary_confirmed),
       initial_amendment_screening_free: Boolean(unifiedStartResult.initial_amendment_screening_free),
+      free_service_version: FREE_SERVICE_VERSION,
+      free_eligibility: freeEligibility,
+      free_service_status: freeEligibility.status,
+      free_work_preserved: true,
+      state_local_free_treatment: freeEligibility.state_local_treatment,
       staff_tax_intake_record: unifiedStartResult.staff_queue_record,
       primary_concern: safeDisplay(body.primaryConcern || '', 240),
       description: safeDisplay(body.description || '', 3500),
@@ -1098,19 +3105,7 @@ app.post('/api/intake', upload.array('documents', 10), async (req, res) => {
       consent_status: 'accepted',
       upload_mode: uploadGate.upload_mode || 'no_files',
       upload_policy_status: uploadGate.policy ? (uploadGate.policy.accept_live_sensitive_documents ? 'live_sensitive_enabled' : 'redacted_sample_or_no_uploads_only') : '',
-      documents: docs.map((d) => ({
-        id: d.id,
-        original_name: d.original_name,
-        size_bytes: d.size_bytes,
-        mime_type: d.mime_type,
-        classification: d.classification || classifyDocument(d),
-        extraction_profile: d.extraction_profile || null,
-        extraction_status: d.extraction_status || '',
-        extraction_confidence_score: d.extraction_confidence_score || 0,
-        extraction_confidence_label: d.extraction_confidence_label || '',
-        extracted_fields: d.extracted_fields || [],
-        ocr_required: Boolean(d.ocr_required)
-      })),
+      documents: docs,
       document_count: docs.length,
       ...analysis
     };
@@ -1140,7 +3135,8 @@ app.post('/api/intake', upload.array('documents', 10), async (req, res) => {
       ip_hash: hashForAudit(String(req.headers['x-forwarded-for'] || req.ip || '').split(',')[0].trim()),
       user_agent_summary: safeDisplay(req.headers['user-agent'] || '', 180)
     });
-    store.addEvent('case_created', { case_id: saved.id, pathway: saved.pathway, risk_level: saved.risk_level, referral: Boolean(saved.referral_code), document_count: docs.length, consent_recorded: true, recommended_service_key: saved.service_fit && saved.service_fit.recommended_service ? saved.service_fit.recommended_service.key : '', intake_quality_score: intakeQualityGate.score }, req);
+    store.addEvent('case_created', { case_id: saved.id, pathway: saved.pathway, risk_level: saved.risk_level, referral: Boolean(saved.referral_code), document_count: docs.length, consent_recorded: true, recommended_service_key: saved.service_fit && saved.service_fit.recommended_service ? saved.service_fit.recommended_service.key : '', intake_quality_score: intakeQualityGate.score, free_service_status: freeEligibility.status, free_completion_released: freeEligibility.free_completion_currently_released, free_work_preserved: true }, req);
+    await sendCaseTransactionalEmail(saved, 'intake_saved', `/dashboard.html?case=${encodeURIComponent(saved.id)}`, req, { pathway: saved.pathway, document_count: docs.length });
     res.json({ ok: true, case: publicCaseSummary(saved) });
   } catch (error) {
     res.status(500).json({ ok: false, error: error.message });
@@ -1156,6 +3152,31 @@ app.get('/api/cases/:id', requireUser, (req, res) => {
   const c = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
   if (!c || (c.user_id && c.user_id !== req.user.id && !isStaff(req.user))) return res.status(404).json({ ok: false, error: 'Case not found.' });
   res.json({ ok: true, case: publicCaseSummary(c), documents: c.documents || [], field_fill_plan: c.field_fill_plan || buildFieldFillPlan(c, c.documents || []), document_binder: c.document_binder || workpaperBinderForCase(c, c.documents || []), messages: store.list('messages', (m) => m.case_id === c.id && !m.deleted_at) });
+});
+
+app.post('/api/cases/:id/free-eligibility', requireUser, (req, res) => {
+  const c = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
+  if (!c || !userCanAccessCase(req.user, c)) return res.status(404).json({ ok: false, error: 'Case not found.' });
+  const result = evaluateFreeEligibility({
+    taxYear: req.body.taxYear || String(c.tax_years || '').match(/20\d{2}/)?.[0] || 2025,
+    state: req.body.state || (/new york|\bny\b|nyc/i.test(String(c.state_city_issues || '')) ? 'NY' : ''),
+    residenceStatus: req.body.residenceStatus || req.body.residency || '',
+    city: req.body.city || req.body.cityResidence || c.state_city_issues || '',
+    incomeTypes: req.body.incomeTypes || c.income_types || '',
+    requestedHumanHelp: req.body.requestedHumanHelp,
+    selfEmployed: req.body.selfEmployed,
+    amended: req.body.amended !== undefined ? req.body.amended : c.pathway === 'past-return-review',
+    priorYear: req.body.priorYear,
+    cityStatusChanged: req.body.cityStatusChanged,
+    nycEmployeeNonresident: req.body.nycEmployeeNonresident,
+    yonkersNonresidentIncome: req.body.yonkersNonresidentIncome,
+    issueType: req.body.issueType || c.pathway || '',
+    description: req.body.description || c.description || '',
+    riskFlags: req.body.riskFlags || (c.flags || []).map((flag) => flag.key || flag.label || '').join(' ')
+  }, process.env);
+  const updated = store.update('cases', c.id, { free_service_version: FREE_SERVICE_VERSION, free_eligibility: result, free_service_status: result.status, free_work_preserved: true, state_local_free_treatment: result.state_local_treatment, free_eligibility_checked_at: new Date().toISOString() });
+  store.addEvent('case_free_eligibility_checked', { case_id: c.id, status: result.status, readiness: result.readiness, route: result.route, paid_upgrade_selected_or_required: result.paid_upgrade_selected_or_required }, req);
+  res.json({ ok: true, version: APP_VERSION, case: publicCaseSummary(updated || c), free_eligibility: result });
 });
 
 app.get('/api/cases/:id/action-plan', requireUser, (req, res) => {
@@ -2543,7 +4564,7 @@ app.post('/api/cases/:id/request-paid-review', requireUser, (req, res) => {
   const clientReadiness = buildCaseClientReadiness(c);
   if (!clientReadiness.ready_for_paid_review_request) return res.status(409).json({ ok: false, error: 'Please resolve required acknowledgments/contact blockers before requesting paid review.', client_readiness: clientReadiness });
   const reviewPlan = buildReviewPlan(c);
-  const product = safeDisplay((req.body || {}).product_type || reviewPlan.recommendedProduct || c.selected_tier || 'tax_notice_action_plan', 80);
+  const product = commercialTerms.normalizeServiceKey(safeDisplay((req.body || {}).product_type || reviewPlan.recommendedProduct || c.selected_tier || 'notice_action_plan', 80));
   const tier = pricingTierForProduct(product);
   if (!tier) return res.status(400).json({ ok: false, error: 'Unknown product tier.' });
   const payment = store.insert('payments', { id: `payreq_${uuidv4()}`, case_id: c.id, email: c.email || req.user.email, product_type: product, amount_total_cents: tier.publicPriceCents, status: 'requested_not_paid', referral_code: c.referral_code || '', checkout_note: 'Stripe checkout/webhook support exists but is not configured. Staff can record a test payment only for development.' });
@@ -2568,7 +4589,7 @@ app.get('/api/cases/:id/quotes', requireUser, (req, res) => {
 app.post('/api/cases/:id/quote-request', requireUser, (req, res) => {
   const c = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
   if (!c || (c.user_id && c.user_id !== req.user.id && !isStaff(req.user))) return res.status(404).json({ ok: false, error: 'Case not found.' });
-  const product = safeDisplay((req.body || {}).product_type || c.selected_tier || c.review_recommended_product || 'tax_notice_action_plan', 80);
+  const product = commercialTerms.normalizeServiceKey(safeDisplay((req.body || {}).product_type || c.selected_tier || c.review_recommended_product || 'notice_action_plan', 80));
   const tier = pricingTierForProduct(product);
   const quote = createQuoteRecord(store, { caseData: c, user: req.user, body: { ...(req.body || {}), product_type: product, status: 'draft', requires_custom_quote: true, quote_note: safeDisplay((req.body || {}).quote_note || 'Customer requested a quote/upgrade before paid work begins.', 1200) }, tier, createdBy: req.user });
   const updated = store.update('cases', c.id, { quote_status: 'requested', quote_request_id: quote.id, status: c.status === 'started' ? 'quote_requested' : c.status }) || c;
@@ -2602,11 +4623,12 @@ app.get('/api/cases/:id/pre-session-readiness', requireUser, (req, res) => {
   res.json({ ok: true, version: APP_VERSION, readiness: buildPreSessionReadiness(c), routing: buildSessionRouting({ caseData: c }) });
 });
 
-app.post('/api/cases/:id/professional-session-request', requireUser, (req, res) => {
+app.post('/api/cases/:id/professional-session-request', requireUser, async (req, res) => {
   const c = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
   if (!c || (c.user_id && c.user_id !== req.user.id && !isStaff(req.user))) return res.status(404).json({ ok: false, error: 'Case not found.' });
   const created = createSessionRequest(store, c, req.user, req.body || {});
   store.addEvent('professional_session_requested', { case_id: c.id, request_id: created.request.id, final_level: created.routing.finalLevel, customer_requested_professional: created.routing.customerRequestedProfessional }, req);
+  await sendCaseTransactionalEmail(c, 'consultation_request', `/dashboard.html?case=${encodeURIComponent(c.id)}`, req, { request_id: created.request.id, final_level: created.routing.finalLevel });
   res.json({ ok: true, version: APP_VERSION, ...created });
 });
 
@@ -2617,44 +4639,47 @@ app.get('/api/cases/:id/appointment-options', requireUser, (req, res) => {
   res.json({ ok: true, version: APP_VERSION, options: buildAppointmentOptions({ caseData: c, sessionRequest }), readiness: buildSchedulingReadiness({ caseData: c, sessionRequest }) });
 });
 
-app.post('/api/cases/:id/appointment-scheduling-request', requireUser, (req, res) => {
+app.post('/api/cases/:id/appointment-scheduling-request', requireUser, async (req, res) => {
   const c = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
   if (!c || (c.user_id && c.user_id !== req.user.id && !isStaff(req.user))) return res.status(404).json({ ok: false, error: 'Case not found.' });
   const appointment = createAppointmentSchedulingRequest(store, c, req.user, req.body || {});
   store.addEvent('appointment_scheduling_requested', { case_id: c.id, appointment_id: appointment.id, meeting_provider: appointment.meeting_provider, appointment_status: appointment.appointment_status }, req);
+  await sendCaseTransactionalEmail(c, 'consultation_request', `/dashboard.html?case=${encodeURIComponent(c.id)}`, req, { appointment_id: appointment.id, appointment_status: appointment.appointment_status });
   res.json({ ok: true, version: APP_VERSION, appointment, options: buildAppointmentOptions({ caseData: c }), readiness: buildSchedulingReadiness({ caseData: c, sessionRequest: appointment }) });
 });
 
 app.post('/api/payments/create-checkout-session', requireUser, async (req, res) => {
+  return res.status(409).json({ ok: false, error: 'Public-user platform access is free. Taxpayer case checkout is disabled under the current pricing model. Separately retained professional fees are handled outside this platform checkout.', pricing_model: professionalMembershipPricing.publicPricingModel(process.env) });
   const body = req.body || {};
   const quoteId = safeDisplay(body.quote_id || '', 120);
   const quote = quoteId ? store.find('quotes', (q) => q.id === quoteId && !q.deleted_at) : null;
   const caseId = safeDisplay(body.case_id || (quote && quote.case_id) || '', 120);
   const c = caseId ? store.find('cases', (item) => item.id === caseId && !item.deleted_at) : null;
-  if (caseId && (!c || (c.user_id && c.user_id !== req.user.id && !isStaff(req.user)))) return res.status(404).json({ ok: false, error: 'Case not found.' });
-  if (quote && quote.status !== 'customer_approved' && quote.status !== 'converted_to_payment_request') return res.status(409).json({ ok: false, error: 'Customer quote approval is required before checkout.', quote });
-  const product = safeDisplay(body.product_type || (quote && quote.product_type) || (c && c.review_recommended_product) || (c && c.selected_tier) || 'tax_notice_action_plan', 80);
+  if (!c || (c.user_id && c.user_id !== req.user.id && !isStaff(req.user))) return res.status(404).json({ ok: false, error: 'Case not found.' });
+  if (quote && !['customer_approved','converted_to_payment_request'].includes(quote.status)) return res.status(409).json({ ok: false, error: 'Customer quote approval is required before checkout.', quote });
+  const product = commercialTerms.normalizeServiceKey(safeDisplay(body.product_type || (quote && quote.product_type) || c.review_recommended_product || c.selected_tier || 'notice_action_plan', 80));
+  const gate = commercialTerms.checkoutAllowed(store, { caseId: c.id, serviceKey: product, userId: req.user.id });
+  if (!gate.allowed) return res.status(409).json({ ok: false, error: 'Checkout is not available until the approved price and current engagement terms are accepted.', blockers: gate.blockers });
   const tier = pricingTierForProduct(product);
   const amountCents = Number((quote && quote.amount_total_cents) || (tier && tier.publicPriceCents) || 0);
   const productLabel = safeDisplay((quote && quote.product_label) || (tier && tier.label) || product, 160);
   if ((!tier && !quote) || amountCents <= 0) return res.status(400).json({ ok: false, error: 'Unknown, free, or invalid product/quote amount.' });
-  const payment = store.insert('payments', { id: `pay_${uuidv4()}`, quote_id: quote ? quote.id : '', case_id: c ? c.id : '', email: c ? c.email : (quote ? quote.email : req.user.email), product_type: product, amount_total_cents: amountCents, status: stripe ? 'checkout_created' : 'requested_not_paid', referral_code: c ? c.referral_code || '' : req.user.referred_by_code || '', created_by_user_id: req.user.id });
-  if (!stripe) {
-    store.addEvent('stripe_checkout_not_configured_payment_request_created', { payment_id: payment.id, case_id: payment.case_id, product_type: product }, req);
-    return res.json({ ok: true, configured: false, payment, message: 'Stripe is not configured. Payment request was recorded but no checkout URL was created.' });
+  if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) return res.status(503).json({ ok: false, configured: false, error: 'Secure online payment is not yet configured. No charge was created.' });
+  const idempotencyKey = crypto.createHash('sha256').update(`${req.user.id}:${c.id}:${quote ? quote.id : ''}:${product}:${amountCents}`).digest('hex');
+  const priorPayment = store.find('payments', (row) => row.idempotency_key === idempotencyKey && !row.deleted_at && !['failed','checkout_expired','refunded'].includes(row.status));
+  if (priorPayment && priorPayment.checkout_url) return res.json({ ok: true, configured: true, duplicate_safe: true, payment: priorPayment, checkout_url: priorPayment.checkout_url });
+  const payment = store.insert('payments', { id: `pay_${uuidv4()}`, idempotency_key: idempotencyKey, quote_id: quote ? quote.id : '', engagement_acceptance_id: gate.engagement_acceptance ? gate.engagement_acceptance.id : '', case_id: c.id, email: c.email || req.user.email, product_type: product, amount_total_cents: amountCents, status: 'checkout_creating', referral_code: c.referral_code || req.user.referred_by_code || '', created_by_user_id: req.user.id });
+  try {
+    const session = await stripe.checkout.sessions.create({ mode: 'payment', success_url: `${PAYMENT_SUCCESS_URL}${PAYMENT_SUCCESS_URL.includes('?') ? '&' : '?'}case=${encodeURIComponent(payment.case_id)}&payment_id=${encodeURIComponent(payment.id)}`, cancel_url: PAYMENT_CANCEL_URL, customer_email: payment.email || req.user.email, line_items: [{ price_data: { currency: 'usd', product_data: { name: productLabel }, unit_amount: amountCents }, quantity: 1 }], metadata: { payment_id: payment.id, quote_id: payment.quote_id || '', engagement_acceptance_id: payment.engagement_acceptance_id || '', case_id: payment.case_id, product_type: product, referral_code: payment.referral_code || '', email: payment.email || '' } }, { idempotencyKey });
+    const updated = store.update('payments', payment.id, { stripe_checkout_session_id: session.id, checkout_url: session.url, status: 'checkout_created' });
+    store.update('cases', c.id, { payment_status: 'checkout_created', payment_request_id: payment.id, selected_tier: product });
+    store.insert('payment_events', { payment_id: payment.id, case_id: c.id, event_type: 'checkout_created', status: 'checkout_created', amount_cents: amountCents });
+    store.addEvent('stripe_checkout_created', { payment_id: payment.id, case_id: c.id, product_type: product }, req);
+    return res.json({ ok: true, configured: true, payment: updated, checkout_url: session.url });
+  } catch (error) {
+    store.update('payments', payment.id, { status: 'checkout_creation_failed', error_summary: String(error.message || error).slice(0,300) });
+    return res.status(502).json({ ok: false, error: 'Secure checkout could not be created. No successful payment was recorded.' });
   }
-  const session = await stripe.checkout.sessions.create({
-    mode: 'payment',
-    success_url: `${PAYMENT_SUCCESS_URL}${PAYMENT_SUCCESS_URL.includes('?') ? '&' : '?'}case=${encodeURIComponent(payment.case_id)}&payment_id=${encodeURIComponent(payment.id)}`,
-    cancel_url: PAYMENT_CANCEL_URL,
-    customer_email: payment.email || req.user.email,
-    line_items: [{ price_data: { currency: 'usd', product_data: { name: productLabel }, unit_amount: amountCents }, quantity: 1 }],
-    metadata: { payment_id: payment.id, quote_id: payment.quote_id || '', case_id: payment.case_id || '', product_type: product, referral_code: payment.referral_code || '', email: payment.email || '' }
-  });
-  const updated = store.update('payments', payment.id, { stripe_checkout_session_id: session.id, checkout_url: session.url, status: 'checkout_created' });
-  if (c) store.update('cases', c.id, { payment_status: 'checkout_created', payment_request_id: payment.id, selected_tier: product });
-  store.addEvent('stripe_checkout_created', { payment_id: payment.id, case_id: payment.case_id, product_type: product }, req);
-  res.json({ ok: true, configured: true, payment: updated, checkout_url: session.url });
 });
 
 app.get('/api/cases/:id/reviewer-disclosure', requireUser, (req, res) => {
@@ -2674,16 +4699,23 @@ app.get('/api/cases/:id/release-summary', requireUser, (req, res) => {
   res.json({ ok: true, case: publicCaseSummary(c), releases, notes, message: releases.length ? 'Released review notes are shown below. Confirm all facts with the assigned professional before filing, signing, or responding to an agency.' : 'No final review output has been released yet.' });
 });
 
-app.get('/api/cases/:caseId/documents/:documentId/download', requireUser, (req, res) => {
+app.get('/api/cases/:caseId/documents/:documentId/download', requireUser, async (req, res) => {
   const c = store.find('cases', (item) => item.id === req.params.caseId && !item.deleted_at);
   if (!c || (c.user_id && c.user_id !== req.user.id && !isStaff(req.user))) return res.status(404).json({ ok: false, error: 'Case not found.' });
   const doc = store.getDocument(req.params.documentId);
-  const buffer = doc && doc.case_id === c.id ? store.readUploadedFile(doc) : null;
-  if (!doc || !buffer) return res.status(404).json({ ok: false, error: 'Document not found.' });
-  store.logAccess('document_download_decrypted', { case_id: c.id, document_id: doc.id, actor_user_id: req.user.id, actor_role: req.user.role || 'client' }, req);
-  res.setHeader('Content-Type', doc.mime_type || 'application/octet-stream');
-  res.setHeader('Content-Disposition', `attachment; filename="${String(doc.original_name || doc.stored_name || 'document').replace(/"/g, '')}"`);
-  res.send(buffer);
+  if (!doc || doc.case_id !== c.id) return res.status(404).json({ ok: false, error: 'Document not found.' });
+  try {
+    const buffer = doc.source_type === 'user_upload'
+      ? await privateObjectStorage.getPlaintextObject(doc, { allowQuarantine: false })
+      : store.readUploadedFile(doc);
+    if (!buffer) return res.status(404).json({ ok: false, error: 'Document not found.' });
+    store.logAccess('document_download_decrypted', { case_id: c.id, document_id: doc.id, actor_user_id: req.user.id, actor_role: req.user.role || 'client', malware_scan_status: doc.malware_scan_status || '' }, req);
+    res.setHeader('Content-Type', doc.mime_type || 'application/octet-stream');
+    res.setHeader('Content-Disposition', `attachment; filename="${String(doc.original_name || doc.stored_name || 'document').replace(/"/g, '')}"`);
+    res.send(buffer);
+  } catch (error) {
+    return res.status(423).json({ ok: false, error: 'Document access remains locked until required safety checks pass.', detail: error.message });
+  }
 });
 
 
@@ -2867,8 +4899,23 @@ app.get('/api/referrals/:code/flyer.pdf', async (req, res) => {
   res.send(pdf);
 });
 
+app.get('/api/platform/free-service-model', (req, res) => res.json(buildFreeServiceModel(process.env)));
+app.get('/api/platform/nationwide-freemium', (req, res) => res.json(buildNationwideFreemiumModel(process.env)));
+app.get('/api/platform/competitor-comparison', (req, res) => res.json(comparisonSnapshot()));
+app.get('/api/platform/state-coverage', (req, res) => {
+  const jurisdictions = stateCoverage(process.env);
+  const requestedCode = String(req.query.state || req.query.code || '').trim().toUpperCase();
+  const coverage = requestedCode ? (jurisdictions.find((item) => item.code === requestedCode) || null) : null;
+  res.json({ ok: true, version: NATIONWIDE_FREEMIUM_VERSION, jurisdictions, coverage });
+});
+app.post('/api/platform/jurisdiction-eligibility', (req, res) => res.json(evaluateNationwideJurisdiction(req.body || {}, process.env)));
+app.get('/api/platform/new-york-return-readiness', (req, res) => res.json(newYorkReadinessCatalog()));
+app.post('/api/platform/free-eligibility', (req, res) => res.json(evaluateFreeEligibility(req.body || {}, process.env)));
 app.get('/api/platform/pricing', (req, res) => res.json(pricingLedger()));
+app.get('/api/platform/membership-pricing', (req, res) => res.json({ ok: true, ...professionalMembershipPricing.publicPricingModel(process.env) }));
+app.get('/api/platform/start-here', (req, res) => res.json({ ok: true, ...buildV24StartHere({ env: process.env, language: req.query.language }) }));
 app.get('/api/platform/pricing-schedule', (req, res) => res.json({ ok: true, version: APP_VERSION, schedule: buildPublicPricingSchedule() }));
+app.get('/api/platform/freemium-service-ladder', (req, res) => res.json({ ok: true, version: APP_VERSION, services: FREEMIUM_SERVICE_LADDER, pricing_rule: 'Exact scope and price are shown before checkout; free work is preserved if an optional upgrade is declined.' }));
 app.get('/api/platform/form-pricing-matrix', (req, res) => res.json({ ok: true, version: APP_VERSION, formPricingMatrix: buildPublicPricingSchedule().formPricingMatrix, returnAddOns: buildPublicPricingSchedule().returnAddOns }));
 app.get('/api/platform/review-level-pricing', (req, res) => res.json({ ok: true, version: APP_VERSION, reviewLevelPricing: buildReviewLevelPricing() }));
 app.post('/api/platform/review-level-routing', (req, res) => res.json({ ok: true, version: APP_VERSION, routing: recommendReviewLevel(req.body || {}) }));
@@ -3281,15 +5328,16 @@ app.get('/api/staff/payment-operations-board', requireStaff, (req, res) => {
   res.json({ ok: true, version: APP_VERSION, board: buildPaymentOperationsBoard(store), workflow: buildPaymentQuoteEmailWorkflow({ stripeConfigured: Boolean(stripe), webhookConfigured: Boolean(process.env.STRIPE_WEBHOOK_SECRET) }) });
 });
 
-app.post('/api/staff/cases/:id/quote', requireStaff, (req, res) => {
+app.post('/api/staff/cases/:id/quote', requireStaff, async (req, res) => {
   const c = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
   if (!c) return res.status(404).json({ ok: false, error: 'Case not found.' });
-  const product = safeDisplay((req.body || {}).product_type || c.selected_tier || c.review_recommended_product || 'tax_notice_action_plan', 80);
+  const product = commercialTerms.normalizeServiceKey(safeDisplay((req.body || {}).product_type || c.selected_tier || c.review_recommended_product || 'notice_action_plan', 80));
   const tier = pricingTierForProduct(product);
   const quote = createQuoteRecord(store, { caseData: c, user: {}, body: { ...(req.body || {}), product_type: product, status: safeDisplay((req.body || {}).status || 'sent', 80) }, tier, createdBy: req.staff });
   const updated = store.update('cases', c.id, { quote_status: quote.status, quote_request_id: quote.id, selected_tier: quote.product_type || c.selected_tier || '', quoted_amount_cents: quote.amount_total_cents, status: quote.status === 'sent' ? 'quote_sent_to_customer' : c.status }) || c;
   const msg = createSafeMessageEvent(store, { caseData: updated, templateKey: 'quote_ready', payload: { quote_id: quote.id }, actor: req.staff, status: 'queued_manual_send' });
   store.addEvent('staff_quote_created', { case_id: c.id, quote_id: quote.id, product_type: quote.product_type, amount_total_cents: quote.amount_total_cents }, req);
+  await sendCaseTransactionalEmail(updated, 'quote_ready', `/engagement.html?case=${encodeURIComponent(c.id)}&service=${encodeURIComponent(quote.product_type || '')}`, req, { quote_id: quote.id, product_type: quote.product_type });
   res.json({ ok: true, version: APP_VERSION, case: publicCaseSummary(updated), quote, queued_message: msg, payment_summary: buildCasePaymentSummary(store, c.id) });
 });
 
@@ -3656,7 +5704,7 @@ app.post('/api/staff/cases/:id/status', requireStaff, (req, res) => {
 app.post('/api/staff/cases/:id/mock-payment', requireStaff, (req, res) => {
   const c = store.find('cases', (item) => item.id === req.params.id && !item.deleted_at);
   if (!c) return res.status(404).json({ ok: false, error: 'Case not found.' });
-  const product = safeDisplay(req.body.product_type || c.selected_tier || 'tax_debt_notice_review', 80);
+  const product = commercialTerms.normalizeServiceKey(safeDisplay(req.body.product_type || c.selected_tier || 'tax_debt_ea_review', 80));
   const tier = pricingTierForProduct(product);
   if (!tier) return res.status(400).json({ ok: false, error: 'Unknown product tier.' });
   const payment = store.insert('payments', { id: `pay_${uuidv4()}`, case_id: c.id, email: c.email, product_type: product, amount_total_cents: tier.publicPriceCents, status: 'paid', referral_code: c.referral_code || '', staff_created: true });
@@ -3871,8 +5919,80 @@ app.post('/api/staff/tax/forms/1040-simple-w2/draft-pdf', requireStaff, async (r
   }
 });
 
+
+app.get('/api/tax/calculations/readiness', (req, res) => {
+  res.json({ ok: true, version: APP_VERSION, engine_version: taxCalculationEngine.VERSION, tax_year: taxCalculationEngine.TAX_YEAR, supported_narrow_lanes: ['Schedule C arithmetic organizer','Schedule SE regular-method arithmetic','Schedule B aggregation and routing','Form 1040-X column arithmetic','Form 9465 payment organizer','Form 433-F monthly arithmetic'], boundary: 'These deterministic narrow lanes do not replace form-year verification, complete tax law, supporting documents, human semantic review, visual QA, professional approval, owner release, filing, or IRS acceptance.' });
+});
+for (const [route, calculator] of Object.entries({
+  '/api/tax/calculations/schedule-c': taxCalculationEngine.calculateScheduleC,
+  '/api/tax/calculations/schedule-se': taxCalculationEngine.calculateScheduleSE,
+  '/api/tax/calculations/schedule-b': taxCalculationEngine.calculateScheduleB,
+  '/api/tax/calculations/form-1040-x': taxCalculationEngine.calculate1040X,
+  '/api/tax/calculations/form-9465': taxCalculationEngine.build9465Organizer,
+  '/api/tax/calculations/form-433-f': taxCalculationEngine.calculate433F
+})) {
+  app.post(route, requireUser, (req, res) => {
+    try { res.json({ ok: true, version: APP_VERSION, calculation: calculator(req.body || {}), filing_or_submission_status: 'not_submitted', professional_review_required: true }); }
+    catch (error) { res.status(422).json({ ok: false, error: error.message }); }
+  });
+}
+
+let xfaInventoryCache = null;
+app.get('/api/staff/official-forms/xfa-compatibility', requireStaff, async (req, res) => {
+  try {
+    if (!xfaInventoryCache || String(req.query.refresh || '') === 'true') xfaInventoryCache = await xfaCompatibility.inventory(path.join(__dirname, 'assets', 'official-forms'));
+    res.json({ ok: true, version: APP_VERSION, inventory: xfaInventoryCache });
+  } catch (error) { res.status(500).json({ ok: false, error: error.message }); }
+});
+
+
+app.get('/api/admin/dependency-provenance', adminGuard, (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.json({
+    ok: true,
+    version: APP_VERSION,
+    evidence: dependencyEvidenceSummary(),
+    boundary: 'Dependency evidence records the packaged software supply chain. It does not prove production deployment or future vulnerability status.'
+  });
+});
+
+app.get('/api/admin/dependency-sbom', adminGuard, (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.json({ ok: true, version: APP_VERSION, sbom: dependencySbom() });
+});
+
+app.use((error, req, res, next) => {
+  if (!(error instanceof multer.MulterError) && !isMultipartRequest(req)) return next(error);
+  const payload = uploadErrorPayload(error, req);
+  try {
+    store.addEvent('upload_request_rejected', {
+      code: payload.code,
+      maximum_file_size_mb: payload.upload_limits.maximum_file_size_mb,
+      maximum_files_per_request: payload.upload_limits.maximum_files_per_request
+    }, req);
+  } catch (_auditError) {}
+  res.status(400).json({ ...payload, version: APP_VERSION });
+});
+
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'API endpoint not found.' }));
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
 
-app.listen(PORT, () => console.log(`Justice Tax Solutions v${APP_VERSION} running on ${PORT}`));
+async function startServer() {
+  await store.initialize({ autoMigrate: String(process.env.POSTGRES_AUTO_MIGRATE || '').toLowerCase() === 'true' });
+  operationalPolicies.seedPolicyDocuments(store);
+  commercialTerms.ensureTemplates(store);
+  await store.flush();
+  return app.listen(PORT, () => console.log(`Justice Tax Solutions v${APP_VERSION} running on ${PORT} with ${store.status().active_adapter} persistence`));
+}
+
+if (require.main === module) {
+  startServer().catch((error) => {
+    console.error('Justice Tax Solutions startup failed:', error);
+    process.exit(1);
+  });
+}
+
+module.exports = { app, startServer };
 // v0.1.60 1040-X route markers: /api/tax/forms/1040-x/official-output-readiness /api/tax/forms/1040-x/field-map /api/tax/forms/1040-x/organizer-schema /api/tax/forms/1040-x/completion-plan /api/tax/forms/1040-x/sample-fill-audit /api/tax/forms/1040-x/verification-sheet /api/tax/forms/1040-x/draft-pdf

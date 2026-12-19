@@ -1,0 +1,43 @@
+{
+  "version": "0.1.144",
+  "phase": "Phase Two — remainder of New York State",
+  "status": "in progress",
+  "started_on": "2026-07-25",
+  "lead_region": "new-york-statewide",
+  "markets_started": [
+    "Albany",
+    "Rochester",
+    "Buffalo",
+    "Syracuse",
+    "Utica",
+    "Rome",
+    "Oneida",
+    "Hudson Valley",
+    "Binghamton",
+    "Watertown",
+    "Plattsburgh",
+    "Buffalo expanded",
+    "Syracuse expanded",
+    "Syracuse FustCharles tax team",
+    "Rochester Bonadio expanded tax team",
+    "Western New York structured profile expansion",
+    "Central New York tax evidence enrichment",
+    "NYS attorney registration ingestion foundation",
+    "Controlled NYS tax-attorney publication and firm-link reconciliation",
+    "First 25-profile controlled legacy evidence-backfill batch",
+    "V9 connected Buffalo/Manhattan source-complete growth plus individual and firm evidence enrichment",
+    "V9 statewide source-complete growth, FustCharles Rochester/Albany office expansion, and 40-profile evidence classification"
+  ],
+  "individuals_added": 203,
+  "firms_added": 24,
+  "relationships_added": 203,
+  "next_research_targets": [
+    "continue the remaining 450-record legacy evidence-backfill queue in controlled conflict-safe batches",
+    "prioritize corrections, suppressions, and stale-source review before fresh profile growth",
+    "recheck the two status-held attorney candidates against a later exact official snapshot",
+    "retry dependency installation, audit, startup, and health checks in a working registry environment"
+  ],
+  "evidence_backfill_profiles_classified_this_release": 20,
+  "evidence_backfill_profiles_classified_total": 326,
+  "legacy_evidence_backfill_remaining": 450
+}

@@ -1,0 +1,89 @@
+{
+  "version": "0.1.147",
+  "release_date": "2026-08-05",
+  "base_version": "0.1.146",
+  "new_individual_profiles": 9,
+  "new_organization_profiles": 3,
+  "new_firm_links": 8,
+  "new_profile_slugs": [
+    "ohara-and-company-cpa",
+    "joseph-m-ohara",
+    "nancy-umanzor",
+    "anthony-chong",
+    "matthew-bland",
+    "robert-grady",
+    "olivia-ruiz",
+    "melissa-ohara",
+    "jennifer-ambler",
+    "hesson-williams-moore",
+    "atp-tax-llc",
+    "immediate-tax-solutions-rasta-tax"
+  ],
+  "new_individual_slugs": [
+    "joseph-m-ohara",
+    "nancy-umanzor",
+    "anthony-chong",
+    "matthew-bland",
+    "robert-grady",
+    "olivia-ruiz",
+    "melissa-ohara",
+    "jennifer-ambler",
+    "hesson-williams-moore"
+  ],
+  "new_organization_slugs": [
+    "ohara-and-company-cpa",
+    "atp-tax-llc",
+    "immediate-tax-solutions-rasta-tax"
+  ],
+  "new_link_pairs": [
+    [
+      "joseph-m-ohara",
+      "ohara-and-company-cpa"
+    ],
+    [
+      "nancy-umanzor",
+      "ohara-and-company-cpa"
+    ],
+    [
+      "anthony-chong",
+      "ohara-and-company-cpa"
+    ],
+    [
+      "matthew-bland",
+      "ohara-and-company-cpa"
+    ],
+    [
+      "robert-grady",
+      "ohara-and-company-cpa"
+    ],
+    [
+      "olivia-ruiz",
+      "ohara-and-company-cpa"
+    ],
+    [
+      "melissa-ohara",
+      "ohara-and-company-cpa"
+    ],
+    [
+      "hesson-williams-moore",
+      "immediate-tax-solutions-rasta-tax"
+    ]
+  ],
+  "final_profile_total": 815,
+  "final_professional_firm_link_total": 676,
+  "category_coverage_added": [
+    "afsp-participant",
+    "ptin-return-preparer",
+    "tax-accountant",
+    "bookkeeping-payroll-professional",
+    "acceptance-agent-organization",
+    "tax-preparation-firm"
+  ],
+  "safeguards": {
+    "claimable_profiles_do_not_imply_verified_credentials": true,
+    "category_specific_review_required": true,
+    "representation_rights_not_inferred_from_titles": true,
+    "automatic_publication": false,
+    "paid_ranking": false
+  }
+}

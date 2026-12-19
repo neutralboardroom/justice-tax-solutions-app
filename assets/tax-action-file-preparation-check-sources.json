@@ -1,0 +1,52 @@
+{
+  "version": "0.1.118",
+  "review_date": "2026-07-26",
+  "tool": "Tax Action File Preparation Check",
+  "jurisdiction_state": "mixed: national and state preparation only; no legal localization or deadline engine",
+  "autonomy_level": "A1_LOCAL_DETERMINISTIC_ASSISTANCE",
+  "source_action_file_schema": "jts.taxActionFile.v1",
+  "output_schema": "jts.taxActionFilePreparationCheck.v1",
+  "storage": {
+    "import": "current browser tab only",
+    "optional_result_save": "explicit browser localStorage on the current device",
+    "source_file_saved_by_tool": false,
+    "automatic_transmission": false,
+    "analytics": false,
+    "external_ai": false,
+    "professional_contact": false,
+    "external_action": false
+  },
+  "checked_fields": [
+    "source packet families",
+    "available and missing record labels",
+    "unresolved questions",
+    "listed conflicts and review flags",
+    "stated dates, timeline entries, and communication entries without a complete recognized date",
+    "open follow-up language",
+    "decision and assumption verification language",
+    "amount-comparison review language",
+    "source-question conflict, missing, unknown, and verification language",
+    "ordered next steps"
+  ],
+  "limitations": [
+    "No legal, tax, filing, evidence, or professional-readiness score",
+    "A packet family not included is not automatically required",
+    "No authenticity, truth, sufficiency, eligibility, completeness, or source-control determination",
+    "No tax or deadline calculation",
+    "No upload, transmission, filing, payment, contact, booking, routing, professional assignment, or representation"
+  ],
+  "current_environment_sources": [
+    {
+      "authority": "Internal Revenue Service",
+      "source_url": "https://www.irs.gov/forms-instructions",
+      "supported_use": "Current official-form and instruction monitoring only",
+      "reviewed_on": "2026-07-26"
+    },
+    {
+      "authority": "New York State Department of Taxation and Finance",
+      "source_url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm",
+      "supported_use": "Current New York resident-return instruction monitoring only",
+      "reviewed_on": "2026-07-26"
+    }
+  ]
+}

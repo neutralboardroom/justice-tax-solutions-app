@@ -1,0 +1,43 @@
+{
+  "version": "0.1.144",
+  "source_review_date": "2026-08-05",
+  "feature": "IRS Account & Transcript Organizer",
+  "privacy_model": "Browser-only. No source document, identifier, account credential, or organizer entry is uploaded or transmitted by this feature.",
+  "sources": [
+    {
+      "title": "IRS Online Account for individuals",
+      "url": "https://www.irs.gov/payments/online-account-for-individuals",
+      "source_type": "official",
+      "reviewed_on": "2026-08-05",
+      "use": "Explains account access to transcripts, notices, balances, payments, payment plans, authorizations, and other available records."
+    },
+    {
+      "title": "Get transcripts and copies of tax returns",
+      "url": "https://www.irs.gov/individuals/get-transcript",
+      "source_type": "official",
+      "reviewed_on": "2026-08-05",
+      "use": "Explains online and mailed transcript access and identity-safety warnings."
+    },
+    {
+      "title": "Transcript types and ways to order them",
+      "url": "https://www.irs.gov/individuals/transcript-types-and-ways-to-order-them",
+      "source_type": "official",
+      "reviewed_on": "2026-08-05",
+      "use": "Defines common transcript categories and ordering alternatives."
+    },
+    {
+      "title": "About Form 4506-T",
+      "url": "https://www.irs.gov/forms-pubs/about-form-4506-t",
+      "source_type": "official",
+      "reviewed_on": "2026-08-05",
+      "use": "Provides the official request route for tax return, tax account, wage and income, record of account, and verification of nonfiling transcripts."
+    },
+    {
+      "title": "About tax transcripts",
+      "url": "https://www.irs.gov/individuals/about-tax-transcripts",
+      "source_type": "official",
+      "reviewed_on": "2026-08-05",
+      "use": "Explains transcript masking and safe customer-file-number handling."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "productVersion": "0.1.160",
+  "reviewDate": "2026-10-10",
+  "purpose": "Official starting-point evidence for the device-only Refund Status and Missing Refund Organizer. The product does not copy personalized account data or automate consequential refund actions.",
+  "sources": [
+    {"publisher":"Internal Revenue Service","title":"Refunds","url":"https://www.irs.gov/refunds","use":"Official federal refund-status starting point, general processing and refund-help routes."},
+    {"publisher":"Internal Revenue Service","title":"Refund inquiries","url":"https://www.irs.gov/faqs/irs-procedures/refund-inquiries","use":"Official refund-inquiry and direct-deposit issue starting point."},
+    {"publisher":"Internal Revenue Service","title":"State government websites","url":"https://www.irs.gov/businesses/small-businesses-self-employed/state-government-websites","use":"Official directory starting point for state tax agencies."},
+    {"publisher":"Taxpayer Advocate Service","title":"Lost or Stolen Refund","url":"https://www.taxpayeradvocate.irs.gov/get-help/refunds/lost-or-stolen-refund/","use":"Public federal refund-trace education and lost/stolen refund starting point."}
+  ],
+  "safety": {
+    "noTaxAdvice": true,
+    "noRefundCalculation": true,
+    "noDeadlineOrDatePrediction": true,
+    "noTraceSubmission": true,
+    "noAccountAccess": true,
+    "noSensitiveDataCollection": true,
+    "noNetworkTransfer": true,
+    "officialSourceRecheckRequiredBeforeConsequentialAction": true
+  }
+}

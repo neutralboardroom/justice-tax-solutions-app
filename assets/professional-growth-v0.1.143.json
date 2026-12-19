@@ -1,0 +1,37 @@
+{
+  "version": "0.1.143",
+  "reviewed_on": "2026-08-05",
+  "new_individual_profiles": 8,
+  "new_organization_profiles": 0,
+  "new_firm_links": 8,
+  "currentness_rechecks": 4,
+  "publication_eligible": 8,
+  "duplicate_candidates_rejected": 4,
+  "unsupported_candidates_rejected": 1,
+  "stale_candidates_rejected": 0,
+  "official_licensing_rows_rechecked": 0,
+  "official_licensing_data_supported_for_new_profiles": false,
+  "new_profile_slugs": [
+    "amy-thompson",
+    "amanda-mooney",
+    "kelsey-weigel",
+    "kristin-re",
+    "megan-morris-smith",
+    "alexander-intihar",
+    "isabella-newman",
+    "emilie-wuerch"
+  ],
+  "refreshed_profile_slugs": [
+    "brent-lessey",
+    "henry-w-fust",
+    "jonathan-c-tretter",
+    "robert-torella"
+  ],
+  "controls": [
+    "First-party individual professional page required.",
+    "Public firm address only; no address imported from the IRS active-enrolled-agent bulk file.",
+    "No inference of participation, availability, ranking, or willingness to accept clients.",
+    "Profiles remain unclaimed and correction/removal capable.",
+    "Automatic publication, outreach, inquiries, payments, and central write-back remain inactive."
+  ]
+}

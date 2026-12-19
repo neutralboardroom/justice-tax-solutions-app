@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Guided Tax Interview | Justice Tax Solutions</title>
+  <meta name="description" content="Answer one clear tax question at a time. It is okay not to know an answer yet—we save it for follow-up instead of making you guess."/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <script>try{if(new URL(location.href).searchParams.get('language')==='es'||localStorage.getItem('jts_language')==='es')document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('jts-es'))}catch(e){}</script>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0C5C78"></head>
+<body data-public-page="true" data-guided-journey-page="true">
+<header class="header" data-uniform-public-header="true"><nav class="nav"><a class="logo" href="/"><img alt="" aria-hidden="true" src="/brand-mark.svg"/><span>Justice Tax<small>Solutions</small></span></a><div class="navlinks"></div></nav></header>
+<main class="section" id="main-content">
+  <div data-lang-panel="en">
+    <section class="card wide guided-intro" id="guided-intro">
+      <p class="kicker">A calmer way to work through taxes</p>
+      <h1>One clear question at a time.</h1>
+      <p class="lead">Tell us what happened during the year. We will skip questions that do not apply, organize the forms and records that may matter, and explain what to do next.</p>
+      <div class="guided-trust-row" aria-label="Guided interview promises">
+        <span>Current cost: $0</span><span>Save and return</span><span>AI is optional</span><span>Human help is available</span>
+      </div>
+      <div class="guided-uncertainty-intro" role="note">
+        <strong>You do not have to know every answer right now.</strong>
+        <p>Choose <strong>“I'm not sure yet”</strong> whenever needed. We will save the question, tell you what may help, and let you continue whenever it is safe. We never automatically treat that answer as “No.”</p>
+      </div>
+      <div class="journey-mode-grid">
+        <button class="journey-mode-card" type="button" data-start-mode="guided">
+          <strong>Guide me step by step</strong>
+          <span>Answer one question at a time. Built-in explanations are always available.</span>
+        </button>
+        <a class="journey-mode-card human-choice" href="/human-only-tax-help.html">
+          <strong>Talk with a person instead</strong>
+          <span>Request a free consultation. Choose human-first help or a strict no-AI path.</span>
+        </a>
+      </div>
+      <p class="trust-note"><strong>No bait-and-switch pricing.</strong> We show what is free, preserve your work, and explain any optional or required paid help before paid work begins.</p>
+    </section>
+  </div>
+
+    <section class="guided-shell hidden" id="guided-shell" aria-labelledby="guided-question-heading">
+      <div class="guided-main">
+        <div class="card guided-progress-card">
+          <div class="guided-progress-copy"><strong id="guided-section-label">Getting started</strong><span id="guided-progress-text">Your first question is ready.</span></div>
+          <div class="guided-progress-track" aria-hidden="true"><span id="guided-progress-fill"></span></div>
+          <p class="small" id="guided-progress-note">Your path may add or remove sections as your answers change.</p>
+          <p class="guided-confirmation-count hidden" id="guided-confirmation-count"></p>
+        </div>
+
+        <section class="card guided-question-card" id="guided-question-card">
+          <p class="kicker" id="guided-cost-label">Current cost: $0</p>
+          <h2 id="guided-question-heading">Loading your next question…</h2>
+          <p id="guided-question-hint"></p>
+          <div class="guided-uncertainty-reminder" id="guided-uncertainty-reminder" role="note">
+            <strong>It is okay not to know yet.</strong> Do not guess. Choose “I'm not sure yet” and we will save the question for follow-up.
+          </div>
+          <form id="guided-answer-form">
+            <div id="guided-answer-control"></div>
+            <fieldset class="guided-uncertainty-panel hidden" id="guided-uncertainty-panel">
+              <legend id="guided-uncertainty-heading">What would help?</legend>
+              <p class="small" id="guided-uncertainty-note">This helps us give you the right next step. You can continue without using AI.</p>
+              <div id="guided-uncertainty-reasons"></div>
+              <a class="guided-human-help-link hidden" id="guided-uncertainty-human-link" href="/human-only-tax-help.html">Request a free human consultation</a>
+            </fieldset>
+            <div class="guided-question-links">
+              <button class="text-button" id="guided-why-button" type="button">Why are you asking this?</button>
+              <button class="text-button" id="guided-ai-button" type="button">Turn on optional AI explanations</button>
+              <a href="/human-only-tax-help.html" id="guided-human-switch">Talk with a person instead</a>
+            </div>
+            <div class="guided-help-box hidden" id="guided-help-box" role="status" aria-live="polite"></div>
+            <div class="output" id="guided-output" role="status" aria-live="polite"></div>
+            <div class="guided-actions">
+              <button class="secondary" id="guided-back-button" type="button">Back</button>
+              <button id="guided-continue-button" type="submit">Continue</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card guided-summary-card hidden" id="guided-summary-card">
+          <p class="kicker">Your starting tax plan</p>
+          <h2>Your guided questions are complete.</h2>
+          <p id="guided-summary-message"></p>
+          <div class="grid two" id="guided-summary-grid"></div>
+          <form id="guided-save-form" class="guided-save-form">
+            <h3>Save this starting plan</h3>
+            <p class="small">An account is required to open a saved tax matter later. You may also review the plan now without saving it.</p>
+            <div class="row">
+              <div><label for="guided-save-name">Name</label><input id="guided-save-name" name="name" autocomplete="name"/></div>
+              <div><label for="guided-save-email">Email</label><input id="guided-save-email" name="email" type="email" autocomplete="email"/></div>
+            </div>
+            <label for="guided-save-phone">Phone, optional</label><input id="guided-save-phone" name="phone" autocomplete="tel"/>
+            <div class="actions"><button type="button" id="guided-continue-return">Continue preparing my 2025 federal return</button><button class="secondary" type="submit">Save my starting plan</button><a class="button secondary" href="/signup.html">Create an account</a><a class="button secondary" href="/human-only-tax-help.html">Request human help</a></div>
+          </form>
+          <div class="output" id="guided-save-output" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="guided-side" aria-label="Your tax path so far">
+        <div class="card guided-side-card"><p class="kicker">Your path so far</p><div id="guided-tax-map"><p>No tax sections have been identified yet.</p></div></div>
+        <div class="card guided-side-card"><h2>What you may need</h2><div id="guided-checklist"><p>We will build this list as you answer.</p></div></div>
+        <div class="card guided-side-card"><h2>Your choices</h2><p id="guided-ai-status">AI help is off.</p><button class="button secondary full" type="button" id="guided-ai-toggle-side">Change AI choice</button><a class="button secondary full" href="/human-only-tax-help.html">Free human consultation</a></div>
+      </aside>
+    </section>
+
+  <div data-lang-panel="es">
+    <section class="card wide guided-intro" id="guided-intro-es">
+      <p class="kicker">Una forma más tranquila de atender sus impuestos</p>
+      <h1>Una pregunta clara a la vez.</h1>
+      <p class="lead">Cuéntenos qué ocurrió durante el año. Omitiremos las preguntas que no aplican, organizaremos los formularios y documentos que pueden importar y explicaremos qué hacer después.</p>
+      <div class="guided-trust-row" aria-label="Promesas de la entrevista guiada"><span>Costo actual: $0</span><span>Guarde y regrese</span><span>La IA es opcional</span><span>Hay ayuda humana</span></div>
+      <div class="guided-uncertainty-intro" role="note">
+        <strong>No tiene que saber cada respuesta ahora.</strong>
+        <p>Elija <strong>“No estoy seguro todavía”</strong> cuando lo necesite. Guardaremos la pregunta, le diremos qué puede ayudar y le permitiremos continuar cuando sea seguro. Nunca trataremos esa respuesta automáticamente como “No”.</p>
+      </div>
+      <div class="journey-mode-grid">
+        <button class="journey-mode-card" type="button" data-start-mode="guided"><strong>Guíeme paso a paso</strong><span>Responda una pregunta a la vez. Las explicaciones integradas siempre están disponibles.</span></button>
+        <a class="journey-mode-card human-choice" href="/human-only-tax-help.html?language=es"><strong>Hablar con una persona</strong><span>Solicite una consulta gratis. Elija ayuda primero con una persona o una opción estricta sin IA.</span></a>
+      </div>
+      <p class="trust-note"><strong>Sin precios engañosos.</strong> Mostramos qué es gratis, conservamos su trabajo y explicamos cualquier ayuda pagada antes de comenzar trabajo pagado.</p>
+    </section>
+  </div>
+</main>
+<footer class="footer"><div class="footer-inner"><p>Justice Tax Solutions is independent and is not the IRS, a state or local tax agency, or a law firm.</p><p><a href="/privacy.html">Privacy</a> · <a href="/security.html">Security</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/contact.html">Contact</a></p></div></footer>
+<script src="/app.js"></script>
+<script src="/guided-journey.js"></script>
+</body>
+</html>

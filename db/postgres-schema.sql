@@ -1,4 +1,4 @@
--- Justice Tax Solutions v0.1.5 PostgreSQL starter schema.
+-- Justice Tax Solutions v0.1.82 PostgreSQL starter schema.
 -- This file is intended for Render PostgreSQL or another managed Postgres database.
 -- The app still supports local JSON for development, but these tables match the platform collections.
 
@@ -720,3 +720,89 @@ create table if not exists quote_payment_preservation_checks (
 create index if not exists idx_professional_work_drafts_case on professional_work_drafts(case_id, updated_at);
 create index if not exists idx_release_integrity_checks_version on release_integrity_checks(release_version, created_at);
 create index if not exists idx_quote_payment_preservation_checks_version on quote_payment_preservation_checks(release_version, created_at);
+
+-- v0.1.82 controlled official IRS form preparation records.
+-- The live application still uses the encrypted JSON/file adapter until a tested
+-- PostgreSQL adapter is explicitly enabled. These tables define the future
+-- managed-database shape and do not by themselves activate PostgreSQL.
+create table if not exists official_form_sessions (
+  id text primary key,
+  case_id text references tax_cases(id),
+  user_id text references users(id),
+  form_key text not null,
+  form_number text,
+  language text,
+  status text default 'saved_for_review',
+  sample_mode boolean default false,
+  answer_count integer default 0,
+  rejected_count integer default 0,
+  secure_payload jsonb not null default '{}'::jsonb,
+  professional_review_required boolean default true,
+  not_filed boolean default true,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  deleted_at timestamptz
+);
+
+create table if not exists official_form_draft_artifacts (
+  id text primary key,
+  case_id text references tax_cases(id),
+  user_id text references users(id),
+  form_key text not null,
+  form_number text,
+  language text,
+  status text default 'review_copy_generated_not_filed',
+  sample_mode boolean default false,
+  sha256 text,
+  byte_length bigint,
+  written_field_count integer default 0,
+  write_failure_count integer default 0,
+  professional_review_required boolean default true,
+  professional_review_status text default 'not_reviewed',
+  professional_signoff_id text,
+  professional_id text,
+  professional_reviewed_at timestamptz,
+  owner_release_status text default 'not_released',
+  owner_released_by text,
+  owner_released_at timestamptz,
+  signature_fields_blank boolean default true,
+  not_filed boolean default true,
+  filing_status text default 'not_submitted',
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  deleted_at timestamptz
+);
+
+create table if not exists professional_signoffs (
+  id text primary key,
+  case_id text references tax_cases(id),
+  artifact_id text references official_form_draft_artifacts(id),
+  form_key text,
+  form_number text,
+  professional_id text references professionals(id),
+  user_id text references users(id),
+  role_key text,
+  credential_status text,
+  status text,
+  scope_confirmed boolean default false,
+  official_instructions_checked boolean default false,
+  source_records_checked boolean default false,
+  calculations_checked boolean default false,
+  visual_review_completed boolean default false,
+  signature_fields_confirmed_blank boolean default false,
+  government_fields_confirmed_blank boolean default false,
+  notes text,
+  signed_at timestamptz,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  deleted_at timestamptz
+);
+
+create unique index if not exists idx_official_form_sessions_active_case_form
+  on official_form_sessions(case_id, form_key) where deleted_at is null;
+create index if not exists idx_official_form_artifacts_case_id
+  on official_form_draft_artifacts(case_id, created_at desc);
+create index if not exists idx_official_form_artifacts_review_status
+  on official_form_draft_artifacts(professional_review_status, owner_release_status);
+create index if not exists idx_professional_signoffs_artifact_id
+  on professional_signoffs(artifact_id, signed_at desc);

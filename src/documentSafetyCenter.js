@@ -38,27 +38,27 @@ function envStatus() {
 
 const DOCUMENT_SAFETY_CENTER_POLICY = {
   version: '0.1.56',
-  safe_public_message: 'Use no documents or redacted/sample documents only until production security gates are approved. Do not upload real SSNs, full tax returns, W-2s, 1099s, bank information, transcripts, account numbers, or unredacted tax notices in pilot mode.',
-  production_rule: 'Live sensitive taxpayer document handling requires managed database, private object storage, malware scanning, MFA/staff access controls, WISP/security approval, retention/deletion, incident response, backup/restore testing, and owner approval.',
-  official_form_rule: 'Official IRS/NYS/NYC form output stays internal QA until the official PDF/source/field map/coordinate lock/sample output/professional release gates pass.'
+  safe_public_message: 'Start without a document unless the upload page clearly confirms that secure document handling is available. Never place full identity or financial account information in an ordinary text box.',
+  production_rule: 'Sensitive tax documents may be accepted only through a clearly identified secure process with appropriate safeguards and access limits.',
+  official_form_rule: 'A prepared tax form is not treated as ready to file until all required checks and professional review are complete.'
 };
 
 const REDACTION_CHECKLIST = [
   { field: 'SSN / ITIN / EIN', safe_example: 'XXX-XX-1234 or XX-XXX1234', reason: 'Identity theft risk and high sensitivity.' },
-  { field: 'Bank routing and account numbers', safe_example: 'XXXX ending 4321', reason: 'Direct debit and refund routing information should not be uploaded in pilot mode.' },
+  { field: 'Bank routing and account numbers', safe_example: 'XXXX ending 4321', reason: 'Bank and routing information should be shared only through a clearly identified secure process.' },
   { field: 'Full IRS/NYS/NYC account numbers', safe_example: 'Last 4 characters only', reason: 'Agency account identifiers can expose private taxpayer records.' },
   { field: 'W-2, 1099, transcript, and full return pages', safe_example: 'Use a blank sample or remove income/identity details', reason: 'Full tax records are sensitive taxpayer documents.' },
   { field: 'Notice barcode / QR code / scan code', safe_example: 'Cover barcode and scan code', reason: 'Some agency codes may connect to taxpayer-specific records.' },
-  { field: 'Home address, phone, and email if not needed for the question', safe_example: 'City/state only if relevant', reason: 'Minimize personal information before production controls are approved.' },
+  { field: 'Home address, phone, and email if not needed for the question', safe_example: 'City/state only if relevant', reason: 'Share only the personal information needed for the question.' },
   { field: 'Employer, customer, spouse, dependent, or business details', safe_example: 'Use generic labels such as Employer A or Dependent 1', reason: 'Third-party information should also be protected.' }
 ];
 
 const USER_SAFE_START_STEPS = [
   'Read the tax notice or problem summary without panicking and write down the agency, notice number, tax year, date, amount, and deadline.',
-  'Use the free starting point without uploading real sensitive documents.',
-  'If you must show an example, upload only a redacted/sample version and confirm it does not contain SSNs, bank details, full returns, transcripts, W-2s, 1099s, or unredacted notices.',
+  'Use the free starting point without uploading sensitive documents unless secure upload is clearly available.',
+  'If you use an example, make sure it is properly redacted and does not contain identity numbers, bank details, full returns, transcripts, W-2s, 1099s, or unredacted notices.',
   'Use the review-level self-check when there is a deadline, large amount, levy/lien/threat, audit, business tax issue, payroll/sales tax issue, fraud allegation, or legal-risk language.',
-  'Do not sign, mail, e-file, call an agency with final statements, or make a large payment based only on AI organization; use professional review when facts are risky.'
+  'Do not sign, mail, file, give final statements to an agency, or make a large payment based only on a starting summary; use qualified professional review when the facts are risky.'
 ];
 
 function buildDocumentSafetyCenter() {
@@ -66,8 +66,8 @@ function buildDocumentSafetyCenter() {
   const liveSensitiveReady = env.database_url_configured && env.private_storage_configured && env.malware_provider_configured && env.staff_mfa_required && env.wisp_approved && env.retention_policy_approved && env.incident_response_approved && env.backup_restore_tested && env.security_go_live_approved && env.live_sensitive_uploads_enabled && env.accept_live_sensitive_documents;
   return {
     policy: DOCUMENT_SAFETY_CENTER_POLICY,
-    current_mode: liveSensitiveReady ? 'live_sensitive_documents_possible_after_final_owner_review' : 'no_sensitive_documents_redacted_sample_only',
-    user_message: liveSensitiveReady ? 'Production controls are marked ready, but staff should still verify each upload workflow before asking the public for real documents.' : DOCUMENT_SAFETY_CENTER_POLICY.safe_public_message,
+    current_mode: liveSensitiveReady ? 'secure_upload_may_be_available' : 'start_without_sensitive_documents',
+    user_message: liveSensitiveReady ? 'Use a secure upload only when the page clearly confirms it is available for your case. You may always begin without a file.' : DOCUMENT_SAFETY_CENTER_POLICY.safe_public_message,
     what_not_to_upload_now: [
       'Real SSNs, ITINs, EINs, dependent SSNs, or full identity documents',
       'Full tax returns, transcripts, W-2s, 1099s, K-1s, payroll reports, sales-tax records, or bank statements',
@@ -80,7 +80,7 @@ function buildDocumentSafetyCenter() {
       'No-file intake describing the problem in your own words',
       'A redacted/sample notice with names, ID numbers, barcodes, addresses, account numbers, and dollar details removed if not needed',
       'A short typed summary of the tax year, agency, deadline, and rough amount',
-      'A staff/professional callback request when the issue is urgent or too sensitive to summarize online'
+      'A request for qualified professional help when the issue is urgent or too sensitive to summarize online'
     ],
     redaction_checklist: REDACTION_CHECKLIST,
     user_safe_start_steps: USER_SAFE_START_STEPS,

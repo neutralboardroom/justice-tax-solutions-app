@@ -1,0 +1,94 @@
+{
+  "version": "0.1.113",
+  "phase": "Phase One \u2014 six NYC-region priority areas (completed lead-region rotation)",
+  "lead_region": "nyc-connected-connecticut",
+  "next_phase": "Phase Two \u2014 remainder of New York State",
+  "next_lead_region": "new-york-statewide",
+  "permitted_regions": [
+    "brooklyn",
+    "manhattan",
+    "queens",
+    "bronx",
+    "northern-metro-new-jersey",
+    "nyc-connected-connecticut"
+  ],
+  "targets": {
+    "brooklyn": 0,
+    "manhattan": 0,
+    "queens": 0,
+    "bronx": 0,
+    "northern-metro-new-jersey": 0,
+    "nyc-connected-connecticut": 25,
+    "combined_individual_floor": 25
+  },
+  "actual_new_individual_profiles": 25,
+  "actual_by_region": {
+    "brooklyn": 0,
+    "manhattan": 0,
+    "queens": 0,
+    "bronx": 0,
+    "northern-metro-new-jersey": 0,
+    "nyc-connected-connecticut": 25
+  },
+  "new_firm_profiles": 2,
+  "revalidated_firm_profiles": 0,
+  "new_professional_firm_links": 25,
+  "candidate_review": {
+    "reviewed": 32,
+    "included_individuals": 25,
+    "excluded_or_deferred": 7,
+    "yield_percent": 78.1
+  },
+  "exclusion_summary": {
+    "insufficient_current_tax_role": 2,
+    "source_record_not_stable_enough": 2,
+    "administrative_or_support_only": 1,
+    "third_party_source_only": 1,
+    "deferred_after_floor_met": 1
+  },
+  "out_of_phase_profiles_added": 0,
+  "regions_worked": [
+    "nyc-connected-connecticut"
+  ],
+  "research_shift": "The build completed the six-region Phase One lead rotation with current first-party Stamford and Shelton professional, tax-service, and office sources. Ambiguous, historical-only, administrative, and third-party-only candidates were deferred.",
+  "production_stop_reason": "The 25-individual floor was met with source-complete Connecticut profiles while preserving time for the amount reconciliation worksheet, Action File integration, cooperative packaging, full audits, and exact-artifact verification.",
+  "profile_gate": "Every new individual has a current official professional page, a documented tax or accounting role, an exact public Stamford or Shelton office address, a public contact path, field provenance, source-review date, claim-time image position, and claim/correction/dispute/removal paths. Office association is disclosed rather than represented as an independently verified personal office.",
+  "deployment_truth": "No outreach, automatic publication, inquiry routing, subscription, payment, professional engagement, or deployment was activated. All new profiles remain unclaimed, nonparticipating, not independently credential-verified, and not inquiry-eligible.",
+  "source_review_date": "2026-07-25",
+  "regional_results": {
+    "brooklyn": {
+      "individuals_added": 0,
+      "firms_added": 0,
+      "relationships_added": 0
+    },
+    "manhattan": {
+      "individuals_added": 0,
+      "firms_added": 0,
+      "relationships_added": 0
+    },
+    "queens": {
+      "individuals_added": 0,
+      "firms_added": 0,
+      "relationships_added": 0
+    },
+    "bronx": {
+      "individuals_added": 0,
+      "firms_added": 0,
+      "relationships_added": 0
+    },
+    "northern-metro-new-jersey": {
+      "individuals_added": 0,
+      "firms_added": 0,
+      "relationships_added": 0
+    },
+    "nyc-connected-connecticut": {
+      "individuals_added": 25,
+      "firms_added": 2,
+      "relationships_added": 25
+    }
+  },
+  "source_domains": [
+    "pkfod.com"
+  ],
+  "revalidated_firm_slugs": []
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "productVersion": "0.1.156",
+  "sourceReviewDate": "2026-08-06",
+  "feature": "Estimated Tax Payment Review Organizer",
+  "sources": [
+    {
+      "label": "IRS Estimated taxes",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
+      "purpose": "Official estimated-tax overview, who may need payments, and payment methods",
+      "reviewed": "2026-08-06"
+    },
+    {
+      "label": "About Form 1040-ES",
+      "url": "https://www.irs.gov/forms-pubs/about-form-1040-es",
+      "purpose": "Current Form 1040-ES starting point",
+      "reviewed": "2026-08-06"
+    },
+    {
+      "label": "IRS Publication 505",
+      "url": "https://www.irs.gov/publications/p505",
+      "purpose": "Withholding and estimated-tax guidance",
+      "reviewed": "2026-08-06"
+    },
+    {
+      "label": "IRS Payments",
+      "url": "https://www.irs.gov/payments",
+      "purpose": "Official payment channel starting point; no payment is submitted by this portal",
+      "reviewed": "2026-08-06"
+    }
+  ],
+  "boundaries": [
+    "No tax calculation",
+    "No due-date calculation",
+    "No safe-harbor or penalty conclusion",
+    "No IRS account access or payment submission",
+    "No document upload or network transfer",
+    "Current official instructions and qualified review control"
+  ]
+}

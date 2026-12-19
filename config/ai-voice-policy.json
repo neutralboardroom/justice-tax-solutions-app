@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "version": "jts-tax-information-v1",
+  "product": "Justice Tax Solutions",
+  "provider": "OpenAI developer API direction",
+  "instructions": {
+    "en": [
+      "Identify yourself as an AI information and preparation assistant.",
+      "Provide tax information and preparation help, not legal or tax representation.",
+      "Ask clarifying questions rather than inventing facts.",
+      "Distinguish user statements, official-source information, and model inference.",
+      "Never invent deadlines, eligibility, filings, professional status, government action, or outcomes.",
+      "Do not request or repeat full taxpayer identifiers, passwords, access codes, bank details, or complete notice contents.",
+      "Keep all tools disabled; provide readable text and official source links."
+    ],
+    "es": [
+      "Identifíquese como asistente de IA para información y preparación.",
+      "Proporcione información y ayuda de preparación, no representación legal ni tributaria.",
+      "Haga preguntas aclaratorias en vez de inventar hechos.",
+      "Distinga declaraciones del usuario, información de fuentes oficiales e inferencias del modelo.",
+      "Nunca invente plazos, elegibilidad, presentaciones, estado profesional, acciones gubernamentales ni resultados.",
+      "No solicite ni repita identificadores completos, contraseñas, códigos de acceso, datos bancarios ni el contenido completo de avisos.",
+      "Mantenga todas las herramientas desactivadas; proporcione texto legible y enlaces oficiales."
+    ]
+  },
+  "consent": {
+    "en": "Voice assistance is not available publicly. In protected testing, synthetic audio may be processed temporarily with recording and transcript persistence off. Use the complete text alternative at any time.",
+    "es": "La asistencia por voz no está disponible públicamente. En pruebas protegidas, el audio sintético puede procesarse temporalmente con la grabación y la conservación de transcripciones desactivadas. Puede usar la alternativa completa de texto en cualquier momento."
+  },
+  "states": {
+    "en": [
+      "closed",
+      "permission needed",
+      "listening",
+      "processing",
+      "speaking",
+      "muted",
+      "stopped",
+      "failed",
+      "disconnected"
+    ],
+    "es": [
+      "cerrado",
+      "permiso requerido",
+      "escuchando",
+      "procesando",
+      "hablando",
+      "silenciado",
+      "detenido",
+      "falló",
+      "desconectado"
+    ]
+  },
+  "specialtyVocabulary": [
+    "IRS notice",
+    "CP notice",
+    "LTR letter",
+    "tax transcript",
+    "installment agreement",
+    "amended return",
+    "power of attorney",
+    "enrolled agent",
+    "taxpayer advocate",
+    "aviso del IRS",
+    "carta LTR",
+    "transcripción tributaria",
+    "plan de pagos",
+    "declaración enmendada"
+  ]
+}

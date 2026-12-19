@@ -1,0 +1,30 @@
+#finder{max-width:1120px;margin:auto;overflow-wrap:anywhere}
+#finder :is(.grid,.card,.grid>*,input,select){min-width:0;max-width:100%}
+#finder :is(button,a,section,aside),.tool-groups summary{scroll-margin:145px}
+#finder :focus-visible,.tool-groups summary:focus-visible{outline:3px solid #ae5700;outline-offset:4px}
+#finder .kit,.tool-groups{border:1px solid #b8d2cf;border-radius:18px;background:#f2f9f7;padding:clamp(16px,3vw,32px);margin:22px auto;max-width:1100px;color:#163643}
+#finder .kit h2,.tool-groups h2{font-size:1.4rem;margin:0 0 8px}
+#finder .planline,#tax-tool-plan li{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 0}
+#finder .actions{flex-wrap:wrap;gap:8px}
+#finder button{font-size:.95rem;min-height:44px;white-space:normal}
+#finder [aria-pressed=true]{background:#115347;color:white}
+#finder [hidden]{display:none!important}
+#finder #remember{width:1.2rem;height:1.2rem;vertical-align:middle}
+#finder #more-tools{margin:20px auto}
+#finder .card h3 a,#finder .kit a,#tax-tool-plan a{color:#005956;text-decoration:underline;text-underline-offset:3px}
+#tax-tool-plan li,.tool-groups details{border-top:1px solid #b8d2cf}
+.tool-groups summary{font-weight:700;cursor:pointer;padding:16px 4px;line-height:1.4}
+.tool-groups details[open] summary{color:#005956}
+.tool-groups .section{padding:10px 0}
+@media(max-width:760px){
+ #finder .grid,.tool-groups .grid{grid-template-columns:minmax(0,1fr)}
+ #finder .actions button{flex:1 1 135px}
+ #finder .section{padding:18px 0}
+ .tool-groups{margin-inline:12px}
+}
+@media print{
+ body:has(#finder)>:not(#finder),#finder>:not(#shortlist),#shortlist :is(button,.actions,.output,.kicker){display:none!important}
+ #shortlist,#shortlist .card{padding:0;box-shadow:none;border:none}
+ #tax-tool-plan li{display:list-item;break-inside:avoid;list-style:decimal}
+ #tax-tool-plan a:after{content:" https://justicetaxsolutions.com" attr(href);display:block;font-size:10pt}
+}

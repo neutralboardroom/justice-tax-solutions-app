@@ -1,0 +1,34 @@
+{
+  "version": "0.1.103",
+  "reviewed_at": "2026-07-22",
+  "sources": [
+    {
+      "label": "IRS — Get your tax records and transcripts",
+      "url": "https://www.irs.gov/individuals/get-transcript",
+      "use": "Official record-access path"
+    },
+    {
+      "label": "IRS — File an amended return",
+      "url": "https://www.irs.gov/filing/file-an-amended-return",
+      "use": "Official federal amended-return guidance"
+    },
+    {
+      "label": "IRS — Where’s My Amended Return?",
+      "url": "https://www.irs.gov/filing/wheres-my-amended-return",
+      "use": "Official status path"
+    },
+    {
+      "label": "IRS — About Form 1040-X",
+      "url": "https://www.irs.gov/forms-pubs/about-form-1040-x",
+      "use": "Official form and instructions landing page"
+    }
+  ],
+  "boundaries": [
+    "No file upload",
+    "No transmission",
+    "No tax calculation",
+    "No deadline calculation",
+    "No filing or agency contact",
+    "Device-only save only after explicit user choice"
+  ]
+}

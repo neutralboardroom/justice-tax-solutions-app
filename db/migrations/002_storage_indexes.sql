@@ -1,0 +1,18 @@
+CREATE INDEX IF NOT EXISTS jts_records_collection_created_idx ON jts_records(collection, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_cases_user_idx ON jts_cases(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_cases_status_idx ON jts_cases(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_cases_professional_idx ON jts_cases(assigned_professional_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_documents_case_idx ON jts_documents(case_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_documents_status_idx ON jts_documents(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_form_sessions_case_idx ON jts_form_sessions(case_id, form_key);
+CREATE INDEX IF NOT EXISTS jts_form_artifacts_case_idx ON jts_form_artifacts(case_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_professional_reviews_artifact_idx ON jts_professional_reviews(artifact_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_owner_releases_artifact_idx ON jts_owner_releases(artifact_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_quotes_case_idx ON jts_quotes(case_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_payments_case_idx ON jts_payments(case_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_refunds_payment_idx ON jts_refunds(payment_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_consultations_case_idx ON jts_consultations(case_id, starts_at);
+CREATE INDEX IF NOT EXISTS jts_consents_case_idx ON jts_consents(case_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_engagements_case_idx ON jts_engagements(case_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_audit_events_created_idx ON jts_audit_events(created_at DESC);
+CREATE INDEX IF NOT EXISTS jts_events_created_idx ON jts_events(created_at DESC);

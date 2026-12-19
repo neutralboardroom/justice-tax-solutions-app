@@ -1,0 +1,53 @@
+{
+  "version": "0.1.149",
+  "authority_packet_id": "SJP-LMP-UNIVERSAL-ONE-STEP-2026-08-05-V30-INDIVIDUAL-FIRST-PROFILE-GROWTH",
+  "phase": "V30 individual-first profile growth",
+  "applicability": "APPLICABLE",
+  "build_class": "ORDINARY_MATERIAL",
+  "targets": {
+    "new_individual_target": 25,
+    "new_individual_floor": 12,
+    "new_relationship_target": 25,
+    "canonical_page_required_for_each_accepted_individual": true
+  },
+  "actual_new_individual_profiles": 25,
+  "new_firm_profiles": 1,
+  "new_professional_firm_links": 25,
+  "final_individual_profiles": 729,
+  "final_firm_or_organization_profiles": 123,
+  "final_relationships": 709,
+  "target_status": "MET",
+  "floor_status": "MET",
+  "source_review_date": "2026-08-05",
+  "source_domains": [
+    "www.withum.com"
+  ],
+  "new_profile_slugs": [
+    "stephen-j-talkowsky",
+    "zsia-rosmarin",
+    "david-j-poillucci",
+    "james-a-bartek",
+    "thomas-girone",
+    "marcus-dyer",
+    "kimberlee-s-p-murphy",
+    "edward-g-o-connell",
+    "marina-gentile",
+    "ted-nappi",
+    "tyler-collins",
+    "daniel-mayo",
+    "brian-t-lovett",
+    "lynn-m-mucenski-keck",
+    "rebecca-stidham",
+    "jonathan-weinberg",
+    "paul-helderman",
+    "michael-oates",
+    "hal-r-terr",
+    "alfred-j-la-rosa",
+    "bee-tan",
+    "matthew-walsh",
+    "israel-tannenbaum",
+    "donna-nevolo",
+    "daniel-krolikowski"
+  ],
+  "deployment_truth": "Twenty-five individual profiles and one firm profile were added from current first-party public pages, with 25 source-tracked relationships. All remain unclaimed; automatic publication, paid ranking, inquiry routing, checkout, and production remain closed."
+}

@@ -98,7 +98,7 @@ const SPANISH_PARITY_ACTION_PLAN = {
 const MARKETING_SAFETY_REVIEW = {
   title: 'Marketing safety review',
   strong_messages_to_use: [
-    'File, fix, review, amend, and understand your taxes.',
+    'Prepare, fix, review, amend, and understand your taxes.',
     'Tax help for people and businesses who need more than software.',
     'Already filed? A second look may uncover something worth correcting.',
     'Start with the return, business records, letter, or problem.',

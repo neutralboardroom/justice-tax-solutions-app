@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "version": "0.1.145",
+  "review_date": "2026-08-05",
+  "capability": "Tax Action File Builder",
+  "route": "/tax-action-file-builder.html",
+  "data_handling": {
+    "execution": "browser-only",
+    "network_transmission": false,
+    "document_upload": false,
+    "persistent_storage": "explicit localStorage only",
+    "file_import": "user-selected JSON packets, processed locally",
+    "max_files": 13,
+    "max_bytes_per_file": 163840,
+    "comparison_file_import": "two user-selected action-file JSON files, processed only in the current browser session",
+    "max_comparison_bytes_per_file": 240000
+  },
+  "recognized_packet_types": [
+    {
+      "name": "Tax Notice Response Planner",
+      "storage_key": "justice-tax-solutions.notice-response-planner.v1"
+    },
+    {
+      "name": "Prior Return Review Organizer",
+      "storage_key": "justice-tax-solutions.prior-return-review.v1"
+    },
+    {
+      "name": "Tax Records Readiness Planner",
+      "storage_key": "jts.taxRecordsReadiness.v1"
+    },
+    {
+      "name": "Tax Filing & Payment Proof Organizer",
+      "storage_key": "jts.taxFilingPaymentProof.v1"
+    },
+    {
+      "name": "Tax Professional Consultation Organizer",
+      "storage_key": "jts.taxProfessionalConsultation.v1"
+    },
+    {
+      "name": "Tax Date & Follow-Up Timeline Planner",
+      "storage_key": "jts.taxDateFollowUpTimeline.v1"
+    },
+    {
+      "name": "Tax Contact & Communication Log",
+      "storage_key": "jts.taxContactCommunicationLog.v1"
+    },
+    {
+      "name": "Tax Question & Decision Log",
+      "storage_key": "jts.taxQuestionDecisionLog.v1"
+    },
+    {
+      "name": "Tax Document & Evidence Index",
+      "storage_key": "jts.taxDocumentEvidenceIndex.v1"
+    },
+    {
+      "name": "Tax Amount Reconciliation Worksheet",
+      "storage_key": "jts.taxAmountReconciliation.v1"
+    },
+    {
+      "name": "Tax Source & Question Cross-Reference",
+      "storage_key": "jts.taxSourceQuestionCrossReference.v1"
+    },
+    {
+      "name": "IRS Account & Transcript Organizer",
+      "storage_key": "jts.irsAccountTranscriptOrganizer.v1"
+    }
+  ],
+  "outputs": [
+    "deduplicated action file",
+    "conflict list",
+    "available-record list",
+    "missing-record list",
+    "question list",
+    "ordered next steps",
+    "text download",
+    "JSON download",
+    "printable packet",
+    "two-version action-file comparison",
+    "added, removed, and changed item report",
+    "potentially resolved, still-missing, and newly missing report",
+    "comparison text download",
+    "comparison JSON download",
+    "timeline entry list",
+    "follow-up action list",
+    "timeline change report in two-version comparisons",
+    "communication entry list",
+    "communication follow-up action list",
+    "communication change report in two-version comparisons",
+    "question and decision entry list",
+    "unresolved-question list",
+    "recorded-decision list",
+    "question and decision change report in two-version comparisons",
+    "document and evidence entry list",
+    "available/missing/requested/needs-review evidence status lists",
+    "evidence entry change report in two-version comparisons",
+    "amount reconciliation entry list",
+    "user-entered amount difference list",
+    "amount reconciliation change report in two-version comparisons",
+    "source and question cross-reference entry list",
+    "source support/conflict/missing/context status lists",
+    "source-question change report in two-version comparisons",
+    "Spanish public builder mirror",
+    "reciprocal English and Spanish canonical and hreflang mapping"
+  ],
+  "safety_boundaries": [
+    "blocks common taxpayer and financial identifiers",
+    "does not calculate tax",
+    "does not calculate or confirm deadlines",
+    "does not file or submit",
+    "does not contact an agency or professional",
+    "does not deliver an inquiry",
+    "does not create representation"
+  ],
+  "acceptance_tests": [
+    "normal packet merge",
+    "duplicate suppression",
+    "conflict detection",
+    "unsupported packet rejection",
+    "file-count and file-size limits",
+    "sensitive-data blocking",
+    "English and Spanish labels",
+    "device-only save/load/clear",
+    "text and JSON downloads",
+    "print output",
+    "two-version deterministic comparison",
+    "resolved-item caution boundary",
+    "comparison malformed and sensitive-input rejection",
+    "comparison no-upload and no-retention boundary",
+    "timeline packet recognition",
+    "timeline merge and comparison",
+    "timeline localStorage import",
+    "communication packet recognition",
+    "communication merge and comparison",
+    "communication localStorage import",
+    "question and decision packet recognition",
+    "question and decision merge and comparison",
+    "question and decision localStorage import",
+    "document and evidence packet recognition",
+    "document and evidence merge and comparison",
+    "document and evidence localStorage import",
+    "evidence authenticity and sufficiency caution boundary",
+    "amount reconciliation packet recognition",
+    "amount reconciliation merge and comparison",
+    "amount reconciliation localStorage import",
+    "user-entered arithmetic is not represented as a tax conclusion",
+    "source-question cross-reference packet recognition",
+    "source-question cross-reference merge and comparison",
+    "source-question cross-reference localStorage import",
+    "source authenticity and controlling-authority caution boundary",
+    "Spanish public mirror renders the complete builder and comparison controls",
+    "English and Spanish canonical and hreflang pairs are reciprocal"
+  ],
+  "spanish_route": "/es/tax-action-file-builder.html"
+}

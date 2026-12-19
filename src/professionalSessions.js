@@ -16,17 +16,17 @@ const ROLE_LABELS = {
 };
 
 const PROFESSIONAL_SESSION_POLICY = {
-  positioning: 'Justice Tax Solutions should be AI-first and human-minimal, but the customer may choose a professional session for reassurance, confidence, explanation, or a second look even when the facts do not strictly require one.',
+  positioning: 'Customers may choose a professional session for reassurance, explanation, or a second look even when professional review is not strictly required.',
   requiredVsRequested: [
-    { key: 'required_by_risk', label: 'Required professional review', rule: 'Use when paid-preparer rules, tax debt/collection risk, accounting complexity, legal-advice sensitivity, professional representation, or official-form release gates require PTIN, EA, CPA, or attorney involvement.' },
-    { key: 'customer_requested_reassurance', label: 'Customer-requested reassurance review', rule: 'Use when the customer wants a professional to confirm the AI-prepared forms, explain the result, answer questions, or help them feel confident before printing, signing, filing, or responding.' },
-    { key: 'completion_with_professional', label: 'Full online completion with a professional', rule: 'Use when the customer wants a PTIN preparer, EA, CPA, or tax attorney to complete the online session with the AI-prepared agenda and forms already organized.' }
+    { key: 'required_by_risk', label: 'Required professional review', rule: 'Use when preparer rules, collection risk, accounting complexity, legal issues, or representation require a PTIN preparer, enrolled agent, CPA, or tax attorney.' },
+    { key: 'customer_requested_reassurance', label: 'Customer-requested reassurance review', rule: 'Use when the customer wants a professional to review prepared forms, explain the result, answer questions, or provide added confidence before printing, signing, filing, or responding.' },
+    { key: 'completion_with_professional', label: 'Full online completion with a professional', rule: 'Use when the customer wants a PTIN preparer, enrolled agent, CPA, or tax attorney to help complete the work online after the information has been organized.' }
   ],
   guardrails: [
     'Do not downgrade a customer who asks for a higher review level for reassurance.',
-    'Do not market AI-only as professional review, legal advice, representation, or a guaranteed filing outcome.',
+    'Do not describe self-service as professional review, legal advice, representation, or a guaranteed filing outcome.',
     'Show why a higher level is required or optional before charging the upgrade.',
-    'Keep official-form output gated until the PDF is captured, mapped, sample-filled, checked, and verified.',
+    'Do not provide a tax form as ready to file until all required checks and reviews are complete.',
     'Use tax attorney review only for attorney-sensitive legal advice or strategy, and make any separate attorney engagement clear.'
   ]
 };
@@ -34,47 +34,47 @@ const PROFESSIONAL_SESSION_POLICY = {
 const SESSION_PRODUCTS = [
   {
     key: 'ai_prepared_reassurance_check',
-    label: 'AI-Prepared Reassurance Check',
+    label: 'Return Confidence Check',
     level: 'ptin_preparer_review',
     priceRange: '$79-$199',
     duration: '15-30 minutes',
     requestedByCustomer: true,
-    bestFor: ['client wants confidence before printing or signing', 'simple extension or authorization draft', 'low-risk return organizer review'],
-    deliverable: 'Professional confirms the AI-prepared checklist, flags missing items, and explains what is and is not ready.'
+    bestFor: ['customer wants confidence before printing or signing', 'simple extension or authorization draft', 'low-risk return organizer review'],
+    deliverable: 'A professional reviews the checklist, identifies missing items, and explains what is ready and what still needs work.'
   },
   {
     key: 'live_ptin_completion_room',
-    label: 'Live Online PTIN Completion Room',
+    label: 'Live Online Tax Preparer Review',
     level: 'ptin_preparer_review',
     priceRange: '$149-$499',
     duration: '30-60 minutes',
     requestedByCustomer: true,
-    bestFor: ['simple return completion', 'paid-preparer-reviewed print package', 'amended return basics', 'state add-on paired with federal return'],
-    deliverable: 'AI-prepared facts and forms reviewed live by PTIN-level professional before release/signature instructions.'
+    bestFor: ['simple return completion', 'tax-preparer-reviewed print package', 'amended return basics', 'state add-on paired with federal return'],
+    deliverable: 'Prepared facts and forms reviewed live by a tax preparer, followed by clear signing or next-step instructions.'
   },
   {
     key: 'live_ea_problem_room',
-    label: 'Live Online EA Tax Problem Room',
+    label: 'Live Online Enrolled Agent Tax Problem Review',
     level: 'enrolled_agent_review',
     priceRange: '$249-$799+',
     duration: '45-75 minutes',
     requestedByCustomer: true,
     bestFor: ['IRS notice explanation', 'installment agreement', '433-F financial statement', 'penalty relief screening', 'OIC eligibility screening'],
-    deliverable: 'EA-level professional reviews the AI issue map, questions, missing documents, and draft action plan.'
+    deliverable: 'An enrolled agent reviews the issue summary, questions, missing documents, and proposed next steps.'
   },
   {
     key: 'live_cpa_business_room',
-    label: 'Live Online CPA Business/Gig Room',
+    label: 'Live Online CPA Business and Gig Review',
     level: 'cpa_review',
     priceRange: '$299-$899+',
     duration: '45-90 minutes',
     requestedByCustomer: true,
     bestFor: ['Schedule C', 'Uber/Lyft/1099 income', 'business expense classification', 'bookkeeping cleanup', 'NYS/NYC business tax'],
-    deliverable: 'CPA-level reviewer works from the AI-prepared workpaper agenda and identifies accounting-sensitive corrections.'
+    deliverable: 'A CPA reviews the organized information and identifies accounting-sensitive corrections.'
   },
   {
     key: 'live_tax_attorney_strategy_room',
-    label: 'Live Online Tax Attorney Strategy Room',
+    label: 'Live Online Tax Attorney Strategy Review',
     level: 'tax_attorney_review',
     priceRange: '$349-$1,299+ / quote',
     duration: '30-60 minutes',
@@ -84,13 +84,13 @@ const SESSION_PRODUCTS = [
   },
   {
     key: 'full_online_completion_with_professional_room',
-    label: 'Full Online Completion With Professional',
+    label: 'Full Online Tax Help With a Professional',
     level: 'ptin_preparer_review_or_higher',
     priceRange: '$299-$1,499+ / quote',
     duration: '60-120 minutes or phased sessions',
     requestedByCustomer: true,
-    bestFor: ['customers who do not want to self-complete', 'multi-form packages', 'return plus notice/debt issue', 'high-anxiety cases'],
-    deliverable: 'Professional-led online completion using AI intake, source-linked forms, missing-document checklist, and release gates.'
+    bestFor: ['customers who do not want to self-complete', 'tax matters involving several forms', 'return plus notice/debt issue', 'high-anxiety cases'],
+    deliverable: 'Professional-led online help using your organized information, relevant forms, and missing-document checklist.'
   }
 ];
 
@@ -141,7 +141,7 @@ function buildProfessionalSessionProducts() {
     policy: PROFESSIONAL_SESSION_POLICY,
     serviceLevels: SESSION_PRODUCTS,
     availabilityModel: AVAILABILITY_MODEL,
-    customerChoiceMessage: 'A customer can request a professional even when the AI-only path might be technically available. The platform should show the extra cost and scope, then honor the requested higher reassurance/review level.'
+    customerChoiceMessage: 'You may request a professional second look even when self-service may be available. We show the additional scope and price before you decide.'
   };
 }
 

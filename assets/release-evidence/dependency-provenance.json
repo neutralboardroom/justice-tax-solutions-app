@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "application": "justice-tax-solutions",
+  "version": "0.1.162",
+  "generated_at": "2026-12-19T10:05:17.301Z",
+  "node_runtime": "v24.24.0",
+  "npm_runtime": "11.21.3",
+  "package_lock_sha256": "e47e6fa639aa0893ce96323cc9914c5c1384d6fba15e35118edcf3185072c754",
+  "package_json_sha256": "383ea9ec4516dcf4589dd7d865df3094125bdd14296b5beb79035c98ad1da6ed",
+  "lockfile_version": 3,
+  "component_count": 224,
+  "direct_dependency_count": 20,
+  "development_dependency_count": 1,
+  "requested_dependencies": {
+    "@aws-sdk/client-s3": "^3.1085.0",
+    "@aws-sdk/client-textract": "^3.1085.0",
+    "@aws-sdk/s3-request-presigner": "^3.1085.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "4.22.3",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "2.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "0.19.1",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4",
+    "stripe": "^16.12.0",
+    "svix": "^1.96.1",
+    "uuid": "^11.0.5"
+  },
+  "requested_development_dependencies": {
+    "pg-mem": "^3.0.5"
+  },
+  "resolved_direct_dependency_versions": {
+    "@aws-sdk/client-s3": "3.1085.0",
+    "@aws-sdk/client-textract": "3.1085.0",
+    "@aws-sdk/s3-request-presigner": "3.1085.0",
+    "bcryptjs": "2.4.3",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.6",
+    "dotenv": "16.6.1",
+    "express": "4.22.3",
+    "express-rate-limit": "7.5.1",
+    "helmet": "8.2.0",
+    "jsonwebtoken": "9.0.3",
+    "multer": "2.5.0",
+    "pdf-lib": "1.17.1",
+    "pdf-parse": "1.1.1",
+    "pdfkit": "0.19.1",
+    "pg": "8.22.0",
+    "qrcode": "1.5.4",
+    "stripe": "16.12.0",
+    "svix": "1.96.1",
+    "uuid": "11.1.1"
+  },
+  "resolved_development_dependency_versions": {
+    "pg-mem": "3.0.5"
+  },
+  "npm_audit": {
+    "status": "passed_zero_reported_vulnerabilities",
+    "source": "live_npm_audit",
+    "audit_level": "moderate",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 201,
+      "dev": 23,
+      "optional": 1,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 224
+    },
+    "registry_recheck_pending": false,
+    "exit_status": 0
+  },
+  "modernization_checks": {
+    "multer_legacy_1x_absent": true,
+    "multer_resolved_version": "2.5.0",
+    "pdfkit_resolved_version": "0.19.1",
+    "unsupported_jpeg_exif_absent": true
+  },
+  "sbom": {
+    "format": "CycloneDX",
+    "spec_version": "1.6",
+    "relative_path": "assets/release-evidence/sbom.cdx.json",
+    "serial_number": "urn:uuid:e47e6fa6-39aa-4893-8e96-323cc9914c5c"
+  },
+  "release_boundary": "This evidence records the exact packaged dependency graph and npm audit snapshot. It does not prove production deployment, vendor approval, operating controls, or future vulnerability status."
+}

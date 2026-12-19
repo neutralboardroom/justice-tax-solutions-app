@@ -1,0 +1,51 @@
+{
+  "version": "0.1.105",
+  "review_date": "2026-07-22",
+  "purpose": "Official pathways supporting the browser-only filing and payment proof organizer.",
+  "sources": [
+    {
+      "title": "Online account for individuals",
+      "url": "https://www.irs.gov/payments/online-account-for-individuals",
+      "use": "Account, payment, and tax-record verification pathway."
+    },
+    {
+      "title": "Payments",
+      "url": "https://www.irs.gov/payments",
+      "use": "Official payment pathways and records guidance."
+    },
+    {
+      "title": "Direct Pay help",
+      "url": "https://www.irs.gov/payments/direct-pay-help",
+      "use": "Payment confirmation and lookup guidance."
+    },
+    {
+      "title": "Refunds",
+      "url": "https://www.irs.gov/refunds",
+      "use": "Official refund-status pathway."
+    },
+    {
+      "title": "Where's My Amended Return?",
+      "url": "https://www.irs.gov/filing/wheres-my-amended-return",
+      "use": "Official amended-return status pathway."
+    },
+    {
+      "title": "Get transcript",
+      "url": "https://www.irs.gov/individuals/get-transcript",
+      "use": "Official transcript pathway."
+    },
+    {
+      "title": "Business tax account",
+      "url": "https://www.irs.gov/businesses/business-tax-account",
+      "use": "Official business account pathway."
+    },
+    {
+      "title": "EFTPS",
+      "url": "https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system",
+      "use": "Official federal business and other payment pathway."
+    }
+  ],
+  "limitations": [
+    "The notice or agency record controls.",
+    "The organizer does not transmit, verify, file, pay, or contact an agency."
+  ]
+}

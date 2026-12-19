@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "productId": "justice-tax-solutions",
+  "productVersion": "0.1.151",
+  "authorityPacketId": "SJP-LMP-UNIVERSAL-ONE-STEP-2026-08-05-V32-ACTIVE-AUTHORITY-PRIORITY-HIERARCHY-CURRENT-RULE-BINDING",
+  "targetIndividuals": 25,
+  "ordinaryFloorIndividuals": 12,
+  "acceptedNewIndividuals": 25,
+  "acceptedNewFirmsOrOrganizations": 1,
+  "acceptedNewRelationshipLinks": 25,
+  "duplicateCandidatesRejected": 1,
+  "finalProfileTotal": 903,
+  "finalIndividualTotal": 779,
+  "finalFirmOrOrganizationTotal": 124,
+  "finalRelationshipTotal": 759,
+  "sourceReviewDate": "2026-08-05",
+  "sourceOrganization": "Aprio Advisory Group, LLC",
+  "result": "PASS"
+}

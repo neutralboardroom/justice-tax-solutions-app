@@ -58,48 +58,48 @@ const COMPETITOR_PRICE_BENCHMARKS = [
 const LIVE_ONLINE_SERVICE_LEVELS = [
   {
     key: 'ai_completion_only_async',
-    label: 'AI Completion Only',
-    publicPriceRange: '$39-$299',
-    sessionType: 'No live session by default',
-    humanRole: 'None by default, unless an exception is triggered or the customer requests reassurance/review',
-    bestFor: ['extension draft', 'authorization draft', 'low-risk organizer', 'verified official-form draft after mapping is complete'],
-    output: 'AI-prepared draft and checklist; client verifies before printing/signing.',
-    guardrail: 'Not professional review, representation, legal advice, or guaranteed filing.'
+    label: 'Self-Service Preparation',
+    publicPriceRange: '$0',
+    sessionType: 'Guided self-service with no routine human review',
+    humanRole: 'No routine human review; optional professional help is available',
+    bestFor: ['supported federal, state, and local self-service', 'guided organizers', 'customers who want to prepare their own information'],
+    output: 'A guided draft and checklist for you to review before printing or signing.',
+    guardrail: 'Professional review, representation, legal advice, and filing are not included.'
   },
   {
     key: 'live_ptin_completion',
-    label: 'Live Online PTIN Completion',
-    publicPriceRange: '$149-$499',
-    sessionType: '30-60 minute online completion/review session',
-    humanRole: 'PTIN preparer where paid return preparation/review requires it',
+    label: 'Return Confidence Check',
+    publicPriceRange: '$79+',
+    sessionType: 'Targeted online tax-preparer review',
+    humanRole: 'Qualified tax preparer within the agreed scope',
     bestFor: ['simple return', 'amended return basics', 'extension with payment estimate', 'state add-on paired with federal return'],
-    output: 'AI-prepared forms reviewed online with PTIN preparer; client sees print/signature steps or filing-support next step.',
-    guardrail: 'Preparer credentials and scope must be verified before paid-preparer output.'
+    output: 'Prepared forms reviewed online with a tax preparer, followed by clear signing or next-step instructions.',
+    guardrail: 'The preparer and service scope are confirmed before paid work begins.'
   },
   {
     key: 'live_ea_resolution_session',
-    label: 'Live Online EA Tax Problem Session',
-    publicPriceRange: '$249-$799+',
-    sessionType: '45-75 minute online notice/debt/back-tax completion session',
-    humanRole: 'Enrolled Agent or equivalent IRS-practice reviewer',
+    label: 'Tax Resolution Review',
+    publicPriceRange: '$129+',
+    sessionType: 'Online tax notice, debt, or collection review',
+    humanRole: 'Enrolled agent or another appropriate professional',
     bestFor: ['IRS notices', 'installment agreement', '433-F financial statement', 'penalty relief screening', 'OIC screening', 'transcript/authorization workflow'],
-    output: 'AI-prepared issue map, forms, missing-info checklist, and next-action plan reviewed by EA-level professional.',
+    output: 'An issue summary, relevant forms, missing-information checklist, and next-step plan reviewed by an enrolled agent or other appropriate professional.',
     guardrail: 'No relief outcome is guaranteed; OIC/collection actions require eligibility analysis.'
   },
   {
     key: 'live_cpa_business_completion',
-    label: 'Live Online CPA Business/Gig Review',
-    publicPriceRange: '$299-$899+',
-    sessionType: '45-90 minute online business/gig/NYC tax session',
-    humanRole: 'CPA or CPA-level reviewer',
+    label: 'Business & Complex Tax Review',
+    publicPriceRange: '$149+',
+    sessionType: 'Online business, gig-work, or complex-tax review',
+    humanRole: 'CPA or another appropriate professional',
     bestFor: ['Schedule C', 'Uber/Lyft/1099 expenses', 'bookkeeping cleanup', 'NYS/NYC UBT', 'rental/K-1/entity complexity'],
-    output: 'AI-prepared return/workpaper draft with accounting-sensitive items reviewed before release.',
+    output: 'A return draft and supporting calculations with accounting-sensitive items reviewed by an appropriate professional.',
     guardrail: 'Complex books, entities, or multi-year work may need custom quote.'
   },
   {
     key: 'live_tax_attorney_strategy',
-    label: 'Live Online Tax Attorney Strategy Review',
-    publicPriceRange: '$349-$1,299+ / quote',
+    label: 'Tax Legal Strategy Review',
+    publicPriceRange: '$249+ / quote',
     sessionType: '30-60 minute legal strategy review, separate engagement may be required',
     humanRole: 'Licensed tax attorney',
     bestFor: ['appeals', 'tax court', 'fraud/criminal exposure', 'summons', 'privilege', 'legal strategy for liens/levies'],
@@ -108,13 +108,13 @@ const LIVE_ONLINE_SERVICE_LEVELS = [
   },
   {
     key: 'full_online_completion_with_professional',
-    label: 'Full Online Tax Completion With Professional',
-    publicPriceRange: '$299-$1,499+ / quote',
-    sessionType: 'Professional-led online handoff: upload docs, AI prep, professional completes/reviews with client online',
-    humanRole: 'PTIN, EA, CPA, or tax attorney routed by facts or requested customer reassurance level',
-    bestFor: ['clients who want the entire process handled online', 'stressful notice plus return cleanup', 'multi-form tax problem bundles', 'busy self-employed clients'],
-    output: 'Full online completion package: forms, print/signature instructions, client approval, and filing/support plan where allowed.',
-    guardrail: 'Must pass production security, official form QA, payment, client approval, and credential gates before final output.'
+    label: 'Review & Finish',
+    publicPriceRange: '$199+ / quote',
+    sessionType: 'Professional-led online service with guided preparation and live review',
+    humanRole: 'A PTIN preparer, enrolled agent, CPA, or tax attorney selected according to the work needed',
+    bestFor: ['customers who want the process handled online', 'stressful notice plus return cleanup', 'tax problems involving several forms or years', 'busy self-employed clients'],
+    output: 'Prepared forms, clear signing instructions, your approval, and a filing or response plan when included in the service.',
+    guardrail: 'Secure document handling, payment, customer approval, and appropriate professional review must be complete before final work is provided.'
   }
 ];
 
@@ -181,9 +181,9 @@ function buildCompetitorMarketResearch() {
 
 function buildLiveOnlineConsultationProducts() {
   return {
-    positioning: 'Online tax completion with the lowest safe professional level, plus optional customer-requested reassurance review. AI prepares everything it safely can before the live session so the professional spends time on judgment, review, corrections, reassurance, and final client explanation.',
+    positioning: 'Online tax help with the appropriate professional level, plus an optional second look when you want extra confidence. Guided preparation helps the professional focus on judgment, corrections, and clear explanations.',
     bookingGate: {
-      requiredBeforeBooking: ['client account', 'selected pathway', 'tax year(s)', 'notice/debt/return goal', 'required consents', 'document checklist or redacted demo acknowledgment', 'payment or quote approval when required'],
+      requiredBeforeBooking: ['A secure customer account', 'The tax years and type of help needed', 'Any required consent or engagement terms', 'A clear price or quote when payment is required'],
       requiredBeforeFinalOutput: ['official form captured/mapped/QA complete when a government form is generated', 'client verification', 'professional credential/scope match', 'payment status', 'release gate clear']
     },
     serviceLevels: LIVE_ONLINE_SERVICE_LEVELS,
@@ -215,7 +215,7 @@ function estimateLiveConsultation({ requestedLevel = 'full_online_completion_wit
     possibleAddOn: extraTime ? 'Extra professional time may require quote or add-on approval.' : '',
     includedOutput: selected.output,
     guardrail: selected.guardrail,
-    disclaimer: 'Estimate only. Final quote depends on tax years, documents, forms, deadlines, risk flags, credential routing, and production readiness gates.'
+    disclaimer: 'Estimate only. The final quote depends on the tax years, documents, forms, deadlines, complexity, and professional help needed.'
   };
 }
 

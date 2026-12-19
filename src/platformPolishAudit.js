@@ -59,8 +59,8 @@ function buildCustomerLanguagePolishChecklist() {
 
 function buildPublicJourneyPolishMap() {
   return [
-    { path: 'File a Personal Tax Return', best_for: 'Current-year or prior-year W-2, 1099, gig-worker, dependent, credit, and review-before-filing needs.', next_step: 'Personal Filing Readiness Summary' },
-    { path: 'File a Business Tax Return', best_for: 'Schedule C, LLC, partnership, S corp, corporation, bookkeeping, payroll/sales-tax routing, and business records.', next_step: 'Business Filing Readiness Summary' },
+    { path: 'Prepare a Personal Tax Return', best_for: 'Current-year or prior-year W-2, 1099, gig-worker, dependent, credit, and review-before-filing needs.', next_step: 'Personal Filing Readiness Summary' },
+    { path: 'Prepare a Business Tax Return', best_for: 'Schedule C, LLC, partnership, S corp, corporation, bookkeeping, payroll/sales-tax routing, and business records.', next_step: 'Business Filing Readiness Summary' },
     { path: 'Review Past Returns', best_for: 'Recent filed personal or business returns that may have missed credits, deductions, income items, business expenses, or filing issues.', next_step: 'Prior-Year Return Review / Amendment Opportunity Summary' },
     { path: 'Free Tax Problem Truth Check', best_for: 'IRS/NYS/NYC notices, CP2000, balance due, refund hold, missing return, levy/lien, payroll/sales-tax notices, or not-sure letters.', next_step: 'Tax Problem Truth Check Summary' },
     { path: 'Fix a Tax Problem', best_for: 'Tax debt, penalties, unfiled returns, payment plans, collection risks, and professional routing.', next_step: 'Tax Problem / Urgency Triage Summary' },

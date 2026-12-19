@@ -41,45 +41,44 @@ function recentCases(store, max = 10) {
 
 function buildAfterYouStartGuide() {
   return {
-    version: '0.1.56',
+    version: '0.1.88',
     title: 'What happens after you start',
-    purpose: 'Give real users a calm, clear post-submit path without implying filing, representation, or final tax advice.',
-    current_mode: 'Controlled real-user launch: no-file or redacted/sample-only starts; staff/professional review before action.',
+    purpose: 'See what to expect, what information may be helpful, and when a qualified tax professional may need to review the situation.',
     user_expectations: [
-      'You can start by describing the problem in plain English and using the Safe Tax Summary Builder.',
-      'Do not paste or upload real unredacted taxpayer documents, full SSNs, full EINs, bank details, transcripts, full returns, W-2s, 1099s, payroll files, or account-login information yet.',
-      'The platform can organize the issue, identify missing facts, and suggest safer next steps, but it does not file, e-file, sign, submit, or guarantee results.',
-      'A human or qualified professional may be required before you act, respond to an agency, make a payment-plan decision, or rely on a tax position.'
+      'You can begin by describing the problem in plain English without uploading a file.',
+      'Share sensitive tax documents only through a page that clearly confirms secure document handling is available.',
+      'We may ask follow-up questions, identify missing information, and recommend an appropriate next step.',
+      'A qualified professional may be needed before you file, sign, respond to a tax agency, or rely on a tax position.'
     ],
     after_submit_timeline: [
-      { when: 'Immediately', user_sees: 'A plain-English issue summary, risk signals, missing items, and recommended next steps.', staff_action: 'Check that no sensitive or unredacted document was submitted.' },
-      { when: 'Same business day or next business day during pilot', user_sees: 'A staff follow-up may ask for missing non-sensitive facts, a redacted/sample document, or a professional review decision.', staff_action: 'Classify the case and assign AI-only organization, PTIN, EA, CPA, tax attorney, or outside urgent referral lane.' },
-      { when: 'Before paid work', user_sees: 'A quote/review level should be confirmed before any paid review. Government payments, taxes, penalties, and interest are separate.', staff_action: 'Confirm price, scope, professional availability, payment status, and what is not included.' },
-      { when: 'Before filing/responding/signing', user_sees: 'A final action remains blocked until release gates, professional review, client verification, and official-form QA pass.', staff_action: 'Do not release final official forms or agency response instructions until all gates pass.' }
+      { when: 'Right away', user_sees: 'You receive a plain-language starting summary, possible concerns, missing information, and suggested next steps.' },
+      { when: 'After we review what you shared', user_sees: 'We may ask for additional facts, explain whether a document is needed, or recommend the appropriate level of professional help.' },
+      { when: 'Before any paid service begins', user_sees: 'You see the scope and price before deciding whether to continue with paid help. Government payments, taxes, penalties, interest, and filing fees are separate.' },
+      { when: 'Before filing, signing, or responding', user_sees: 'You review the information and complete any required professional review before taking final action.' }
     ],
     user_should_prepare: [
-      'Agency name: IRS, NYS, NYC, or other.',
-      'Notice/problem type if known, such as CP2000, CP504, balance due, unfiled year, amended return, 1099/gig work, payroll/sales tax, or identity verification.',
-      'Tax year or period involved.',
-      'Approximate amount or range, without bank details.',
-      'Deadline or date printed on the letter, if known.',
-      'What you already tried and what worries you most.',
-      'Whether you can later prepare a redacted/sample copy if staff asks for it.'
+      'The tax agency involved.',
+      'The notice or problem type, if known.',
+      'The tax year or period involved.',
+      'The approximate amount or range, without bank details.',
+      'The date or deadline shown on the letter, if known.',
+      'What you already tried and what concerns you most.',
+      'Any questions you want answered.'
     ],
     immediate_professional_review_signals: [
-      'Levy, garnishment, lien, seizure, revenue officer, summons, Tax Court, court, criminal, fraud, or same-day deadline language.',
-      'Business payroll, sales tax, withholding, trust-fund, 941/940/NYS-45, corporation, or partnership issues.',
-      'Large balances, repeated notices, prior defaulted payment plans, audit/exam appointments, identity theft, or missing many years of returns.',
-      'Requests to sign, file, e-file, submit, authorize direct debit, or represent the user before an agency.'
+      'Levy, garnishment, lien, seizure, revenue officer, summons, Tax Court, court, criminal, fraud, or very short deadline language.',
+      'Business payroll, sales tax, withholding, trust-fund, corporation, or partnership issues.',
+      'Large balances, repeated notices, defaulted payment plans, audits, identity theft, or many missing return years.',
+      'A request to sign, file, submit, authorize a payment, or represent you before a tax agency.'
     ],
     safe_links: [
       { label: 'Start free with no file', href: '/#start' },
-      { label: 'Safe Tax Summary Builder', href: '/safe-tax-summary-builder.html' },
-      { label: 'Document Safety Center', href: '/document-safety-center.html' },
-      { label: 'Tax Urgency Triage', href: '/tax-urgency-triage.html' },
+      { label: 'Build a safe tax summary', href: '/safe-tax-summary-builder.html' },
+      { label: 'Document safety', href: '/document-safety-center.html' },
+      { label: 'Check urgency', href: '/tax-urgency-triage.html' },
       { label: 'Review levels and pricing', href: '/pricing.html' }
     ],
-    reminder: 'Justice Tax Solutions is independent and is not the IRS, New York State, NYC, or a law firm. No refund, debt reduction, payment plan, penalty relief, offer-in-compromise, audit result, or government outcome is guaranteed.'
+    reminder: 'Justice Tax Solutions is independent and is not the IRS, a state or local tax agency, or a law firm. No refund, debt reduction, payment plan, penalty relief, settlement, audit result, or government outcome is guaranteed.'
   };
 }
 
@@ -101,12 +100,12 @@ function buildPostSubmitExpectationCheck(body = {}) {
     : 'safe_no_file_follow_up';
 
   const next = [];
-  if (wantsFinalAction) next.push('Do not file, sign, e-file, submit to an agency, authorize direct debit, or treat any output as final until release gates pass.');
-  if (urgent) next.push('Ask for staff/professional review promptly and do not wait on AI-only self-service if a real deadline is near.');
+  if (wantsFinalAction) next.push('Do not file, sign, submit anything to a tax agency, or authorize a payment until the information has been reviewed and you understand the next step.');
+  if (urgent) next.push('Ask for qualified professional help promptly if a real deadline is near.');
   if (business) next.push('Use professional review first for payroll, sales-tax, trust-fund, corporation, partnership, or withholding issues.');
-  if (sensitive) next.push('Remove private taxpayer identifiers and use no file or redacted/sample-only mode during the controlled launch.');
+  if (sensitive) next.push('Remove private taxpayer identifiers. Start without a file or use a properly redacted sample unless secure upload is clearly available.');
   if (paidExpectation) next.push('Confirm quote, review level, scope, and professional availability before paid work starts.');
-  if (!next.length) next.push('Start with no file or a safe summary, then wait for the checklist and any staff follow-up before acting.');
+  if (!next.length) next.push('Start with no file or a safe summary, then review the checklist and any follow-up questions before acting.');
 
   return {
     version: '0.1.56',
@@ -122,8 +121,8 @@ function buildPostSubmitExpectationCheck(body = {}) {
     },
     recommended_next_steps: next,
     message_to_user: lane === 'safe_no_file_follow_up'
-      ? 'This looks appropriate for a controlled no-file start. Submit only safe summary facts, then wait for the next-step checklist.'
-      : 'Pause before uploading, paying, signing, filing, or responding. Use staff/professional review first.',
+      ? 'This looks appropriate for a no-file start. Share only general facts, then review the next-step checklist.'
+      : 'Pause before uploading, paying, signing, filing, or responding. Get qualified professional help first.',
     safe_follow_up_links: [
       { label: 'Build a safe summary', href: '/safe-tax-summary-builder.html' },
       { label: 'Check urgency', href: '/tax-urgency-triage.html' },

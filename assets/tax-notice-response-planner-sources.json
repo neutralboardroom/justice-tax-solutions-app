@@ -1,0 +1,42 @@
+{
+  "version": "0.1.102",
+  "reviewed_on": "2026-07-22",
+  "purpose": "Official public pathways referenced by the no-upload Tax Notice Response Planner.",
+  "sources": [
+    {
+      "agency": "IRS",
+      "label": "Document Upload Tool",
+      "url": "https://www.irs.gov/help/irs-document-upload-tool",
+      "use": "Respond only when the notice or IRS instructions identify an eligible upload path."
+    },
+    {
+      "agency": "IRS",
+      "label": "Individual Online Account",
+      "url": "https://www.irs.gov/payments/online-account-for-individuals",
+      "use": "View selected notices, balances, payments, and records."
+    },
+    {
+      "agency": "IRS",
+      "label": "Tax records and transcripts",
+      "url": "https://www.irs.gov/individuals/get-transcript",
+      "use": "Request available tax records when needed."
+    },
+    {
+      "agency": "IRS",
+      "label": "Understanding your IRS notice or letter",
+      "url": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter",
+      "use": "Use the notice number and official instructions to identify the correct response path."
+    },
+    {
+      "agency": "New York State",
+      "label": "Online services",
+      "url": "https://www.tax.ny.gov/online/",
+      "use": "Use the department account and notice instructions for available response services."
+    }
+  ],
+  "boundaries": [
+    "The planner does not receive files or send a response.",
+    "User-entered dates are not treated as independently verified deadlines.",
+    "Official notice instructions control."
+  ]
+}

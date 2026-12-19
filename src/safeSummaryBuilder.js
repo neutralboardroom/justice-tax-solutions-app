@@ -27,29 +27,29 @@ function splitList(value) {
 
 function buildSafeTaxSummaryBuilderGuide() {
   return {
-    version: '0.1.56',
-    title: 'Safe tax summary builder',
-    purpose: 'Help first public users create a useful tax-problem summary without posting real sensitive taxpayer data.',
+    version: '0.1.88',
+    title: 'Build a safe tax summary',
+    purpose: 'Describe your tax problem without posting private taxpayer information or uploading a document.',
     safe_summary_fields: [
-      'Agency: IRS, NYS, NYC, or other tax agency.',
-      'Notice or issue type without uploading the full unredacted notice.',
-      'Tax year or period involved.',
-      'Approximate amount or broad range, not bank details.',
-      'Deadline/date printed on the notice, if known.',
-      'What the user wants to understand next.',
-      'Whether they have redacted documents available for later staff review.'
+      'The tax agency involved.',
+      'The notice or issue type without copying the full notice.',
+      'The tax year or period involved.',
+      'An approximate amount or broad range, not bank details.',
+      'The date or deadline shown, if known.',
+      'What you want to understand next.',
+      'Whether a redacted document may be available later if needed.'
     ],
     never_include: [
-      'Full SSN, ITIN, EIN, account transcript, IP PIN, bank account, routing number, or login credentials.',
-      'Full unredacted IRS/NYS/NYC notice, tax return, W-2, 1099, payroll, sales-tax, or identity document.',
-      'Signatures, direct-debit authorizations, or final agency submission instructions.',
-      'A statement that the platform is filing, e-filing, representing the user, or guaranteeing a result.'
+      'A full SSN, ITIN, EIN, account transcript, identity PIN, bank account, routing number, or login credentials.',
+      'A full unredacted tax notice, return, W-2, 1099, payroll record, sales-tax record, or identity document.',
+      'Signatures, payment authorizations, or private account information.',
+      'Anything you would not want exposed outside your secure account.'
     ],
-    staff_value: [
-      'Gives staff enough facts to classify notice/debt/unfiled/amended/gig-worker/review cases.',
-      'Reduces accidental sensitive-data entry during controlled public launch.',
-      'Creates a checklist for what to gather before a paid or professional review.',
-      'Flags urgent or high-risk cases before the user relies on self-service.'
+    why_it_helps: [
+      'Helps identify the tax issue and possible deadline.',
+      'Shows what information may still be missing.',
+      'Helps determine whether self-service or professional review may be appropriate.',
+      'Lets you begin without sharing a sensitive document.'
     ]
   };
 }
@@ -73,11 +73,11 @@ function buildSafeTaxSummary(body = {}) {
 
   let recommendedLane = 'safe_no_file_start';
   const flags = [];
-  if (urgencySignals) { recommendedLane = 'staff_or_professional_review_first'; flags.push('Urgency, collection, court, criminal, or short-deadline language appears in the summary.'); }
-  if (businessSignals) { recommendedLane = 'professional_review_first'; flags.push('Business, payroll, sales-tax, or trust-fund issue should not be AI-only.'); }
-  if (finalActionSignals) { recommendedLane = 'blocked_for_final_action'; flags.push('Final filing, e-file, agency submission, direct-debit, or signature request is blocked until release gates pass.'); }
+  if (urgencySignals) { recommendedLane = 'staff_or_professional_review_first'; flags.push('The summary includes urgency, collection, court, criminal, or short-deadline language.'); }
+  if (businessSignals) { recommendedLane = 'professional_review_first'; flags.push('Business, payroll, sales-tax, or trust-fund issues may require qualified professional review.'); }
+  if (finalActionSignals) { recommendedLane = 'blocked_for_final_action'; flags.push('Do not file, submit, authorize a payment, or sign based only on this starting summary.'); }
   if (sensitiveSignals) flags.push('Remove private taxpayer identifiers or document details before submitting.');
-  if (!flags.length) flags.push('No obvious urgent, sensitive, or final-action blockers were detected from this short summary.');
+  if (!flags.length) flags.push('No obvious urgent or sensitive warning signs were detected from this short summary.');
 
   const sanitizedSummary = [
     `Agency: ${agency}`,
@@ -105,15 +105,15 @@ function buildSafeTaxSummary(body = {}) {
     },
     review_guidance: flags,
     next_step: recommendedLane === 'safe_no_file_start'
-      ? 'Submit this summary through the free start path with no file, then wait for the platform/staff checklist.'
-      : 'Do not upload, sign, file, pay, or respond based only on this summary. Route to staff/professional review first.',
+      ? 'Use this summary to start free without a file, then review the checklist and follow-up questions.'
+      : 'Do not upload, sign, file, pay, or respond based only on this summary. Get qualified professional help first.',
     safe_links: [
       { label: 'Start free with no file', href: '/#start' },
       { label: 'Document Safety Center', href: '/document-safety-center.html' },
       { label: 'Tax Urgency Triage', href: '/tax-urgency-triage.html' },
       { label: 'Review levels and pricing', href: '/pricing.html' }
     ],
-    reminder: 'Justice Tax Solutions is independent and is not the IRS, New York State, NYC, or a law firm. This summary is not tax, accounting, or legal advice and does not calculate official deadlines.'
+    reminder: 'Justice Tax Solutions is independent and is not the IRS, a state or local tax agency, or a law firm. This summary is not tax, accounting, or legal advice and does not calculate official deadlines.'
   };
 }
 

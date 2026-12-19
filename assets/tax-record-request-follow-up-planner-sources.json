@@ -1,0 +1,24 @@
+{
+  "version": "0.1.118",
+  "reviewed_on": "2026-07-26",
+  "jurisdiction_state": "mixed — federal and New York official record-request routes",
+  "tool_boundary": "The planner stores only user-entered general labels and follow-up details in the browser or exported local files. It does not request or retrieve a record.",
+  "sources": [
+    {
+      "authority": "Internal Revenue Service",
+      "title": "Get your tax records and transcripts",
+      "url": "https://www.irs.gov/individuals/get-transcript",
+      "supported_use": "Current official overview of taxpayer transcript and record access routes.",
+      "limitation": "Availability and delivery depend on transcript type, year, identity verification, and the current IRS process.",
+      "review_trigger": "IRS changes transcript types, delivery routes, identity requirements, or Form 4506 procedures."
+    },
+    {
+      "authority": "New York State Department of Taxation and Finance",
+      "title": "Get a copy of my return",
+      "url": "https://www.tax.ny.gov/help/contact/get-copy-of-return.htm",
+      "supported_use": "Current official overview of online and Form DTF-505 routes for copies of New York returns or tax information.",
+      "limitation": "The correct route depends on tax type, filing method, year, identification, and current department instructions.",
+      "review_trigger": "New York changes Online Services access, Form DTF-505, processing instructions, or supported years."
+    }
+  ]
+}

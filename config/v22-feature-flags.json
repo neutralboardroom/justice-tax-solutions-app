@@ -1,0 +1,38 @@
+{
+  "schema": "jts.v22FeatureFlags.v1",
+  "version": "0.1.142",
+  "defaultPolicy": "FAIL_CLOSED",
+  "flags": {
+    "payments": {
+      "environmentVariable": "V22_PAYMENTS_ENABLED",
+      "killSwitchVariable": "V22_PAYMENTS_KILL_SWITCH",
+      "defaultEnabled": false,
+      "sensitive": true
+    },
+    "ai_tools": {
+      "environmentVariable": "V22_AI_ENABLED",
+      "killSwitchVariable": "V22_AI_KILL_SWITCH",
+      "defaultEnabled": false,
+      "sensitive": true
+    },
+    "private_document_uploads": {
+      "environmentVariable": "V22_UPLOADS_ENABLED",
+      "killSwitchVariable": "V22_UPLOADS_KILL_SWITCH",
+      "defaultEnabled": false,
+      "sensitive": true
+    },
+    "professional_messaging": {
+      "environmentVariable": "V22_MESSAGING_ENABLED",
+      "killSwitchVariable": "V22_MESSAGING_KILL_SWITCH",
+      "defaultEnabled": false,
+      "sensitive": true
+    },
+    "attorney_subscriptions": {
+      "environmentVariable": "V22_ATTORNEY_SUBSCRIPTIONS_ENABLED",
+      "killSwitchVariable": "V22_ATTORNEY_SUBSCRIPTIONS_KILL_SWITCH",
+      "defaultEnabled": false,
+      "sensitive": true
+    }
+  },
+  "rule": "A sensitive capability is open only when its enable flag is true, its kill switch is false, and all capability-specific verification gates pass."
+}

@@ -99,42 +99,42 @@ function buildRealUserGoLiveGate() {
 
 function buildFirstPublicUserStartGuide() {
   return {
-    version: '0.1.56',
-    title: 'First public user safe-start guide',
-    user_message: 'You can start safely by describing the tax problem without uploading real sensitive documents. The platform can organize your concern and suggest a review path, but it is not the IRS, New York State, NYC, or a law firm, and no outcome is guaranteed.',
+    version: '0.1.88',
+    title: 'Start safely',
+    user_message: 'Describe your tax question without sharing full sensitive identifiers. Justice Tax Solutions can organize the concern, point out important questions, and help you decide whether professional review may be appropriate. We are not the IRS, a state or local tax agency, or a law firm, and no outcome is guaranteed.',
     safe_to_share_now: [
-      'Agency name: IRS, New York State, NYC, or other.',
-      'Notice or letter number, if you know it, without uploading the full unredacted notice.',
-      'Tax year or approximate period involved.',
-      'Approximate balance or amount in dispute.',
-      'Deadline or date printed on the letter, if any.',
-      'A plain-English description of what worries you most.'
+      'The name of the tax agency, such as the IRS or a state or local tax department.',
+      'A notice or letter number, if you know it, without uploading the full unredacted notice.',
+      'The tax year or approximate period involved.',
+      'An approximate balance or amount in dispute.',
+      'A deadline or date printed on the letter, if any.',
+      'A plain-language description of what worries you most.'
     ],
     do_not_share_now: [
-      'Full Social Security number, ITIN, EIN, bank account, routing number, wage/payroll details, or full identity documents.',
-      'Full unredacted tax returns, transcripts, notices, collection letters, payroll/sales-tax records, or account screenshots.',
-      'Passwords, IRS/NYS/NYC online account credentials, or identity-verification codes.',
-      'A signed government form or final agency response unless staff/professional release gates say it is ready.'
+      'Full Social Security numbers, ITINs, EINs, bank or routing numbers, or complete identity documents.',
+      'Full unredacted tax returns, transcripts, notices, collection letters, payroll records, or account screenshots unless a secure upload page clearly asks for them.',
+      'Passwords, online tax-agency account credentials, or identity-verification codes.',
+      'Signed government forms unless a secure review process specifically asks for them.'
     ],
     good_first_user_cases: [
-      'Confusing IRS/NYS/NYC notice with no same-day deadline.',
-      'Tax debt or payment-plan question without active levy/garnishment seizure language.',
-      'Prior-year or unfiled return organization where the user needs a checklist.',
-      'Amended return question where a professional can review before filing.',
-      'Self-employed/gig-worker tax organizer and next-step planning.'
+      'A confusing tax notice that does not have a same-day deadline.',
+      'A tax debt or payment-plan question without an immediate seizure or garnishment warning.',
+      'A prior-year or unfiled-return question where you need a checklist.',
+      'A possible amended return that should be reviewed before filing.',
+      'A self-employed or gig-worker question that needs organization and next steps.'
     ],
     professional_first_cases: [
-      'Levy, garnishment, lien seizure, summons, court, criminal, fraud, or same-day deadline language.',
-      'Payroll tax, sales tax, trust-fund, business-tax collection, or multi-state issues.',
-      'Offer in compromise, audit/reconsideration, appeals, innocent spouse, bankruptcy, or tax attorney questions.',
-      'Anything requiring a signed return, agency filing, direct-debit setup, or final form output.'
+      'Levy, garnishment, seizure, summons, court, criminal, fraud, or same-day deadline language.',
+      'Payroll tax, sales tax, trust-fund tax, business collection, or multi-state issues.',
+      'Offers in compromise, audits, appeals, innocent-spouse matters, bankruptcy, or legal questions.',
+      'Anything requiring immediate filing, representation, a signature, or agency submission.'
     ],
     safe_start_steps: [
-      'Use the free start form with no file first whenever possible.',
-      'Use the urgency triage if the notice sounds threatening or time-sensitive.',
-      'Use the document safety page before attaching any sample/redacted document.',
-      'Choose a review level only after the platform shows what kind of help may be needed.',
-      'Wait for staff/professional confirmation before filing, signing, paying, or responding to an agency.'
+      'Begin with the free question form without uploading a file whenever possible.',
+      'Use the urgency check if a notice sounds threatening or time-sensitive.',
+      'Read the document-safety page before sharing any tax document.',
+      'Choose human or professional review after you see what kind of help may be appropriate.',
+      'Verify important dates and decisions before filing, signing, paying, or responding to a tax agency.'
     ]
   };
 }
@@ -155,23 +155,23 @@ function buildPreSubmitRealUserCheck(body = {}) {
   const businessHighRisk = includesAny(combined, ['payroll tax', '941', '940', 'sales tax', 'trust fund', 'trust-fund', 'business tax', 'withholding tax', 'responsible person']);
   const finalActionSignals = includesAny(combined, ['file for me', 'e-file', 'submit to irs', 'submit to nys', 'sign form', 'direct debit', 'bank draft', 'final form', 'power of attorney']);
   const blockers = [];
-  if (wantsUpload || sensitiveSignals) blockers.push('Do not upload or paste real sensitive taxpayer details in this pilot lane. Start with no file or a redacted/sample copy only.');
-  if (urgencySignals) blockers.push('Urgency signals detected. This should be reviewed by staff/professional support before the user acts.');
-  if (businessHighRisk) blockers.push('Business, payroll, sales-tax, or trust-fund issues should not be handled as AI-only self-service.');
-  if (finalActionSignals) blockers.push('Final filing, e-file, direct-debit, signature, or agency-submission requests are blocked until official/professional release gates pass.');
+  if (wantsUpload || sensitiveSignals) blockers.push('Do not upload or paste full sensitive taxpayer details here. Start without a file or use a properly redacted copy only when the page clearly permits it.');
+  if (urgencySignals) blockers.push('The description includes urgent warning signs. Request professional help before acting.');
+  if (businessHighRisk) blockers.push('Business, payroll, sales-tax, or trust-fund issues usually need qualified professional review.');
+  if (finalActionSignals) blockers.push('Filing, e-file, direct debit, signatures, and agency submission require a clearly available and verified service.');
   const safe = blockers.length === 0;
   return {
     version: '0.1.56',
     safe_to_submit_now: safe,
     lane: safe ? 'no_sensitive_free_start' : 'staff_or_professional_review_first',
-    recommended_action: safe ? 'Use the free start form with no file and describe the problem in plain English.' : 'Use the urgency/document safety pages and request staff/professional review before uploading, signing, filing, paying, or responding.',
+    recommended_action: safe ? 'Use the free start form with no file and describe the problem in plain English.' : 'Use the urgency and document-safety pages, then request professional review before uploading sensitive records, signing, filing, paying, or responding.',
     detected_flags: { wants_upload: wantsUpload, sensitive_signals: sensitiveSignals, urgency_signals: urgencySignals, business_high_risk: businessHighRisk, final_action_signals: finalActionSignals },
-    blockers: blockers.length ? blockers : ['No obvious urgent/sensitive/final-action blockers were detected from the short description.'],
+    blockers: blockers.length ? blockers : ['The short description did not show an obvious urgent warning or need to share sensitive information.'],
     safe_next_links: [
       { label: 'Start free with no file', href: '/#start' },
       { label: 'Document Safety Center', href: '/document-safety-center.html' },
       { label: 'Tax Urgency Triage', href: '/tax-urgency-triage.html' },
-      { label: 'Compare review levels', href: '/pricing.html' }
+      { label: 'Compare help options', href: '/pricing.html' }
     ],
     reminder: 'This is not legal, tax, or accounting advice and does not calculate official deadlines. When a notice has a deadline or collection threat, verify it with the agency or an appropriate professional.'
   };

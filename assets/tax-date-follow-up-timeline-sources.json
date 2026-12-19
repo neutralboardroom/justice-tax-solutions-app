@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "version": "0.1.109",
+  "review_date": "2026-07-24",
+  "capability": "Tax Date & Follow-Up Timeline Planner",
+  "route": "/tax-date-follow-up-timeline-planner.html",
+  "data_handling": {
+    "execution": "browser-only",
+    "network_transmission": false,
+    "document_upload": false,
+    "persistent_storage": "explicit localStorage only",
+    "storage_key": "jts.taxDateFollowUpTimeline.v1",
+    "max_entries": 8
+  },
+  "inputs": [
+    "user-entered date",
+    "event or follow-up label",
+    "source category",
+    "status",
+    "certainty",
+    "optional follow-up action",
+    "optional note"
+  ],
+  "outputs": [
+    "ordered timeline",
+    "user-entered stated-date list",
+    "follow-up action list",
+    "uncertainty questions",
+    "professional-review flags",
+    "text download",
+    "JSON download",
+    "printable timeline"
+  ],
+  "safety_boundaries": [
+    "does not calculate or confirm deadlines",
+    "does not infer a date from tax rules",
+    "blocks common taxpayer and financial identifiers",
+    "does not upload or transmit data",
+    "does not file, submit, pay, contact an agency, deliver an inquiry, or create representation"
+  ],
+  "acceptance_tests": [
+    "normal multi-entry timeline",
+    "date ordering",
+    "tax-year extraction",
+    "follow-up extraction",
+    "uncertainty and review flags",
+    "empty-entry rejection",
+    "sensitive-data rejection",
+    "English and Spanish output",
+    "device-only save/load/clear controls",
+    "text and JSON downloads",
+    "print output"
+  ]
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Official IRS Form Workspace | Justice Tax Solutions</title>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<link href="/styles.css" rel="stylesheet"/>
+<style>
+.workspace-grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:20px;align-items:start}.workspace-sidebar{position:sticky;top:16px}.field-page{margin:18px 0}.field-row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);gap:16px;padding:12px 0;border-top:1px solid #d9e2e8}.field-row label{font-weight:700}.field-meta{display:block;font-size:.82rem;color:#536675;margin-top:4px}.field-row input,.field-row textarea,.field-row select{width:100%}.field-sensitive{border-left:4px solid #b26a00;padding-left:10px}.workspace-actions{display:flex;gap:10px;flex-wrap:wrap}.status-line{font-size:.92rem}.small-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;overflow-wrap:anywhere}.hidden{display:none}@media(max-width:850px){.workspace-grid{grid-template-columns:1fr}.workspace-sidebar{position:static}.field-row{grid-template-columns:1fr}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0C5C78"></head>
+<body data-internal-workspace="true">
+<main class="container" style="max-width:1240px;margin:0 auto;padding:28px 18px 64px">
+<p><a href="/staff-cockpit.html">← Staff Cockpit</a> · <a href="/official-irs-form-review.html">Review Queue</a> · <a href="/official-form-release-center.html">Release Center</a></p>
+<h1>Official IRS Form Workspace</h1>
+<p class="lead">Prepare controlled review drafts directly on the packaged official IRS PDFs. Every output is watermarked, signatures remain blank, IRS-only fields remain blank, and professional review is required.</p>
+<div class="notice warning"><strong>Not filing:</strong> A generated PDF is a review copy only. This workspace does not transmit anything to the IRS, insert signatures, or prove professional approval.</div>
+<div class="workspace-grid">
+<aside class="card workspace-sidebar">
+<h2>Choose a case and form</h2>
+<label for="case-select">Link to case (recommended)</label>
+<select id="case-select"><option value="">Internal QA only — no case</option></select>
+<p class="muted">Linking a case stores the encrypted review draft in the case record and sends it to the professional review queue.</p>
+<label for="form-select">Official IRS form</label>
+<select id="form-select"><option value="">Loading library…</option></select>
+<p id="form-summary" class="status-line"></p>
+<label for="page-select">Page</label>
+<select id="page-select" disabled><option value="all">All pages</option></select>
+<div class="workspace-actions" style="margin-top:16px">
+<button class="button secondary" id="load-form" type="button">Load fields</button>
+<button class="button secondary" id="fill-sample" type="button">Use safe sample</button>
+</div>
+<hr/>
+<h3>Draft options</h3>
+<label><input id="sample-mode" type="checkbox" checked/> Safe sample / internal QA mode</label>
+<p class="muted">Uncheck only after the controlled paid-pilot security and review gates are operational.</p>
+<button class="button" id="download-draft" type="button">Download review draft</button>
+<p id="action-status" class="status-line" aria-live="polite"></p>
+</aside>
+<section>
+<div class="card">
+<h2 id="workspace-title">Select a form to begin</h2>
+<p id="workspace-warning">The form library contains guided, professional-assisted, and staff-technical workflows. Labels derived from page layout must be verified against the visible official form.</p>
+<div id="fields"></div>
+</div>
+</section>
+</div>
+</main>
+<script>
+const state={catalog:null,schema:null,cases:[]};
+const caseSelect=document.getElementById('case-select');
+const formSelect=document.getElementById('form-select');
+const pageSelect=document.getElementById('page-select');
+const fieldsEl=document.getElementById('fields');
+const statusEl=document.getElementById('action-status');
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function setStatus(text,isError=false){statusEl.textContent=text;statusEl.style.color=isError?'#8b1e1e':''}
+async function jsonFetch(url,options){const r=await fetch(url,options);const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`Request failed (${r.status})`);return data}
+async function loadCatalog(){
+ const [data,casesData]=await Promise.all([jsonFetch('/api/tax/official-irs-forms/catalog'),jsonFetch('/api/staff/cases?limit=250')]);state.catalog=data.catalog;state.cases=casesData.cases||[];
+ caseSelect.innerHTML='<option value="">Internal QA only — no case</option>'+state.cases.map(c=>`<option value="${esc(c.id)}">${esc(c.email||c.name||c.id)} · ${esc(c.pathway||'tax matter')} · ${esc(c.tax_years||'year not set')}</option>`).join('');
+ const groups={individual:'Individual income tax',resolution:'Tax debt, authorization, and collection'};
+ formSelect.innerHTML='<option value="">Choose a form</option>'+Object.entries(groups).map(([key,label])=>`<optgroup label="${esc(label)}">${state.catalog.forms.filter(f=>f.category===key).map(f=>`<option value="${esc(f.key)}">${esc(f.formNumber)} · ${esc(f.language.toUpperCase())} · ${esc(f.title)}</option>`).join('')}</optgroup>`).join('');
+ document.getElementById('form-summary').textContent=`${state.catalog.summary.fillableDocuments} fillable official PDFs and ${state.catalog.summary.editableFields.toLocaleString()} controlled fields are available.`;
+}
+async function loadForm(){
+ const key=formSelect.value;if(!key)return;
+ setStatus('Loading official field schema…');
+ const data=await jsonFetch(`/api/staff/official-irs-forms/${encodeURIComponent(key)}/guided-schema`);state.schema=data.schema;
+ document.getElementById('workspace-title').textContent=`Form ${state.schema.form.formNumber}: ${state.schema.form.title}`;
+ pageSelect.disabled=false;pageSelect.innerHTML='<option value="all">All pages</option>'+state.schema.sections.map(s=>`<option value="${s.page}">Page ${s.page}</option>`).join('');
+ if(state.schema.sections.length) pageSelect.value=String(state.schema.sections[0].page);
+ renderFields();setStatus(`${state.schema.fields.length} editable fields loaded. Professional review is required.`);
+}
+function renderFields(){
+ if(!state.schema)return;const page=pageSelect.value;
+ const sections=state.schema.sections.filter(s=>page==='all'||String(s.page)===page);
+ fieldsEl.innerHTML=sections.map((section,i)=>`<details class="field-page" ${i===0?'open':''}><summary><strong>Page ${section.page||'unassigned'}</strong> · ${section.fields.length} fields</summary>${section.fields.map(field=>renderField(field)).join('')}</details>`).join('');
+}
+function renderField(field){
+ const id='f_'+btoa(unescape(encodeURIComponent(field.fieldKey))).replace(/[^A-Za-z0-9]/g,'').slice(0,40);
+ const meta=[field.fieldType,field.sensitive?'sensitive':'',field.humanVerificationRequired?'verify label':'',field.maxLength?`max ${field.maxLength}`:''].filter(Boolean).join(' · ');
+ let input='';
+ if(field.fieldType==='checkbox'||field.fieldType==='radio') input=`<select id="${id}" data-field="${esc(field.fieldKey)}"><option value="">Not answered</option><option value="true">Checked / Yes</option><option value="false">Not checked / No</option></select>`;
+ else if(field.inputKind==='text' && (!field.maxLength || Number(field.maxLength)>120)) input=`<textarea id="${id}" rows="3" maxlength="${field.maxLength||5000}" data-field="${esc(field.fieldKey)}"></textarea>`;
+ else input=`<input id="${id}" type="${field.inputKind==='email'?'email':'text'}" maxlength="${field.maxLength||5000}" data-field="${esc(field.fieldKey)}"/>`;
+ return `<div class="field-row ${field.sensitive?'field-sensitive':''}"><div><label for="${id}">${esc(field.label)}</label><span class="field-meta">Page ${field.page||'—'} · ${esc(meta)}</span>${field.humanVerificationRequired?'<span class="field-meta">Layout-derived label—compare with the official PDF.</span>':''}</div><div>${input}<span class="field-meta small-code">${esc(field.fieldKey)}</span></div></div>`;
+}
+function collectAnswers(){const out={};document.querySelectorAll('[data-field]').forEach(el=>{if(el.value!=='')out[el.dataset.field]=el.value});return out}
+async function fillSample(){if(!state.schema)await loadForm();document.querySelectorAll('[data-field]').forEach((el,index)=>{if(index>=30)return;const meta=state.schema.fields.find(f=>f.fieldKey===el.dataset.field);if(!meta||meta.fieldType==='checkbox'||meta.fieldType==='radio')return;let value='Sample '+(index+1);if(meta.inputKind==='money')value='100';if(meta.inputKind==='date_or_tax_period')value='01/01/2025';if(meta.inputKind==='email')value='sample@example.com';if(meta.inputKind==='phone')value='555-0100';if(meta.sensitive)value='000000000';if(meta.maxLength)value=value.slice(0,Number(meta.maxLength));el.value=value});setStatus('Safe synthetic values added to the first fields.');}
+async function downloadDraft(){
+ if(!state.schema)return setStatus('Choose and load a form first.',true);
+ setStatus('Generating watermarked official review draft…');
+ const sampleMode=document.getElementById('sample-mode').checked;
+ const r=await fetch(`/api/staff/official-irs-forms/${encodeURIComponent(state.schema.form.key)}/draft-pdf`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:collectAnswers(),sample_mode:sampleMode,case_id:caseSelect.value||''})});
+ if(!r.ok){const d=await r.json().catch(()=>({}));return setStatus(d.error||'Draft could not be generated.',true)}
+ const blob=await r.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${state.schema.form.formNumber}-review-draft-not-filed.pdf`;a.click();URL.revokeObjectURL(url);setStatus(caseSelect.value?'Encrypted review draft generated, linked to the case, and added to the professional review queue. It is not filed.':'Internal QA review draft generated. It is not linked to a case and is not filed.');
+}
+formSelect.addEventListener('change',loadForm);pageSelect.addEventListener('change',renderFields);document.getElementById('load-form').addEventListener('click',loadForm);document.getElementById('fill-sample').addEventListener('click',fillSample);document.getElementById('download-draft').addEventListener('click',downloadDraft);
+loadCatalog().catch(e=>setStatus(e.message,true));
+</script>
+<script src="/app.js"></script>
+</body></html>

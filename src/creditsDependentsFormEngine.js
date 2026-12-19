@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { PDFDocument, StandardFonts, degrees, rgb } = require('pdf-lib');
 
-const VERSION = '0.1.75';
+const VERSION = '0.1.94';
 const TAX_YEAR = 2025;
 const ROOT = path.join(__dirname, '..');
 const BASE = path.join(ROOT, 'assets', 'official-forms', 'irs-individual-income-tax');
@@ -214,6 +214,7 @@ function normalizeEic(raw = {}) {
     taxYear: Number(raw.taxYear || 0), sampleMode: raw.sampleMode === true,
     returnName: clean(raw.returnName, 80), returnSsn: clean(raw.returnSsn, 20),
     eligibilityConfirmedByQualifiedReviewer: raw.eligibilityConfirmedByQualifiedReviewer === true,
+    eligibilitySupportedByControlledGuidedCalculation: raw.eligibilitySupportedByControlledGuidedCalculation === true,
     eicAmountDeterminedSeparately: raw.eicAmountDeterminedSeparately === true,
     children: Array.isArray(raw.children) ? raw.children.slice(0, 3).map(child => ({
       firstName: clean(child.firstName, 30), lastName: clean(child.lastName, 40), ssn: clean(child.ssn, 20), birthYear: Number(child.birthYear || 0),
@@ -227,13 +228,14 @@ function normalizeEic(raw = {}) {
   };
 }
 
-function validateEic(raw = {}) {
+function validateEic(raw = {}, { allowControlledGuidedCalculation = false } = {}) {
   const input = normalizeEic(raw); const missing = []; const errors = []; const unsupported = [];
+  const controlledGuidedCalculationAccepted = Boolean(allowControlledGuidedCalculation && input.sampleMode && input.eligibilitySupportedByControlledGuidedCalculation);
   if (input.taxYear !== TAX_YEAR) unsupported.push('Only 2025 Schedule EIC is supported in this controlled lane.');
   if (!input.sampleMode) unsupported.push('Only synthetic sample data is allowed until production sensitive-data and release gates pass.');
   if (!input.returnName) missing.push('returnName');
   if (!syntheticSsn(input.returnSsn)) errors.push('A clearly synthetic nine-digit SSN beginning with 000 or 999 is required for sample output.');
-  if (!input.eligibilityConfirmedByQualifiedReviewer) missing.push('eligibilityConfirmedByQualifiedReviewer');
+  if (!input.eligibilityConfirmedByQualifiedReviewer && !controlledGuidedCalculationAccepted) missing.push('eligibilityConfirmation');
   if (!input.eicAmountDeterminedSeparately) missing.push('eicAmountDeterminedSeparately');
   if (!input.children.length) missing.push('children');
   input.children.forEach((child, index) => {
@@ -252,11 +254,11 @@ function validateEic(raw = {}) {
       if (child.under24StudentAndYounger === false && child.permanentlyAndTotallyDisabled === false) unsupported.push(`${tag}: answers do not support the Schedule EIC age/disability test.`);
     }
   });
-  return { version: VERSION, input, ok: !missing.length && !errors.length && !unsupported.length, missing, errors, unsupported };
+  return { version: VERSION, input, controlledGuidedCalculationAccepted, ok: !missing.length && !errors.length && !unsupported.length, missing, errors, unsupported };
 }
 
-function eicFieldValues(raw = {}) {
-  const validation = validateEic(raw); if (!validation.ok) return { ...validation, values: null, checked: null };
+function eicFieldValues(raw = {}, options = {}) {
+  const validation = validateEic(raw, options); if (!validation.ok) return { ...validation, values: null, checked: null };
   const input = validation.input; const values = { [EIC_FIELD_MAP.returnName]: input.returnName, [EIC_FIELD_MAP.returnSsn]: input.returnSsn.replace(/\D/g, '') }; const checked = [];
   input.children.forEach((child, index) => {
     const map = EIC_FIELD_MAP.children[index]; const year = String(child.birthYear).padStart(4, '0');
@@ -272,12 +274,12 @@ function eicFieldValues(raw = {}) {
   return { ...validation, values, checked };
 }
 
-function buildEicCompletionPlan(raw = {}) {
-  const mapped = eicFieldValues(raw);
+function buildEicCompletionPlan(raw = {}, options = {}) {
+  const mapped = eicFieldValues(raw, options);
   return {
     version: VERSION, ok: mapped.ok, source: SOURCES['SCHEDULE-EIC'], policy: FORM_POLICIES['SCHEDULE-EIC'], validation: { missing: mapped.missing, errors: mapped.errors, unsupported: mapped.unsupported },
     mapping: mapped.ok ? { textFields: mapped.values, checkedFields: mapped.checked, status: 'engineered_field_map_pending_human_semantic_and_professional_approval' } : null,
-    review: { eicEligibilityCalculatedHere: false, eicAmountCalculatedHere: false, customerVerificationRequired: true, professionalReviewRequired: true, ownerReleaseRequired: true, eFileAvailable: false },
+    review: { eicEligibilityCalculatedHere: false, eicAmountCalculatedHere: false, controlledGuidedCalculationUsed: mapped.controlledGuidedCalculationAccepted === true, customerVerificationRequired: true, professionalReviewRequired: true, ownerReleaseRequired: true, eFileAvailable: false },
     nextSteps: mapped.ok ? ['Compare names and SSNs to Social Security records.', 'Verify relationship, age/student/disability, residency, joint-return, and tiebreaker rules.', 'Determine EIC eligibility and amount through the separately approved Form 1040/EIC calculation process.', 'Complete human semantic QA and professional approval before real-user output.'] : ['Resolve all missing, invalid, and unsupported facts.']
   };
 }
@@ -413,8 +415,8 @@ async function watermarkAndSave(pdf, title) {
   return Buffer.from(await pdf.save({ useObjectStreams:false, addDefaultPage:false, updateFieldAppearances:false }));
 }
 
-async function createEicDraftPdfBuffer(raw = {}) {
-  const mapped = eicFieldValues(raw); if (!mapped.ok) throw new Error(`Schedule EIC draft blocked: ${[...mapped.missing,...mapped.errors,...mapped.unsupported].join(' | ')}`);
+async function createEicDraftPdfBuffer(raw = {}, options = {}) {
+  const mapped = eicFieldValues(raw, options); if (!mapped.ok) throw new Error(`Schedule EIC draft blocked: ${[...mapped.missing,...mapped.errors,...mapped.unsupported].join(' | ')}`);
   const pdf = await PDFDocument.load(fs.readFileSync(sourcePath('SCHEDULE-EIC')), { ignoreEncryption:true, updateMetadata:true }); const form = pdf.getForm();
   for (const [name,value] of Object.entries(mapped.values)) setText(form,name,value);
   for (const name of mapped.checked) form.getCheckBox(name).check();

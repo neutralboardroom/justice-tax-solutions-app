@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.153",
+  "generated_at": "2026-08-06T11:37:00-04:00",
+  "predecessor_version": "0.1.152",
+  "new_professionals": 25,
+  "new_firms_or_organizations": 1,
+  "new_professional_organization_links": 25,
+  "final_profiles": 954,
+  "final_individuals": 829,
+  "final_firms_or_organizations": 125,
+  "final_professional_organization_links": 809,
+  "refreshed_profiles": 0,
+  "duplicates_rejected": 1,
+  "target_individuals": 25,
+  "ordinary_floor_individuals": 12,
+  "target_status": "MET",
+  "floor_status": "MET",
+  "canonical_english_individual_pages": 829,
+  "canonical_spanish_individual_pages": 829,
+  "source_organization": "CohnReznick Advisory LLC",
+  "safeguards": [
+    "unclaimed neutral records",
+    "current first-party biographies",
+    "semantic duplicate review",
+    "no automatic publication",
+    "no inferred credential verification",
+    "no inferred representation rights",
+    "free claims and corrections",
+    "human review required"
+  ]
+}

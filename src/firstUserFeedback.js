@@ -41,30 +41,28 @@ function listRecentFeedback(store, max = 25) {
 
 function buildFirstUserFeedbackGuide() {
   return {
-    version: '0.1.56',
-    title: 'First-user feedback loop',
-    purpose: 'Capture confusion, safety issues, and launch friction from invited real users before broad public launch.',
-    user_message: 'After you try the safe start, summary builder, urgency triage, or review-level pages, tell us what was confusing without sharing private taxpayer information.',
+    version: '0.1.88',
+    title: 'Share safe feedback',
+    purpose: 'Help us improve clarity, safety, and next-step guidance without sharing private taxpayer information.',
+    user_message: 'Tell us what was clear, confusing, or missing. Please keep your feedback general and do not include private tax or identity information.',
     what_to_share: [
-      'Which page or step confused you.',
-      'Whether you understood not to upload or paste unredacted tax documents yet.',
-      'Whether you knew what staff would do next.',
-      'Whether review levels and pricing were clear.',
-      'Whether you saw any wording that sounded like a promise, filing service, IRS/NYS/NYC service, or law firm.'
+      'Which page or step you are commenting on.',
+      'What was easy to understand.',
+      'What was confusing or missing.',
+      'Whether pricing and professional-review choices were clear.',
+      'What you expected to happen next.'
     ],
     do_not_share: [
-      'SSNs, EINs, ITINs, bank or routing numbers, tax transcripts, full returns, W-2s, 1099s, payroll files, account login information, or unredacted notice text.',
-      'Screenshots or documents with private taxpayer facts.',
-      'Exact agency account numbers or full addresses.'
+      'SSNs, EINs, ITINs, bank or routing numbers, tax transcripts, full returns, W-2s, 1099s, payroll files, or account-login information.',
+      'Screenshots or documents containing private taxpayer facts.',
+      'Exact tax-agency account numbers, full addresses, or unredacted notice text.'
     ],
-    staff_should_watch_for: [
-      'A user thought the site was the IRS, New York State, NYC, or a law firm.',
-      'A user believed AI-only output was final tax advice or a final agency response.',
-      'A user expected to upload real documents despite the warnings.',
-      'A user was confused by payment, professional review, deadlines, or after-start expectations.',
-      'A user had levy, lien, garnishment, court, criminal, payroll/sales-tax, trust-fund, or same-day deadline signals.'
-    ],
-    launch_rule: 'Do not invite a larger public cohort until staff reviews feedback from the first 5 to 20 real users and fixes any repeated confusion or safety issue.'
+    why_feedback_helps: [
+      'Improves plain-language explanations.',
+      'Makes pricing and next steps easier to understand.',
+      'Helps us strengthen privacy warnings and document guidance.',
+      'Shows where customers may need more reassurance or professional help.'
+    ]
   };
 }
 
@@ -112,8 +110,8 @@ function buildFirstUserFeedbackRecord(body = {}) {
     safe_to_continue_inviting_users: !(sensitiveSignal || urgencySignal || governmentConfusion || finalActionConfusion),
     next_staff_action: nextStaffAction,
     user_message: sensitiveSignal
-      ? 'Thanks. Please do not send private tax data in feedback. Staff should review this before the next user cohort.'
-      : 'Thanks. Your feedback was saved without private taxpayer details and will help improve the first-user launch.'
+      ? 'Thank you. Please do not send private tax information through the feedback form. Your comments will help us improve our privacy guidance.'
+      : 'Thank you. Your feedback was saved without private taxpayer details and will help us improve the experience.'
   };
 }
 

@@ -1,0 +1,28 @@
+{
+  "version": "0.1.119",
+  "reviewed_at": "2026-07-26",
+  "jurisdiction_state": "mixed",
+  "autonomy_level": "A1_LOCAL_DETERMINISTIC_ASSISTANCE",
+  "sources": [
+    {
+      "source_id": "irs-transcript-types-2026",
+      "authority": "Internal Revenue Service",
+      "title": "Transcript types for individuals and ways to order them",
+      "url": "https://www.irs.gov/individuals/transcript-types-for-individuals-and-ways-to-order-them",
+      "reviewed_at": "2026-07-26",
+      "supported_use": "Confirms that record types and delivery routes differ and that a transcript is not a photocopy of a return.",
+      "limitation": "The tool does not select or request a transcript type.",
+      "review_trigger": "IRS changes transcript types, availability, fees, or request routes."
+    },
+    {
+      "source_id": "nys-return-copy-2025",
+      "authority": "New York State Department of Taxation and Finance",
+      "title": "Get a copy of my return",
+      "url": "https://www.tax.ny.gov/help/contact/get-copy-of-return.htm",
+      "reviewed_at": "2026-07-26",
+      "supported_use": "Confirms a current New York route for copies of certain filed returns and the need to follow current official instructions.",
+      "limitation": "The tool does not complete or submit Form DTF-505 and does not calculate processing time.",
+      "review_trigger": "New York changes DTF-505, online access, processing instructions, or record availability."
+    }
+  ]
+}
