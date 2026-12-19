@@ -828,3 +828,6 @@ button:focus-visible, .button:focus-visible, a:focus-visible, input:focus-visibl
 }
 
 .community-card label{display:flex;gap:.65rem;align-items:flex-start}.community-card input{margin-top:.25rem}@media print{header,.footer,.actions,.notice-text,#community-status{display:none!important}.community-print-selected .community-not-selected{display:none!important}.community-card{break-inside:avoid}}
+
+.availability-note{background:#fff6df;color:#533800;padding:.7rem 5%;line-height:1.5;font-size:.94rem;text-align:center;border-bottom:1px solid #ebd49e}
+.availability-note a{color:#114d60;font-weight:700;text-decoration:underline}

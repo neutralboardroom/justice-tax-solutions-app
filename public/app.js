@@ -1612,6 +1612,8 @@ function safeLanguageReturnPath(value) {
 }
 
 function buildLanguageHref(targetLanguage) {
+  const path=location.pathname.replace(/^\/es\//,'/').replace(/^\/$/,'/index.html');
+  if (["/estimated-tax-payment-review-organizer.html", "/federal-state-payment-planning-organizer.html", "/filing-extension-payment-coordination-organizer.html", "/index.html", "/irs-account-transcript-organizer.html", "/irs-notice-response-organizer.html", "/professional-claim-readiness.html", "/refund-status-missing-refund-organizer.html", "/tax-action-file-builder.html", "/tax-action-file-preparation-check.html", "/tax-help-tool-finder.html", "/tax-identity-protection-organizer.html", "/tax-record-retention-review-organizer.html", "/tax-representation-authorization-organizer.html", "/withholding-estimated-payment-comparison-organizer.html"].includes(path)) return (targetLanguage==='es'?'/es':'')+path;
   const current = new URL(window.location.href);
   const isSpanishPage = document.documentElement.lang.toLowerCase().startsWith('es');
   if (targetLanguage === 'es') {
@@ -1760,7 +1762,7 @@ const JTS_PUBLIC_NAV_ES = [
 
 function isSpanishExperience() {
   const url = new URL(window.location.href);
-  return document.documentElement.lang.toLowerCase().startsWith('es') || url.searchParams.get('language') === 'es' || localStorage.getItem('jts_language') === 'es';
+  return document.documentElement.lang.toLowerCase().startsWith('es') || url.searchParams.get('language') === 'es' || (()=>{try{return localStorage.getItem('jts_language')==='es'}catch{return false}})();
 }
 function withSpanishParam(href) {
   if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return href;
@@ -2828,3 +2830,22 @@ window.recordPublicLaunchDecision = recordPublicLaunchDecision;
 // v0.1.63 data continuity markers: platform-data-continuity data-continuity-safeguards persistence-readiness save-resume-readiness deployment-data-preservation-checklist work-progress/drafts case progress save deployment-data-check Stop now, resume later Never treat a deployment as a data reset.
 
 // v0.1.64 release continuity markers: release-continuity-audit homepage-stability-rule save-resume-continuity-map deployment-safe-release-gates payment-quote-preservation-checklist professional/work-progress/drafts release-continuity-check quote-payment-preservation-check.
+
+// Communicate hosted availability before visitors begin an account workflow.
+document.addEventListener('DOMContentLoaded',async()=>{
+ try{
+  const response=await fetch('/release.json',{cache:'no-store',credentials:'omit'});
+  if(!response.ok||(await response.json()).submissionsAvailable!==false)return;
+  const es=isSpanishExperience();
+  const note=document.createElement('aside');
+  note.setAttribute('role','status');
+  note.className='availability-note';
+  note.textContent=es?'Los formularios en línea y las cuentas están temporalmente desactivados. No envíe documentos. ':'Account access and submissions are temporarily unavailable. Please keep your documents on your device. ';
+  const link=document.createElement('a');
+  link.href=(es?'/es':'')+'/tax-help-tool-finder.html';
+  link.textContent=es?'Ver herramientas gratuitas':'Browse free planning tools';
+  note.append(link);
+  const main=document.querySelector('main');
+  if(main)main.before(note);else document.body.prepend(note);
+ }catch{}
+});

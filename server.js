@@ -191,7 +191,8 @@ app.use((req, res, next) => {
 app.use(cors({ origin: corsOriginCallback(ALLOWED_CORS_ORIGINS), credentials: true }));
 // Keep the public reference tools available during a storage or key migration.
 app.get('/release.json',(req,res)=>res.set('Cache-Control','no-store').json({
- product:'justice-tax-solutions',version:APP_VERSION,commit:process.env.RENDER_GIT_COMMIT||null
+ product:'justice-tax-solutions',version:APP_VERSION,commit:process.env.RENDER_GIT_COMMIT||null,
+ submissionsAvailable:!hosted||Boolean(keyReady&&store.status().operational_postgres)
 }));
 if(hosted)app.use((req,res,next)=>{
  if(['GET','HEAD','OPTIONS'].includes(req.method))return next();
