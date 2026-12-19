@@ -1,0 +1,587 @@
+[
+  {
+    "number": "",
+    "title": "2025 Instruction 1040",
+    "description": "and i1040-SR for U.S. Income Tax Return",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Schedule 8812 (Form 1040)",
+    "description": "Instructions Credits for Qualifying Children and Other Dependents",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Schedule B (Form 1040)",
+    "description": "Schedule B Instructions Interest and Ordinary Dividends",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Schedule C (Form 1040)",
+    "description": "Schedule C Instructions Profit or Loss From Business",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Schedule A (Form 1040)",
+    "description": "Schedule A Instructions Itemized Deductions",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Schedule D (Form 1040)",
+    "description": "Schedule D Instructions Capital Gains and Losses",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Schedule E (Form 1040)",
+    "description": "Schedule E Instructions Supplemental Income and Loss",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Schedule SE (Form 1040)",
+    "description": "Schedule SE Instructions Self-Employment Tax",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "Instructions for Form 1040-X (Rev. December 2025)",
+    "description": "Amended U.S. Individual Income Tax Return Instructions",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Form 2441",
+    "description": "Instructions Child and Dependent Care Expenses",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "",
+    "title": "2025 Instructions for Form 8863",
+    "description": "Instructions Education Credits",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040",
+    "title": "2025 Form 1040",
+    "description": "U.S. Individual Income Tax Return",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-S1",
+    "title": "2025 Schedule 1 (Form 1040)",
+    "description": "Schedule 1 Additional Income and Adjustments to Income",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-S2",
+    "title": "2025 Schedule 2 (Form 1040)",
+    "description": "Schedule 2 Additional Taxes",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-S3",
+    "title": "2025 Schedule 3 (Form 1040)",
+    "description": "Schedule 3 Additional Credits and Payments",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-S8",
+    "title": "2025 Schedule 8812 (Form 1040)",
+    "description": "Credits for Qualifying Children and Other Dependents",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-SA",
+    "title": "2025 Schedule A (Form 1040)",
+    "description": "Schedule A Itemized Deductions",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-SB",
+    "title": "2025 Schedule B (Form 1040)",
+    "description": "Schedule B Interest and Ordinary Dividends",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-SC",
+    "title": "2025 Schedule C (Form 1040)",
+    "description": "Schedule C Profit or Loss From Business",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-SD",
+    "title": "2025 Schedule D (Form 1040)",
+    "description": "Schedule D Capital Gains and Losses",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-SE",
+    "title": "2025 Schedule E (Form 1040)",
+    "description": "Schedule E Supplemental Income and Loss",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-SR",
+    "title": "2025 Form 1040-SR",
+    "description": "U.S. Income Tax Return for Seniors",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-SSE",
+    "title": "2025 Schedule SE (Form 1040)",
+    "description": "Self-Employment Tax",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1040-X",
+    "title": "Form 1040-X (Rev. December 2025)",
+    "description": "Amended U.S. Individual Income Tax Return",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "1098-T",
+    "title": "2026 Form 1098-T",
+    "description": "f1098t",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2026
+  },
+  {
+    "number": "2441",
+    "title": "2025 Form 2441",
+    "description": "Child and Dependent Care Expenses",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "8332",
+    "title": "Form 8332 (Rev. December 2025)",
+    "description": "Release-Revocation of Release of Claim to Exemption for Child by Custodial Parent",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": "December 2025"
+  },
+  {
+    "number": "8862",
+    "title": "Form 8862 (Rev. December 2025)",
+    "description": "Information To Claim Certain Credits After Disallowance",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": "December 2025"
+  },
+  {
+    "number": "8862",
+    "title": "Instructions for Form 8862 (Rev. December 2025)",
+    "description": "Instructions Information To Claim Certain Credits After Disallowance",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": "December 2025"
+  },
+  {
+    "number": "8863",
+    "title": "2025 Form 8863",
+    "description": "Education Credits",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "8867",
+    "title": "Form 8867 (Rev. November 2024)",
+    "description": "Paid Preparer#U2019s Due Diligence Checklist",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": "November 2024"
+  },
+  {
+    "number": "8867",
+    "title": "Instructions for Form 8867 (Rev. November 2025)",
+    "description": "Instructions Paid Preparer#U2019s Due Diligence Checklist",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "income",
+    "edition": "November 2025"
+  },
+  {
+    "number": "8880",
+    "title": "2025 Form 8880",
+    "description": "Credit for Qualified Retirement Savings Contributions",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "SCHEDULE-EIC",
+    "title": "2025 Schedule EIC (Form 1040)",
+    "description": "Earned Income Credit",
+    "kind": "form",
+    "lang": "en",
+    "group": "income",
+    "edition": 2025
+  },
+  {
+    "number": "12153",
+    "title": "Form 12153 (Rev. 7-2022)",
+    "description": "Request for a Collection Due Process or Equivalent Hearing",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2022
+  },
+  {
+    "number": "12153",
+    "title": "Form 12153 (sp) (Rev. 7-2022)",
+    "description": "Request for a Collection Due Process or Equivalent Hearing Spanish",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2022
+  },
+  {
+    "number": "13711",
+    "title": "Form 13711 (Rev. 12-2017)",
+    "description": "Request for Appeal of Offer in Compromise",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2017
+  },
+  {
+    "number": "13844",
+    "title": "Form 13844 (Rev. 2-2026)",
+    "description": "Application For Reduced User Fee for Installment Agreements",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "13844",
+    "title": "Form 13844 (Rev. 2-2026)",
+    "description": "Solicitud para la Reducci#U00f3n del Cargo Administrativo para el Plan de Pagos a Plazos Spanish",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "2848",
+    "title": "Form 2848 (Rev. January 2021)",
+    "description": "Power of Attorney and Declaraton of Representative",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2021
+  },
+  {
+    "number": "2848",
+    "title": "Form 2848(SP) (Rev. January 2021)",
+    "description": "Poder Legal y Declaraci#U00f3n del Representante",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2021
+  },
+  {
+    "number": "433-A",
+    "title": "Form 433-A (Rev. 6-2026)",
+    "description": "Collection Information Statement for Wage Earners and Self-Employed Individuals",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "433-A(OIC)",
+    "title": "Form 433-A (OIC) (Rev. 4-2026)",
+    "description": "Collection Information Statement for Wage Earners and Self-Employed Individuals",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "433-A(OIC)",
+    "title": "Form 433-A (OIC) (sp) (Rev. 4-2026)",
+    "description": "Informaci#U00f3n de Cobro para los Asalariados y Trabajadores por Cuenta Propia",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "433-F",
+    "title": "Form 433F (Rev. 7-2024)",
+    "description": "Collection Information Statement",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2024
+  },
+  {
+    "number": "433-F",
+    "title": "Form 433-F (sp) (Rev. 7-2024)",
+    "description": "Declaraci#U00f3n de Ingresos y Gastos",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2024
+  },
+  {
+    "number": "4506",
+    "title": "Form 4506 (Rev. 4-2025)",
+    "description": "Request for Copy of Tax Return",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2025
+  },
+  {
+    "number": "4506",
+    "title": "Form 4506 (sp) (Rev. 1-2024)",
+    "description": "Solicitud de Copia de la Declaraci#U00f3n de Impuestos Spanish",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2024
+  },
+  {
+    "number": "4506-T",
+    "title": "Form 4506-T (Rev. 4-2025)",
+    "description": "Request for Transcript of Tax Return",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2025
+  },
+  {
+    "number": "4506-T",
+    "title": "Form 4506-T (sp) (Rev. 6-2023)",
+    "description": "Solicitud de Transcripci#U00f3n de la Declaraci#U00f3n de Impuestos Spanish",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2023
+  },
+  {
+    "number": "656",
+    "title": "Form 656 (Rev. 4-2025)",
+    "description": "Offer in Compromise",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2025
+  },
+  {
+    "number": "656-B",
+    "title": "Form 656-B (Rev. 4-2026)",
+    "description": "Offer in Compromise Instruction Booklet",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "656-B",
+    "title": "Form 656-B (sp) (Rev. 4-2026)",
+    "description": "Offer in Compromise Spanish Instructions Booklet",
+    "kind": "instructions",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "656-L",
+    "title": "Form 656-L (Rev. 5-2024)",
+    "description": "Offer in Compromise Doubt as to Liability",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2024
+  },
+  {
+    "number": "656-L",
+    "title": "Form 656-L (sp) (Rev. 5-2024)",
+    "description": " Offer in Compromise Doubt as to Liability Spanish",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2024
+  },
+  {
+    "number": "656-PPV",
+    "title": "Form 656-PPV (Rev. 4-2020)",
+    "description": "Offer in Compromise - Periodic Payment Voucher",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2020
+  },
+  {
+    "number": "656",
+    "title": "Form 656 (sp) (Rev. 4-2026)",
+    "description": "Offer in Compromise Spanish",
+    "kind": "form",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2026
+  },
+  {
+    "number": "843",
+    "title": "Form 843 (Rev. December 2024)",
+    "description": "Claim for Refund and Request for Abatement",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2024
+  },
+  {
+    "number": "8821",
+    "title": "Form 8821 (Rev. January 2021)",
+    "description": "Tax Information Authorization",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2021
+  },
+  {
+    "number": "9423",
+    "title": "Form 9423 (Rev. 2-2020)",
+    "description": "Collection Appeal Request",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2020
+  },
+  {
+    "number": "9465",
+    "title": "Form 9465 (Rev. September 2020)",
+    "description": "Installment Agreement Request",
+    "kind": "form",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2020
+  },
+  {
+    "number": "2848",
+    "title": "Instructions for Form 2848 (Rev. September 2021)",
+    "description": "Power of Attorney and Declaration of Representative Instructions",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2021
+  },
+  {
+    "number": "2848",
+    "title": "Instrucciones para el Formulario 2848(SP) (Rev. Septiembre 2021)",
+    "description": "Poder Legal y Declaraci#U00f3n del Representante Instructions in Spanish",
+    "kind": "instructions",
+    "lang": "es",
+    "group": "balance",
+    "edition": 2021
+  },
+  {
+    "number": "8821",
+    "title": "Instructions for Form 8821 (Rev. September 2021)",
+    "description": "Tax Information Authorization Instructions",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2021
+  },
+  {
+    "number": "9465",
+    "title": "Instructions for Form 9465 (Rev. July 2024)",
+    "description": "Instructions",
+    "kind": "instructions",
+    "lang": "en",
+    "group": "balance",
+    "edition": 2024
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "version": "0.1.160",
+  "version": "0.1.163",
   "base_url": "https://justicetaxsolutions.com",
   "policy": "Top-level non-noindex pages are public; nested pages require data-public-page=true and must not be access-controlled.",
   "routes": [
@@ -207,6 +207,19 @@
         "en": "https://justicetaxsolutions.com/irs-notice-response-organizer.html",
         "es": "https://justicetaxsolutions.com/es/irs-notice-response-organizer.html",
         "x-default": "https://justicetaxsolutions.com/irs-notice-response-organizer.html"
+      },
+      "public": true,
+      "access": "public"
+    },
+    {
+      "file": "es/plan.html",
+      "route": "/es/plan.html",
+      "canonical": "https://justicetaxsolutions.com/es/plan.html",
+      "language": "es",
+      "alternates": {
+        "en": "https://justicetaxsolutions.com/plan.html",
+        "es": "https://justicetaxsolutions.com/es/plan.html",
+        "x-default": "https://justicetaxsolutions.com/plan.html"
       },
       "public": true,
       "access": "public"
@@ -13362,6 +13375,19 @@
       "canonical": "https://justicetaxsolutions.com/official-forms.html",
       "language": "en",
       "alternates": {},
+      "public": true,
+      "access": "public"
+    },
+    {
+      "file": "plan.html",
+      "route": "/plan.html",
+      "canonical": "https://justicetaxsolutions.com/plan.html",
+      "language": "en",
+      "alternates": {
+        "en": "https://justicetaxsolutions.com/plan.html",
+        "es": "https://justicetaxsolutions.com/es/plan.html",
+        "x-default": "https://justicetaxsolutions.com/plan.html"
+      },
       "public": true,
       "access": "public"
     },

@@ -1,33 +1,33 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e47e6fa6-39aa-4893-8e96-323cc9914c5c",
+  "serialNumber": "urn:uuid:71c36b6a-8796-47f4-8f07-8621005fd621",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-19T10:05:17.301Z",
+    "timestamp": "2026-12-19T10:15:38.433Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "Justice Tax Solutions dependency-evidence builder",
-          "version": "0.1.162"
+          "version": "0.1.163"
         }
       ]
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:npm/justice-tax-solutions@0.1.162",
+      "bom-ref": "pkg:npm/justice-tax-solutions@0.1.163",
       "name": "justice-tax-solutions",
-      "version": "0.1.162",
-      "purl": "pkg:npm/justice-tax-solutions@0.1.162",
+      "version": "0.1.163",
+      "purl": "pkg:npm/justice-tax-solutions@0.1.163",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "383ea9ec4516dcf4589dd7d865df3094125bdd14296b5beb79035c98ad1da6ed"
+          "content": "443d618ed76a65cb673420e7c3d515914e98eafe0b9b4a7d15f5b60480637b8e"
         },
         {
           "alg": "SHA-256",
-          "content": "e47e6fa639aa0893ce96323cc9914c5c1384d6fba15e35118edcf3185072c754"
+          "content": "71c36b6a879647f48f078621005fd6213041ac09d536c08b258d625862a47421"
         }
       ]
     },
@@ -6318,7 +6318,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:npm/justice-tax-solutions@0.1.162",
+      "ref": "pkg:npm/justice-tax-solutions@0.1.163",
       "dependsOn": [
         "pkg:npm/%40aws-sdk/client-s3@3.1085.0?path=node_modules%2F%40aws-sdk%2Fclient-s3",
         "pkg:npm/%40aws-sdk/client-textract@3.1085.0?path=node_modules%2F%40aws-sdk%2Fclient-textract",

@@ -831,3 +831,18 @@ button:focus-visible, .button:focus-visible, a:focus-visible, input:focus-visibl
 
 .availability-note{background:#fff6df;color:#533800;padding:.7rem 5%;line-height:1.5;font-size:.94rem;text-align:center;border-bottom:1px solid #ebd49e}
 .availability-note a{color:#114d60;font-weight:700;text-decoration:underline}
+/* Shared brand and navigation across existing tools. */
+body.public-page-ready{--brand:#006952;--brand-dark:#092e45;--navy:#092e45;--teal:#006952;--brand-soft:#e5f3ee;--ink:#092e45}
+.public-page-ready .logo{letter-spacing:-.7px;color:#092e45}
+.public-page-ready .logo small{letter-spacing:2.5px;text-transform:uppercase;font-size:.68rem;color:#006952}
+.public-page-ready .logo img{border-radius:0;width:42px;height:41px}
+.public-page-ready .header{position:relative;top:auto;box-shadow:none;border-bottom:1px solid #d7e4e0}
+.public-page-ready .navlinks a.cta{background:#006952;color:white;border:0;box-shadow:none}
+.public-page-ready .card strong+.description,.public-page-ready .path-card strong,.public-page-ready .path-card span{display:block}
+@media(min-width:1150px){
+ .public-page-ready .header{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;padding:8px 4%;gap:24px}
+ .public-page-ready .header>.language-bar{position:static;width:auto;background:none;border:none;flex:none}
+ .public-page-ready .header>.nav{flex:1;max-width:1000px;padding:8px 0;margin:0}
+ .public-page-ready .language-bar-inner{padding:0}
+ .public-page-ready .navlinks.uniform-public-nav{display:flex;flex-wrap:nowrap;gap:14px}
+}

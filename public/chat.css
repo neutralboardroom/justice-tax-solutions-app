@@ -1,0 +1,70 @@
+#tax-chat{margin:clamp(20px,3vw,44px) auto 12px;max-width:1010px;color:#12324b;font:16px/1.45 system-ui,sans-serif}
+#tax-chat *{box-sizing:border-box}
+#tax-chat [hidden]{display:none!important}
+#tax-chat h1,#tax-chat .chat-heading{font:600 clamp(1.9rem,3.6vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 auto 10px;text-align:center;max-width:100%;color:#0c304f}
+#tax-chat .intro{text-align:center;color:#496273;margin:0 auto 20px;max-width:none}
+#tax-chat .window{background:white;border:1px solid #bbd0d5;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px #1736510c}
+#tax-chat .chatbar,#tax-chat .composebar,#tax-chat .filebar,#tax-chat .hrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#tax-chat .chatbar{background:#0c3854;color:white;padding:10px 20px;justify-content:space-between}
+#tax-chat .chatbar strong{display:flex;align-items:center;gap:9px;font-size:1rem}
+#tax-chat .chatbar strong:before{content:'';width:9px;height:9px;border-radius:50%;background:#f7c96f}
+#tax-chat .chatbar.online strong:before{background:#61e7b1}
+#tax-chat button{font:600 .91rem/1.25 system-ui;display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #bdd0d6;background:white;color:#10465d;border-radius:10px;min-height:40px;padding:8px 13px;box-shadow:none;cursor:pointer}
+#tax-chat button:hover{background:#eef6f7;border-color:#087c72}
+#tax-chat button:disabled{cursor:default;opacity:.55}
+#tax-chat .chatbar button{min-height:32px;background:none;border:0;color:white;padding:5px 8px}
+#tax-chat .chatbar button:hover{background:#ffffff25}
+#tax-chat .thread{padding:18px 22px;overflow:auto;max-height:clamp(230px,43vh,550px);scrollbar-gutter:stable;overscroll-behavior:contain}
+#tax-chat .thread:empty{display:none}
+#tax-chat .msg{max-width:88%;padding:12px 16px;border-radius:14px 14px 14px 3px;background:#eff5f7;margin-bottom:12px;overflow-wrap:anywhere}
+#tax-chat .msg:last-child{margin-bottom:0}
+#tax-chat .msg.user{margin-left:auto;background:#dff3ed;border-radius:14px 14px 3px 14px}
+#tax-chat .msg b{font-size:.85rem;color:#0c5264}
+#tax-chat .msg time{font-size:.78rem;color:#4d6574;margin-left:10px}
+#tax-chat .msg p{white-space:pre-wrap;margin:4px 0;color:#183447;max-width:none}
+#tax-chat .msg a{display:block;color:#005d55;text-decoration:underline;margin-top:6px}
+#tax-chat .msg button{background:transparent;border:0;min-height:30px;font-size:.8rem;padding:4px 0}
+#tax-chat .entry{padding:16px 22px 14px;border-top:1px solid #dae4e6}
+#tax-chat textarea{width:100%;font:inherit;font-size:1.12rem;line-height:1.5;resize:vertical;display:block;min-height:130px;height:clamp(138px,21vh,220px);border:0;padding:5px 2px;margin:0;color:#12324b;background:white}
+#tax-chat.has-messages textarea{height:95px;min-height:78px}
+#tax-chat textarea::placeholder{color:#607685}
+#tax-chat textarea:focus{outline:none}
+#tax-chat .window:focus-within{border-color:#10695f;box-shadow:0 0 0 3px #168c7d23}
+#tax-chat .composebar{padding-top:10px;border-top:1px solid #dde7e8}
+#tax-chat .counter{font-size:.84rem;color:#476376;margin-left:auto;font-variant-numeric:tabular-nums}
+#tax-chat .counter.low,#tax-chat .problem{color:#a23824}
+#tax-chat button.send{background:#09665d;border-color:#09665d;color:white;padding:12px 24px;font-size:1rem}
+#tax-chat button.send:hover{background:#064941}
+#tax-chat .help,#tax-chat .foot,#tax-chat .hint{font-size:.87rem;line-height:1.5;color:#445e6c;max-width:none;margin:10px 0}
+#tax-chat .foot{display:flex;gap:14px;align-items:start;justify-content:space-between}
+#tax-chat .foot a{white-space:nowrap}
+#tax-chat .filebar{padding:10px 0;border-top:1px solid #e0eaeb;overflow-wrap:anywhere}
+#tax-chat .filebar span{flex:1;min-width:130px}
+#tax-chat .filebar img{width:54px;height:54px;object-fit:contain}
+#tax-chat .files{max-height:240px;overflow:auto}
+#tax-chat label.consent{display:flex;align-items:start;gap:10px;font-size:.9rem;margin:10px 0}
+#tax-chat input[type=checkbox]{width:20px;height:20px;min-height:20px;flex-shrink:0}
+#tax-chat .drag{background:#e2f8f1;outline:3px dashed teal;outline-offset:-5px}
+#tax-chat .status:not(:empty){padding:10px 0;font-weight:600}
+#tax-chat .jump{display:block;margin:0 auto 8px}
+#tax-chat dialog{border:1px solid #b7cbd0;border-radius:20px;max-width:min(92vw,520px);color:#15314b;padding:26px}
+#tax-chat dialog::backdrop{background:#061e32a1}
+#tax-chat dialog input{width:100%;margin:8px 0}
+#tax-chat .hrow{justify-content:center}
+#tax-chat .hrow button{border-radius:24px;min-height:36px;font-size:.86rem}
+#tax-chat .entry:focus-within textarea{outline:1px solid #9ac9c3;outline-offset:2px}
+@media(max-width:620px){
+ #tax-chat{margin-top:20px}
+ #tax-chat .intro{font-size:.94rem;margin-bottom:14px}
+ #tax-chat .chatbar,#tax-chat .entry,#tax-chat .thread{padding:12px}
+ #tax-chat .chatbar{gap:3px}
+ #tax-chat .chatbar button{font-size:.83rem}
+ #tax-chat textarea{font-size:1rem;height:145px}
+ #tax-chat .composebar button{flex:auto;font-size:.86rem;padding:10px}
+ #tax-chat .counter{margin:0;width:100%;text-align:right;order:-1}
+ #tax-chat .msg{max-width:96%}
+ #tax-chat .foot{display:block}
+ #tax-chat .foot a{display:block;margin-top:5px}
+ #tax-chat .hrow{justify-content:start}
+}
+@media print{#tax-chat{display:none!important}}

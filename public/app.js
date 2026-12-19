@@ -82,6 +82,7 @@ function getMarketingParams() {
 }
 
 async function recordAnalyticsEvent(eventKey, payload = {}) {
+  if (document.body.matches('[data-public-page="true"]') && !(await serviceMode()).submissionsAvailable) return;
   try {
     await api('/api/analytics/events', { method: 'POST', body: JSON.stringify({ event_key: eventKey, ...getMarketingParams(), payload: { ...payload, page: window.location.pathname } }) });
   } catch {}
@@ -1835,9 +1836,21 @@ function initUniformPublicNavigation() {
   }
   const links = nav.querySelector('.navlinks') || document.createElement('div');
   links.className='navlinks uniform-public-nav';
-  const items = spanish ? JTS_PUBLIC_NAV_ES : JTS_PUBLIC_NAV_EN;
-  const activeSection = publicNavigationSection();
-  links.innerHTML = items.map(([label,href,section]) => `<a href="${href}"${section === activeSection ? ' aria-current="page"' : ''}>${label}</a>`).join('') + `<a class="cta" href="/${spanish ? '?language=es' : ''}#start">${spanish ? 'Empezar gratis' : 'Start free'}</a>`;
+  const base=spanish?'/es':'';
+  const items=[
+    [spanish?'Herramientas':'Free tools',base+'/tax-help-tool-finder.html'],
+    [spanish?'Formularios':'IRS forms',base+'/#forms'],
+    [spanish?'Ayuda personal':'Work with a person',base+'/#professional-help'],
+    [spanish?'Precios':'Pricing','/pricing.html']
+  ];
+  links.replaceChildren();
+  for(const [label,href] of items){
+   const a=document.createElement('a');a.textContent=label;a.href=href;
+   if(a.pathname===location.pathname&&!a.hash)a.setAttribute('aria-current','page');
+   links.append(a);
+  }
+  const start=document.createElement('a');start.href=base+'/#tax-chat';start.className='cta';start.textContent=spanish?'Hacer una pregunta':'Ask a question';links.append(start);
+  logo.href=base+'/';
   if (!links.parentNode) nav.appendChild(links);
   ensurePublicFooter();
 }
@@ -2831,21 +2844,31 @@ window.recordPublicLaunchDecision = recordPublicLaunchDecision;
 
 // v0.1.64 release continuity markers: release-continuity-audit homepage-stability-rule save-resume-continuity-map deployment-safe-release-gates payment-quote-preservation-checklist professional/work-progress/drafts release-continuity-check quote-payment-preservation-check.
 
-// Communicate hosted availability before visitors begin an account workflow.
+let modeRequest;
+function serviceMode(){
+ return modeRequest ||= fetch('/release.json',{cache:'no-store',credentials:'omit'})
+  .then(r=>r.ok?r.json():{}).catch(()=>({}));
+}
 document.addEventListener('DOMContentLoaded',async()=>{
- try{
-  const response=await fetch('/release.json',{cache:'no-store',credentials:'omit'});
-  if(!response.ok||(await response.json()).submissionsAvailable!==false)return;
-  const es=isSpanishExperience();
-  const note=document.createElement('aside');
-  note.setAttribute('role','status');
-  note.className='availability-note';
-  note.textContent=es?'Los formularios en línea y las cuentas están temporalmente desactivados. No envíe documentos. ':'Account access and submissions are temporarily unavailable. Please keep your documents on your device. ';
-  const link=document.createElement('a');
-  link.href=(es?'/es':'')+'/tax-help-tool-finder.html';
-  link.textContent=es?'Ver herramientas gratuitas':'Browse free planning tools';
-  note.append(link);
-  const main=document.querySelector('main');
-  if(main)main.before(note);else document.body.prepend(note);
- }catch{}
+ const mode=await serviceMode();
+ if(mode.submissionsAvailable!==false)return;
+ const es=isSpanishExperience(),plan=es?'/es/plan.html':'/plan.html';
+ const note=document.createElement('aside');
+ note.setAttribute('role','status');
+ note.className='availability-note';
+ note.textContent=es?'Las cuentas y los envíos están temporalmente desactivados. ':'Accounts and submissions are temporarily unavailable. ';
+ const link=document.createElement('a');
+ link.href=plan;
+ link.textContent=es?'Crear mi plan sin cuenta':'Make a plan without an account';
+ note.append(link);
+ const main=document.querySelector('main');
+ if(main)main.before(note);else document.body.prepend(note);
+ for(const a of document.querySelectorAll('a[href]')){
+  const url=new URL(a.href,location.href);
+  if(url.origin!==location.origin)continue;
+  if(['/signin.html','/signup.html','/guided-tax-journey.html'].includes(url.pathname)){
+   a.href=plan;
+   a.textContent=es?'Mi plan gratuito':'Free planning guide';
+  }
+ }
 });

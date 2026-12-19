@@ -189,17 +189,9 @@ app.use((req, res, next) => {
   next();
 });
 app.use(cors({ origin: corsOriginCallback(ALLOWED_CORS_ORIGINS), credentials: true }));
-// Keep the public reference tools available during a storage or key migration.
-app.get('/release.json',(req,res)=>res.set('Cache-Control','no-store').json({
- product:'justice-tax-solutions',version:APP_VERSION,commit:process.env.RENDER_GIT_COMMIT||null,
- submissionsAvailable:!hosted||Boolean(keyReady&&store.status().operational_postgres)
-}));
-if(hosted)app.use((req,res,next)=>{
- if(['GET','HEAD','OPTIONS'].includes(req.method))return next();
- if(!keyReady||!store.status().operational_postgres)
-  return res.status(503).json({ok:false,error:'Account changes and submissions are temporarily unavailable. Please use the public planning tools.'});
- return next();
-});
+require('./src/partnerBooking').install(app);
+require('./src/planningChat').install(app);
+require('./src/publicPlanning').install(app,{hosted,keyReady,store});
 app.use(store.requestTransactionMiddleware);
 
 app.post('/api/payments/stripe/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
@@ -1040,6 +1032,7 @@ app.get('/api/v22/release-gates', (req, res) => {
 });
 
 app.get('/health', (req, res) => {
+  if(hosted)return res.set('Cache-Control','no-store').json({ok:true,version:APP_VERSION,app:'Justice Tax Solutions'});
   res.json({
     ok: true,
     app: 'Justice Tax Solutions',
