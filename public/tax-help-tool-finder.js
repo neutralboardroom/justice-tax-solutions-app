@@ -3,9 +3,9 @@
 const STORAGE_KEY='jts-tax-help-tool-finder-v1';
 const {TOOLS,CAT_LABELS,GOAL_LABELS,normalizeLanguage,listTools,recommended,safePlan,planText,recent,kits}=typeof module==='object'&&module.exports?require('./tool-catalog.js'):window.JTSPlannerCatalog;
 const historyKey='jts-recent-tools-v1';
-function savePlan(plan){if(typeof localStorage!=='undefined')localStorage.setItem(STORAGE_KEY,JSON.stringify(plan));}
-function loadPlan(){if(typeof localStorage==='undefined')return null;try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return p&&Array.isArray(p.tools)&&p.schema==='jts-tax-tool-plan-v1'?p:null}catch{return null}}
-function clearPlan(){if(typeof localStorage!=='undefined')localStorage.removeItem(STORAGE_KEY);}
+function savePlan(plan){localStorage.setItem(STORAGE_KEY,JSON.stringify(plan));}
+function loadPlan(){if(typeof localStorage==='undefined')return null;const raw=localStorage.getItem(STORAGE_KEY);try{const p=JSON.parse(raw||'null');return p&&Array.isArray(p.tools)&&p.schema==='jts-tax-tool-plan-v1'?p:null}catch{return null}}
+function clearPlan(){localStorage.removeItem(STORAGE_KEY);}
 function download(doc,name,text){const a=doc.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;doc.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},0);}
 function mount(doc){
  const root=doc.querySelector('[data-tax-tool-finder]');if(!root)return;
@@ -24,7 +24,9 @@ function mount(doc){
  const blocked=L('Storage unavailable. Changes could not be saved or erased.','Almacenamiento no disponible. No se pudo guardar ni borrar.');
  function history(id){
   try{
-   const raw=localStorage.getItem(historyKey),data=JSON.parse(raw||'null');
+   const raw=localStorage.getItem(historyKey);let data;
+   try{data=JSON.parse(raw||'null')}catch{localStorage.removeItem(historyKey);data=null}
+   if(raw!==null&&!Array.isArray(data))localStorage.removeItem(historyKey);
    get('remember').checked=Array.isArray(data);
    const rows=recent(data);
    if(Array.isArray(data)&&catalog.has(id))rows.unshift({id,time:Date.now()});
@@ -42,7 +44,7 @@ function mount(doc){
  };
  window.addEventListener('storage',e=>{if(!e.key||e.key===historyKey)history()});
  window.addEventListener('pageshow',()=>history());
- root.addEventListener('click',e=>{const a=e.target.closest('[data-visit]');if(a&&get('remember').checked)history(a.dataset.visit)});
+ doc.addEventListener('click',e=>{const a=e.target.closest('[data-visit]');if(a&&get('remember').checked)history(a.dataset.visit)});
  function render(){
   const rows=listTools({language:lang,goal:goal.value,category:cat.value,query:q.value});
   const shown=more?rows:rows.slice(0,6);
@@ -92,7 +94,8 @@ function mount(doc){
   try{savePlan({schema:'jts-tax-tool-plan-v1',tools:ids.map(id=>({id}))});el('status').textContent=L('Saved on this device.','Guardado en este dispositivo.')}catch{el('status').textContent=blocked}
  };
  el('load').onclick=()=>{
-  const p=loadPlan(),valid=safePlan(p?p.tools.map(t=>t?.id):[],lang).tools;
+  let p;try{p=loadPlan()}catch{el('status').textContent=blocked;return}
+  const valid=safePlan(p?p.tools.map(t=>t?.id):[],lang).tools;
   if(!valid.length){el('status').textContent=L('No usable saved plan found.','No se encontró un plan válido.');return}
   ids=valid.map(t=>t.id);refresh();
  };
@@ -109,5 +112,5 @@ function mount(doc){
  history();refresh();
 }
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>mount(document));
-return {TOOLS,CAT_LABELS,GOAL_LABELS,normalizeLanguage,listTools,recommended,safePlan,planText,mount,recent,kits};
+return {TOOLS,CAT_LABELS,GOAL_LABELS,normalizeLanguage,listTools,recommended,safePlan,planText,mount,recent,kits,savePlan,loadPlan,clearPlan};
 });

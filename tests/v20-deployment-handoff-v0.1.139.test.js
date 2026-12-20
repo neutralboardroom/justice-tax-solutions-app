@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('assert');
+const current=require('../DEPLOYMENT_HANDOFF.json');
+const c=require('../docs/v0.1.139-live-capability-acceptance.json');
+const p=require('../docs/v0.1.139-portfolio-product-record.json');
+const bind=require('../V20_ARTIFACT_BINDING_AND_ROUTING_RECEIPT.json');
+assert.strictEqual(bind.packet.sha256,'c0f328d2184c092b8a4ad68a18709e6890496788e15256549ccad700d82c9def');
+assert.strictEqual(bind.selected_authoritative_base.sha256,'eb37562856613ce3f7b3615886871be99ee3e95f7b00a9f81c0030390f989793');
+assert.strictEqual(c.version,'0.1.139');assert.strictEqual(c.accepted,false);assert.strictEqual(c.homepage,'PASS');assert.strictEqual(c.spanish,'FAIL');
+assert.strictEqual(p.authoritativeVersion,'0.1.139');assert.strictEqual(p.state,'BLOCKED_OWNER_SETUP');assert.strictEqual(p.artifactSha256,null);
+assert.strictEqual(current.version,'0.1.142');assert.strictEqual(current.repository,'neutralboardroom/justice-tax-solutions-app');
+assert.strictEqual(current.staging.state,'NOT_STAGED');assert.strictEqual(current.staging.exactCommitVerified,false);
+assert.strictEqual(current.production.state,'NOT_PROMOTED');assert.strictEqual(current.production.uncachedLiveVerified,false);
+assert.strictEqual(current.authorization.state,'DRAFT_NOT_ACTIVE');assert.strictEqual(current.secretsIncluded,false);
+console.log('V20 preservation gate passed under V22: historical V20 evidence remains intact and the current deployment handoff stays closed, secret-free, and unclaimed.');

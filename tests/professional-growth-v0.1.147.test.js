@@ -1,0 +1,31 @@
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const d = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'professional-directory.json'), 'utf8'));
+const l = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'professional-firm-links.json'), 'utf8'));
+const g = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'professional-growth-v0.1.147.json'), 'utf8'));
+assert.strictEqual(d.version, '0.1.147');
+assert.strictEqual(l.version, '0.1.147');
+assert.strictEqual(d.profiles.length, 815);
+assert.strictEqual(l.links.length, 676);
+assert.strictEqual(g.new_individual_profiles, 9);
+assert.strictEqual(g.new_organization_profiles, 3);
+assert.strictEqual(g.new_firm_links, 8);
+assert.strictEqual(g.final_profile_total, 815);
+assert.strictEqual(g.final_professional_firm_link_total, 676);
+for (const slug of g.new_profile_slugs) {
+  const p = d.profiles.find((row) => row.slug === slug);
+  assert(p, `missing ${slug}`);
+  assert.strictEqual(p.claim_status, 'unclaimed');
+  assert.strictEqual(p.automatic_publication, false);
+  assert.strictEqual(p.source_review_date, '2026-08-05');
+  assert.strictEqual(p.official_licensing_data_supported, false);
+  assert.match(p.verification_status, /not independently verified|not independently/);
+}
+const names = d.profiles.map((row) => row.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim());
+assert.strictEqual(new Set(names).size, names.length);
+const linkPairs = new Set(l.links.map((row) => `${row.professional_slug}|${row.firm_slug}`));
+assert.strictEqual(linkPairs.size, l.links.length);
+console.log('v0.1.147 professional growth passed: +9 individuals, +3 organizations, +8 links.');

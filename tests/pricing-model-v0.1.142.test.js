@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('assert'); const fs=require('fs'); const path=require('path');
+const pricing=require('../src/attorneyMembershipPricing');
+assert.strictEqual(pricing.USER_PLATFORM_PRICE_CENTS,0);
+assert.strictEqual(pricing.INDIVIDUAL_MONTHLY_CENTS,1500);
+assert.strictEqual(pricing.INDIVIDUAL_ANNUAL_CENTS,15000);
+assert.strictEqual(pricing.membershipQuote({seats:1,interval:'monthly'}).total_cents,1500);
+assert.strictEqual(pricing.membershipQuote({seats:1,interval:'annual'}).total_cents,15000);
+assert.strictEqual(pricing.membershipQuote({seats:3,interval:'monthly'}).discount_percent,10);
+assert.strictEqual(pricing.membershipQuote({seats:7,interval:'monthly'}).discount_percent,15);
+assert.strictEqual(pricing.membershipQuote({seats:12,interval:'monthly'}).discount_percent,20);
+assert.strictEqual(pricing.membershipQuote({seats:25,interval:'monthly'}).discount_percent,25);
+const closed=pricing.publicPricingModel({}); assert.strictEqual(closed.public_users.platform_price_cents,0); assert.strictEqual(closed.attorneys.checkout_enabled,false); assert.strictEqual(closed.taxpayer_case_checkout.enabled,false);
+const root=path.join(__dirname,'..'); const asset=JSON.parse(fs.readFileSync(path.join(root,'assets','professional-plan-readiness.json'),'utf8'));
+assert.strictEqual(asset.pricing_approved,true); assert.strictEqual(asset.checkout_enabled,false); assert.strictEqual(asset.approved_model.individual_attorney.monthly_cents,1500); assert.strictEqual(asset.approved_model.individual_attorney.annual_cents,15000);
+const page=fs.readFileSync(path.join(root,'public','pricing.html'),'utf8'); assert.match(page,/Free for public users/i); assert.match(page,/\$15\/month/); assert.match(page,/\$150\/year/); assert.doesNotMatch(page,/\$79\+|\$199\+|\$299\+|\$1,299/);
+const server=fs.readFileSync(path.join(root,'server.js'),'utf8'); assert.match(server,/Taxpayer case checkout is disabled under the current pricing model/); assert.match(server,/api\/platform\/membership-pricing/);
+console.log('v0.1.142 pricing model tests passed');

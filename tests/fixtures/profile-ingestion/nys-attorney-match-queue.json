@@ -1,0 +1,41 @@
+{
+  "schema": "jts.professionalEnrichmentQueue.v1",
+  "version": "fixture",
+  "candidates": [
+    {
+      "candidate_id": "fixture-current",
+      "name": "Alexandra Q. Current",
+      "city_or_region": "Buffalo",
+      "practice_evidence_url": "https://example.com/alexandra-current",
+      "practice_evidence_status": "individual-specific-first-party"
+    },
+    {
+      "candidate_id": "fixture-ambiguous",
+      "name": "Jordan Ambiguous",
+      "city_or_region": "Albany",
+      "practice_evidence_url": "https://example.com/jordan-ambiguous",
+      "practice_evidence_status": "individual-specific-first-party"
+    },
+    {
+      "candidate_id": "fixture-retired",
+      "name": "Retired R. Status",
+      "city_or_region": "Rochester",
+      "practice_evidence_url": "https://example.com/retired-status",
+      "practice_evidence_status": "individual-specific-first-party"
+    },
+    {
+      "candidate_id": "fixture-location",
+      "name": "Taylor M. Location",
+      "city_or_region": "New York City",
+      "practice_evidence_url": "https://example.com/taylor-location",
+      "practice_evidence_status": "individual-specific-first-party"
+    },
+    {
+      "candidate_id": "fixture-no-match",
+      "name": "Noah Exactmatch",
+      "city_or_region": "Syracuse",
+      "practice_evidence_url": "https://example.com/noah-exactmatch",
+      "practice_evidence_status": "individual-specific-first-party"
+    }
+  ]
+}

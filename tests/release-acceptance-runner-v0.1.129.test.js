@@ -1,0 +1,13 @@
+const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
+const {spawnSync}=require('child_process');
+const root=path.join(__dirname,'..');
+const script=path.join(root,'tools/run_release_acceptance.py');
+assert(fs.existsSync(script));
+const run=spawnSync('python3',[script,'--self-test'],{cwd:root,encoding:'utf8'});
+assert.strictEqual(run.status,0,run.stdout+run.stderr);
+const result=JSON.parse(run.stdout);
+assert.strictEqual(result.safe_zip_accepted,true);assert.strictEqual(result.unsafe_zip_rejected,true);assert.strictEqual(result.tree_digest_stable,true);assert.strictEqual(result.parallel_test_execution_supported,true);assert.strictEqual(result.zero_mutation_gate_supported,true);
+const source=fs.readFileSync(script,'utf8');assert.match(source,/release-contract validation failed/);assert.match(source,/dependency-blocked/);assert.match(source,/source-tree mutation/);assert.match(source,/ThreadPoolExecutor/);assert.match(source,/ZIP CRC failure/);
+console.log('v0.1.129 acceptance-runner gate passed: ZIP safety/CRC, manifest contract, parallel runnable tests, blocker preservation, static parsing, secret/residue scans, and zero-mutation support verified.');

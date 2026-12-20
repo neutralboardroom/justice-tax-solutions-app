@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('assert');const fs=require('fs');const path=require('path');const cp=require('child_process');const root=path.join(__dirname,'..');
+cp.execFileSync(process.execPath,[path.join(root,'tools/build_public_indexing_assets.js'),'--check'],{cwd:root,stdio:'pipe'});
+const sitemap=fs.readFileSync(path.join(root,'public/sitemap.xml'),'utf8');const robots=fs.readFileSync(path.join(root,'public/robots.txt'),'utf8');const manifest=JSON.parse(fs.readFileSync(path.join(root,'public/public-route-manifest.json'),'utf8'));const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+for(const url of ['https://justicetaxsolutions.com/es/','https://justicetaxsolutions.com/es/irs-account-transcript-organizer.html','https://justicetaxsolutions.com/es/v20-live-readiness.html'])assert(sitemap.includes(url));
+for(const url of ['/es/v22-control-plane.html','/es/v22-activation-readiness.html']){assert(!sitemap.includes(`https://justicetaxsolutions.com${url}`));assert(robots.includes(`Disallow: ${url}`));}
+assert(sitemap.includes('xmlns:xhtml='));assert(sitemap.includes('hreflang="en"'));assert(sitemap.includes('hreflang="es"'));assert(sitemap.includes('hreflang="x-default"'));
+assert.strictEqual(manifest.version,pkg.version);assert(manifest.routes.some(x=>x.route==='/es/'&&x.language==='es'));assert(manifest.routes.some(x=>x.route==='/es/irs-account-transcript-organizer.html'&&x.alternates.en));assert(manifest.excluded_routes.some(x=>x.file==='es/v22-control-plane.html'));
+for(const rel of ['public/irs-account-transcript-organizer.html','public/es/irs-account-transcript-organizer.html']){const html=fs.readFileSync(path.join(root,rel),'utf8');assert(html.includes('rel="canonical"'));assert(html.includes('hreflang="en"'));assert(html.includes('hreflang="es"'));assert(html.includes('hreflang="x-default"'));assert(html.includes('/tax-action-file-builder.html'));}
+console.log('Historical v0.1.144 recursive bilingual indexing behavior remains preserved in the current release.');

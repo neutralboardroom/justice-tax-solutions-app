@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('assert');const fs=require('fs');const path=require('path');
+const organizer=require('../public/irs-account-transcript-organizer');const action=require('../public/tax-action-file-builder');
+const plan=organizer.buildPlan({language:'en',goal:'prepare-return',tax_years:'2023 and 2024',route:'online',transcript_types:['wage-income'],notes:'Compare categories with source records'});
+assert(plan.ok);assert.strictEqual(action.identify(plan),'transcript-organizer');assert(action.SOURCE_KEYS.some(x=>x[1]===organizer.STORAGE_KEY));assert.strictEqual(action.MAX_FILES,13);
+const normalized=action.normalize(plan,'organizer.json');assert(normalized.ok);assert.strictEqual(normalized.packet.source_kind,'transcript-organizer');assert.strictEqual(normalized.packet.agency,'IRS');assert.deepStrictEqual(normalized.packet.tax_years,[2023,2024]);assert.strictEqual(normalized.packet.available_records.length,0);assert(normalized.packet.missing_records.every(x=>x.startsWith('User-entered record request plan:')));assert(normalized.packet.review_flags.some(x=>/not a verified IRS record/i.test(x)));assert(normalized.packet.review_flags.some(x=>/Do not infer filing status, balances, deadlines, or transcript availability/i.test(x)));
+const combined=action.combinePackets([{label:'organizer.json',value:plan}],{title:'Transcript request preparation'});assert(combined.ok);assert(combined.agencies.includes('IRS'));assert(combined.source_packets.some(x=>x.type==='transcript-organizer'));assert(!JSON.stringify(combined).match(/filing status:|balance due:|deadline:/i));
+assert.strictEqual(action.normalize({...plan,user_notes:['SSN 123-45-6789']},'unsafe.json').ok,false);
+const html=fs.readFileSync(path.join(__dirname,'../public/tax-action-file-builder.html'),'utf8');assert(html.includes('twelve Justice Tax Solutions tools'));assert(html.includes('Up to thirteen JSON packet files'));assert(html.includes('IRS Account &amp; Transcript Organizer'));
+const script=fs.readFileSync(path.join(__dirname,'../public/tax-action-file-builder.js'),'utf8');assert(!/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/.test(script));
+console.log('v0.1.144 transcript organizer import passed local-only, no-inference, sensitive-data, source-key, and action-file integration checks.');

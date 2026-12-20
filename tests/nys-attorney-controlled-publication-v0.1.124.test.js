@@ -1,0 +1,44 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..');
+const read=(p)=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const pkg=read('package.json'),directory=read('assets/professional-directory.json'),links=read('assets/professional-firm-links.json');
+const priority=read('assets/professional-growth-current-priority.json'),phase=read('assets/professional-growth-phase-two.json');
+const queue=read('assets/profile-ingestion/attorney-enrichment-queue-v0.1.124.json');
+const ledger=read('assets/profile-ingestion/nys-attorney-controlled-publication-ledger-v0.1.124.json');
+const sources=read('docs/v0.1.124-professional-source-records.json');
+assert.strictEqual(pkg.version,'0.1.142');
+for(const x of [directory,links,priority,phase]) assert.strictEqual(x.version,'0.1.142');
+for(const x of [queue,ledger,sources]) assert.strictEqual(x.version,'0.1.124');
+const people=directory.profiles.filter(x=>x.build_added_version==='0.1.124'&&x.profile_type==='individual');
+const firms=directory.profiles.filter(x=>x.build_added_version==='0.1.124'&&x.profile_type==='firm');
+const newLinks=links.links.filter(x=>x.build_added_version==='0.1.124');
+assert.strictEqual(people.length,15); assert.strictEqual(firms.length,2); assert.strictEqual(newLinks.length,15);
+assert.strictEqual(directory.profiles.filter(x=>x.profile_type==='individual').length,662);
+assert.strictEqual(directory.profiles.filter(x=>x.profile_type==='firm').length,114);
+assert.strictEqual(directory.profiles.length,776); assert.strictEqual(links.links.length,643);
+assert.strictEqual(new Set(directory.profiles.map(x=>x.slug)).size,directory.profiles.length);
+assert.strictEqual(new Set(links.links.map(x=>`${x.professional_slug}|${x.firm_slug}`)).size,links.links.length);
+for(const p of people){
+ assert.strictEqual(p.professional_category,'tax-attorney'); assert.strictEqual(p.claim_status,'unclaimed');
+ assert.strictEqual(p.official_licensing_data_supported,true); assert.strictEqual(p.official_registration_status,'Currently registered');
+ assert(/^\d{7}$/.test(p.official_registration_number)); assert.strictEqual(p.official_registration_source_url,'https://data.ny.gov/Transparency/NYS-Attorney-Registrations/eqw2-r5nb');
+ assert.strictEqual(p.official_registration_review_date,'2026-08-02'); assert.strictEqual(p.practice_evidence_status,'individual-specific-first-party');
+ assert.strictEqual(p.publication_status,'published-unclaimed-controlled-release'); assert.strictEqual(p.automatic_publication,false);
+ assert.strictEqual(p.source_review_date,'2026-08-02'); assert(/^https:\/\//.test(p.source_url)); assert(p.field_provenance.official_registration_status);
+ assert(!/available for inquiries|participating professional|endorsed by/i.test(p.summary));
+ assert(newLinks.some(x=>x.professional_slug===p.slug&&x.firm_slug===p.firm_slug));
+}
+for(const f of firms){ assert.strictEqual(f.practice_evidence_status,'firm-specific-first-party'); assert.strictEqual(f.claim_status,'unclaimed'); assert(/^https:\/\//.test(f.source_url)); }
+assert(directory.profiles.find(x=>x.slug==='hodgson-russ-tax-dispute-resolution').last_enriched_version==='0.1.124');
+assert(!directory.profiles.some(x=>['emily-a-ahlqvist','andrew-d-oppenheimer'].includes(x.slug)));
+assert.strictEqual(queue.decision_counts.ACCEPTED_PUBLIC_UNCLAIMED_PROFILE,15); assert.strictEqual(queue.decision_counts.HOLD_NONACCEPTED_OFFICIAL_STATUS,2);
+assert.strictEqual(ledger.counts.accepted_public_unclaimed_profiles,15); assert.strictEqual(ledger.counts.held_nonaccepted_official_status,2);
+assert.strictEqual(ledger.controls.automatic_publication,false); assert.strictEqual(ledger.controls.runtime_publication_path_activated,false);
+assert.strictEqual(sources.included_individuals,15); assert.strictEqual(sources.included_firms,2); assert.strictEqual(sources.relationships_added,15);
+assert.strictEqual(priority.actual_new_individual_profiles,12); assert.strictEqual(priority.new_firm_profiles,2); assert.strictEqual(priority.new_professional_firm_links,12);
+assert.strictEqual(priority.evidence_backfill.profiles_classified,20);
+assert.strictEqual(phase.individuals_added,195); assert.strictEqual(phase.firms_added,24); assert.strictEqual(phase.relationships_added,195);
+const app=fs.readFileSync(path.join(root,'public','app.js'),'utf8');
+for(const marker of ['New York public registration source reviewed','not a good-standing, discipline, specialty, availability, endorsement, or outcome determination','official_registration_source_url']) assert(app.includes(marker));
+console.log('v0.1.124 controlled NYS attorney publication passed: 15 unclaimed attorneys, 2 firms, 15 links, exact registration evidence, held-status preservation, and no runtime automatic publication.');

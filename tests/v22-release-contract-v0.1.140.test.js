@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('assert');
+const cp = require('child_process');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const result = cp.spawnSync('python', ['tools/validate_v22_release_contract.py', '--root', '.'], { cwd: root, encoding: 'utf8' });
+assert.strictEqual(result.status, 0, result.stdout + result.stderr);
+const output = JSON.parse(result.stdout);
+assert.strictEqual(output.ok, true);
+assert.strictEqual(output.version, '0.1.142');
+console.log('V22 release contract passed: exact authority, fail-closed authorization, ten-gate control plane, privacy, recovery, supply-chain, and bilingual source evidence verified.');

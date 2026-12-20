@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');
+for(const rel of ['public/v22-activation-readiness.html','public/es/v22-activation-readiness.html','public/v22-activation-readiness.js'])assert(fs.existsSync(path.join(root,rel)),rel);
+const en=fs.readFileSync(path.join(root,'public/v22-activation-readiness.html'),'utf8');
+const es=fs.readFileSync(path.join(root,'public/es/v22-activation-readiness.html'),'utf8');
+const js=fs.readFileSync(path.join(root,'public/v22-activation-readiness.js'),'utf8');
+assert(en.includes('does not collect tax information'));assert(en.includes('/v22-control-plane.html'));assert(es.includes('no recopila información tributaria'));assert(es.includes('/es/v22-control-plane.html'));
+assert(js.includes('/api/v22/activation-readiness'));assert(js.includes('Do not enter private tax information here'));assert(js.includes('No escriba aquí información tributaria privada'));
+const server=fs.readFileSync(path.join(root,'server.js'),'utf8');assert(server.includes("require('./src/v22ActivationReadiness')"));assert(server.includes("/api/v22/activation-readiness"));assert(server.includes("/api/v22/owner-activation-readiness"));
+console.log('v0.1.141 public activation checklist passed: English/Spanish pages, no-data warning, public and protected owner APIs, and truthful status linkage are present.');

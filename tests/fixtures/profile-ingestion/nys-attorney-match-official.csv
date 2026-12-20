@@ -1,0 +1,7 @@
+registration_number,first_name,middle_name,last_name,suffix,company_name,street_1,street_2,city,state,zip,county,phone_number,registration_status,year_admitted,law_school,judicial_department
+1000001,Alexandra,Quinn,Current,,Example Tax Law PLLC,100 Main Street,,Buffalo,NY,14202,Erie,7165550101,Currently registered,2011,Example Law School,4
+1000002,Jordan,Lee,Ambiguous,,Example One LLP,1 State Street,,Albany,NY,12207,Albany,5185550102,Currently registered,2010,Example Law School,3
+1000003,Jordan,Lynn,Ambiguous,,Example Two LLP,2 State Street,,Albany,NY,12207,Albany,5185550103,Currently registered,2012,Example Law School,3
+1000004,Retired,Rae,Status,,Example Retired Firm,3 State Street,,Rochester,NY,14604,Monroe,5855550104,Retired,1981,Example Law School,4
+1000005,Taylor,Morgan,Location,,Example Buffalo LLP,4 Main Street,,Buffalo,NY,14202,Erie,7165550105,Currently registered,2015,Example Law School,4
+1000006,Taylor,Morgan,Location,,Example New York LLP,5 Broadway,,New York,NY,10004,New York,2125550106,Currently registered,2015,Example Law School,1

@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..'),tool=require('../public/tax-case-readiness-snapshot.js');
+const recordsTool=require('../public/tax-records-readiness-planner.js'),noticeTool=require('../public/tax-notice-response-planner.js');
+assert.strictEqual(tool.adapterDefinitions.length,22);assert.strictEqual(tool.MAX_IMPORTED_SOURCES,22);
+const records=recordsTool.buildPacket({path:'Personal return preparation',tax_years:'2025',available_records:'W-2',missing_records:'1099',questions:'Which record controls?',language:'en'});assert(records.ok);assert.strictEqual(records.packet_schema,'jts.taxRecordsReadiness.v1');
+let r=tool.adaptLocalPacket(records,'records.json');assert(r.ok);assert.strictEqual(r.adapter.id,'tax-records-readiness-schema-v1');assert(r.prefill.records_available.includes('W-2'));assert(r.prefill.records_missing.includes('1099'));
+const legacyRecords={...records};delete legacyRecords.packet_schema;r=tool.adaptLocalPacket(legacyRecords,'legacy-records.json');assert(r.ok);assert.strictEqual(r.adapter.id,'tax-records-readiness-v1');
+const notice=noticeTool.buildPlan({agency:'IRS',issue:'Balance due or payment issue',tax_period:'2025',response_date:'2026-08-20',documents:'Return copy',questions:'What must be verified?'},new Date('2026-08-03T12:00:00Z'));assert(notice.ok);assert.strictEqual(notice.packet_schema,'jts.taxNoticeResponsePlanner.v1');
+r=tool.adaptLocalPacket(notice,'notice.json');assert(r.ok);assert.strictEqual(r.adapter.id,'tax-notice-response-schema-v1');assert(r.prefill.tax_years.includes('2025'));assert(r.prefill.agencies.includes('IRS'));assert(!JSON.stringify(r.prefill).includes('Not entered'));
+const legacyNotice={...notice};delete legacyNotice.packet_schema;r=tool.adaptLocalPacket(legacyNotice,'legacy-notice.json');assert(r.ok);assert.strictEqual(r.adapter.id,'tax-notice-response-v1');
+assert.strictEqual(tool.adaptLocalPacket({...records,input:{...records.input,notes:'SSN: 123-45-6789'}},'bad.json').ok,false);
+const registry=JSON.parse(fs.readFileSync(path.join(root,'assets','tax-case-readiness-snapshot-sources.json'),'utf8'));assert.strictEqual(registry.version,'0.1.142');assert.strictEqual(registry.supported_local_packet_adapters.length,22);assert.strictEqual(registry.adapter_controls.supported_adapter_count,22);assert.strictEqual(registry.adapter_controls.maximum_source_packets,22);for(const schema of ['jts.taxRecordsReadiness.v1','jts.taxNoticeResponsePlanner.v1','jts.taxRecordsReadiness.v1-shape','jts.taxNoticeResponsePlanner.v1-shape'])assert(registry.supported_local_packet_adapters.includes(schema));
+const html=fs.readFileSync(path.join(root,'public','tax-case-readiness-snapshot.html'),'utf8');assert(html.includes('22 device-local Justice Tax Solutions JSON formats'));
+console.log('v0.1.136 readiness-adapter gate passed: exact records-readiness and notice-response schemas are attributed separately while legacy shape fallback and device-only prefill boundaries remain intact.');

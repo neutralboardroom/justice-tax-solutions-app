@@ -1,0 +1,6 @@
+'use strict'; const assert=require('assert'); const fs=require('fs'); const path=require('path');
+const root=path.join(__dirname,'..'), pub=path.join(root,'public'); const css=fs.readFileSync(path.join(pub,'styles.css'),'utf8');
+for(const f of ['logo.svg','brand-mark.svg','favicon.svg','favicon-32.png','apple-touch-icon.png','icon-512.png','email-logo.png','marketing-logo.png','site.webmanifest']) assert(fs.existsSync(path.join(pub,f)),`missing brand asset ${f}`);
+assert.match(css,/background: var\(--paper\)/); assert.doesNotMatch(css,/radial-gradient\(circle at top left/); assert.doesNotMatch(css,/backdrop-filter:\s*blur/); assert.match(css,/:focus-visible/); assert.match(css,/prefers-reduced-motion/);
+const pages=fs.readdirSync(pub).filter(f=>f.endsWith('.html')); for(const f of pages){const h=fs.readFileSync(path.join(pub,f),'utf8'); assert.match(h,/favicon\.svg/,`${f} missing svg favicon`); assert.match(h,/favicon-32\.png/,`${f} missing png favicon`); assert.match(h,/apple-touch-icon\.png/,`${f} missing apple icon`); assert.match(h,/site\.webmanifest/,`${f} missing manifest`);}
+console.log(`Classic visual and approved brand-asset gate passed across ${pages.length} HTML pages.`);

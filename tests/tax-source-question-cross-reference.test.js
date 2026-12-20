@@ -1,0 +1,8 @@
+'use strict';
+const assert=require('assert');const fs=require('fs');const path=require('path');const tool=require('../public/tax-source-question-cross-reference.js');
+const p=tool.buildPacket({language:'en',topic:'Payment support',tax_years:'2025',entry_question_1:'Which record supports the payment date?',entry_issue_1:'Estimated payment',entry_sources_1:'Payment receipt; Account transcript',entry_relation_1:'conflicts',entry_status_1:'review',entry_verification_1:'Confirm posting date',entry_next_1:'Compare the receipt with the transcript'});
+assert.strictEqual(p.ok,true);assert.strictEqual(p.packet_schema,'jts.taxSourceQuestionCrossReference.v1');assert.strictEqual(p.cross_reference_entry_details.length,1);assert(p.source_conflicts.length===1);assert(p.questions_to_verify.includes('Which record supports the payment date?'));assert(p.follow_up_actions.includes('Compare the receipt with the transcript'));assert(tool.packetText(p).includes('Tax Source & Question Cross-Reference'));
+const es=tool.buildPacket({language:'es',entry_question_1:'¿Qué fuente apoya la fecha?',entry_sources_1:'Recibo',entry_relation_1:'supports'});assert.strictEqual(es.ok,true);assert(tool.packetText(es).includes('Referencia cruzada'));
+assert.strictEqual(tool.buildPacket({entry_question_1:'SSN: 123-45-6789'}).ok,false);assert.strictEqual(tool.buildPacket({entry_question_1:''}).ok,false);
+const html=fs.readFileSync(path.join(__dirname,'../public/tax-source-question-cross-reference.html'),'utf8');for(const s of ['data-public-page="true"','/app.js','/tax-source-question-cross-reference.js','does not decide which source controls','Save on this device'])assert(html.includes(s),`missing ${s}`);
+console.log('Tax Source & Question Cross-Reference tests passed.');

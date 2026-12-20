@@ -57,7 +57,7 @@ const kits=[
 ];
 function recent(data,now=Date.now()){
  const seen=new Set();
- return (Array.isArray(data)?data:[]).filter(r=>{
+ return (Array.isArray(data)?data:[]).filter(r=>r&&Number.isSafeInteger(r.time)).sort((a,b)=>b.time-a.time).filter(r=>{
   if(!r||!TOOLS.some(t=>t.id===r.id)||seen.has(r.id)||!Number.isSafeInteger(r.time)||r.time>now||now-r.time>=604800000)return false;
   seen.add(r.id);return true;
  }).slice(0,5).map(({id,time})=>({id,time}));

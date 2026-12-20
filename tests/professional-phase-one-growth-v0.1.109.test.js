@@ -1,0 +1,9 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');
+const directory=JSON.parse(fs.readFileSync(path.join(root,'assets','professional-directory.json'),'utf8'));const links=JSON.parse(fs.readFileSync(path.join(root,'assets','professional-firm-links.json'),'utf8'));const sources=JSON.parse(fs.readFileSync(path.join(root,'docs','v0.1.109-professional-source-records.json'),'utf8'));
+assert.strictEqual(directory.version,require(path.join(root,'package.json')).version);assert.strictEqual(links.version,require(path.join(root,'package.json')).version);
+const added=directory.profiles.filter(p=>p.build_added_version==='0.1.109'),individuals=added.filter(p=>p.profile_type==='individual'),firms=added.filter(p=>p.profile_type==='firm'),newLinks=links.links.filter(x=>x.build_added_version==='0.1.109');assert.strictEqual(individuals.length,31);assert.strictEqual(firms.length,3);assert.strictEqual(newLinks.length,31);
+for(const p of added){assert.strictEqual(p.primary_region_key,'manhattan');for(const k of ['name','business_address','public_contact_method','practice_evidence_url','source_url','source_review_date','claim_path','correction_path','dispute_path','removal_path','field_provenance'])assert(p[k],`${p.slug} missing ${k}`);assert(/^https:\/\//.test(p.public_contact_method));assert(/^https:\/\//.test(p.practice_evidence_url));assert.strictEqual(p.claim_status,'unclaimed');assert.strictEqual(p.verification_status,'not independently verified');}
+for(const p of individuals){assert(p.firm_slug);assert(newLinks.some(x=>x.professional_slug===p.slug&&x.firm_slug===p.firm_slug),`${p.slug} missing link`);}
+assert.strictEqual(sources.version,'0.1.109');assert.strictEqual(sources.profiles.length,31);assert.strictEqual(sources.firms.length,3);
+console.log('v0.1.109 historical Phase One profile gate passed: 31 Manhattan professionals, 3 firms, 31 links.');

@@ -1,0 +1,21 @@
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const tool = require('../tools/profile_semantic_dedupe.js');
+const root = path.join(__dirname, '..');
+const directory = JSON.parse(fs.readFileSync(path.join(root, 'assets/professional-directory.json'), 'utf8'));
+
+assert.strictEqual(tool.normalizedName('Nicholas Montorio, J.D., LL.M.'), 'nicholas montorio');
+assert.strictEqual(tool.semanticNameKey('Mark B. Feldstein, CPA'), 'mark feldstein');
+const candidates = JSON.parse(fs.readFileSync(path.join(root, 'assets/profile-ingestion/profile-candidate-batch-v0.1.145.json'), 'utf8')).candidates;
+const result = tool.evaluateCandidates(directory, candidates);
+assert.strictEqual(result.counts.candidates, 9);
+assert.strictEqual(result.counts.accepted, 0, 'against the final directory, all published candidates must now match');
+assert.strictEqual(result.counts.rejected_duplicates, 9);
+assert(result.rejected.some((x) => x.candidate_slug === 'nicholas-montorio-duplicate-candidate' && x.matched_slug === 'nicholas-montorio'));
+const receipt = JSON.parse(fs.readFileSync(path.join(root, 'assets/profile-ingestion/profile-semantic-dedupe-receipt-v0.1.145.json'), 'utf8'));
+assert.strictEqual(receipt.counts.prepublication_candidates, 9);
+assert.strictEqual(receipt.counts.accepted_unique, 8);
+assert.strictEqual(receipt.counts.rejected_duplicates, 1);
+console.log('v0.1.145 semantic profile dedupe passed.');

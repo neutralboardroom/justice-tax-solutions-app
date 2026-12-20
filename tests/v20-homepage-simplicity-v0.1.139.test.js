@@ -1,0 +1,6 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');
+for(const rel of ['public/index.html','public/es/index.html']){const h=fs.readFileSync(path.join(root,rel),'utf8');const m=h.match(/<h1>(.*?)<\/h1>/s);assert(m);const words=m[1].replace(/<[^>]+>/g,' ').trim().split(/\s+/);assert(words.length<=14,rel+' H1 must be 14 words or fewer');const hero=h.split('</section>')[0];assert.strictEqual((hero.match(/v20-hero-primary/g)||[]).length,1,rel+' must have one primary CTA');assert.strictEqual((hero.match(/class="path-card"/g)||[]).length,3,rel+' must have three starting categories');assert(hero.includes('homepage-language-link'));assert(hero.includes('v20-attorney-path'));}
+const en=fs.readFileSync(path.join(root,'public/index.html'),'utf8');assert(!en.split('</section>')[0].includes('customer-flow-strip'));assert(!en.split('</section>')[0].includes('priority-actions'));
+const receipt=require('../docs/v0.1.139-homepage-simplicity-acceptance.json');assert.strictEqual(receipt.accepted,true);assert.strictEqual(receipt.english,true);assert.strictEqual(receipt.spanish,true);
+console.log('V20 homepage simplicity gate passed in English and Spanish with one primary action, three categories, and progressive disclosure.');

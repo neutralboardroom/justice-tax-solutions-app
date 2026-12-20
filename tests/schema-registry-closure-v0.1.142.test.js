@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+const root=path.join(__dirname,'..');
+let r=cp.spawnSync('python3',[path.join(root,'tools/validate_schema_registry_closure.py'),'--root',root],{encoding:'utf8'});
+assert.strictEqual(r.status,0,r.stdout+r.stderr);
+let out=JSON.parse(r.stdout);assert.strictEqual(out.adapter_count,22);
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'jts-schema-'));fs.cpSync(root,tmp,{recursive:true});
+fs.appendFileSync(path.join(tmp,'public/tax-case-readiness-snapshot.js'),'\n// deliberate drift\n');
+r=cp.spawnSync('python3',[path.join(tmp,'tools/validate_schema_registry_closure.py'),'--root',tmp],{encoding:'utf8'});
+assert.notStrictEqual(r.status,0);assert(JSON.parse(r.stdout).issues.some(x=>x.includes('schema registry closure mismatch')));
+fs.rmSync(tmp,{recursive:true,force:true});
+console.log('v0.1.142 schema-registry closure gate passed: 22 adapters are cryptographically bound to producers, registry, and current tests; deliberate producer drift fails closed.');

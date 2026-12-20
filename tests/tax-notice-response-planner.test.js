@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('assert'); const fs=require('fs'); const path=require('path');
+const root=path.join(__dirname,'..'); const planner=require('../public/tax-notice-response-planner');
+const base={language:'en',agency:'IRS',notice_number:'CP2000',tax_period:'2024',response_date:'2026-08-01',issue:'Proposed tax change or mismatch',amount:'about $2,400',requested_action:'Send records or explain a difference',response_method:'Document Upload Tool',documents:'W-2, 1099, prior return',questions:'Which income item differs?; What proof is needed?'};
+let p=planner.buildPlan(base,new Date('2026-07-22T12:00:00Z')); assert(p.ok); assert.strictEqual(p.date_assessment.key,'soon'); assert(p.checklist.length>=6); assert(p.response_outline.every(x=>!/[0-9]{3}-[0-9]{2}-[0-9]{4}/.test(x))); assert.match(planner.textPacket(p),/preparation packet/i);
+let missing=planner.buildPlan({...base,response_date:''},new Date('2026-07-22T12:00:00Z')); assert.strictEqual(missing.date_assessment.key,'unknown'); assert(missing.limitations.some(x=>/date entered/i.test(x)));
+let past=planner.buildPlan({...base,response_date:'2026-07-20'},new Date('2026-07-22T12:00:00Z')); assert.strictEqual(past.date_assessment.key,'past');
+let blocked=planner.buildPlan({...base,questions:'My SSN is 123-45-6789'}); assert.strictEqual(blocked.ok,false); assert.match(blocked.error,/Sensitive/i);
+let es=planner.buildPlan({...base,language:'es'}); assert.match(planner.textPacket(es),/Paquete de preparación/);
+const html=fs.readFileSync(path.join(root,'public','tax-notice-response-planner.html'),'utf8'); assert.match(html,/data-public-page="true"/); assert.match(html,/Do not enter a Social Security number/); assert.match(html,/Document Upload Tool/); assert.doesNotMatch(html,/upload your notice[^,]/i);
+const sources=JSON.parse(fs.readFileSync(path.join(root,'assets','tax-notice-response-planner-sources.json'),'utf8')); assert.strictEqual(sources.version,'0.1.102'); assert(sources.sources.length>=5); assert(sources.sources.every(s=>/^https:\/\//.test(s.url)));
+console.log('Tax Notice Response Planner passed normal, missing-date, urgent-date, sensitive-data, bilingual, download-text, and official-source checks.');

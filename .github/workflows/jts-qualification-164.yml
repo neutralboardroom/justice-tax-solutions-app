@@ -7,21 +7,23 @@ permissions:
 jobs:
   baseline:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Inventory tracked paths and Git object IDs
-        run: |
-          python3 - <<'PY'
-          import base64, subprocess, zlib, hashlib
-          data=subprocess.check_output(['git','ls-files','-sz'])
-          print('INVSHA',hashlib.sha256(data).hexdigest())
-          s=base64.b64encode(zlib.compress(data,9)).decode()
-          for i in range(0,len(s),3000): print('INVCHUNK',i,s[i:i+3000])
-          PY
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
       - run: npm run check
-      - run: npm audit --audit-level=high
+      - if: always()
+        run: node --test tests/*v0.1.164.test.js
+      - if: always()
+        run: npm run audit:site
+      - if: always()
+        run: npm audit --audit-level=high
+      - if: always()
+        run: |
+          python -m pip install playwright==1.55.0
+          CHROME_BIN="$(which google-chrome)" npm run test:browser
+      - if: always()
+        run: git diff --exit-code --stat

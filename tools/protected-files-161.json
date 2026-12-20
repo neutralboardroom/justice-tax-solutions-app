@@ -1,0 +1,1122 @@
+[
+  {
+    "path": "assets/official-forms/intake-reports/credits-dependents-v0.1.75.json",
+    "size": 3992,
+    "sha256": "c98bf016bd74ca33c11f7ad0970e6f675fae08484637a957f30345bbaa33ef53"
+  },
+  {
+    "path": "assets/official-forms/intake-reports/user-supplied-archives-v0.1.72.json",
+    "size": 1468,
+    "sha256": "28d6b2af003ff4cd7ecd093b3cb30b29adc5ed97b216094e3f6dd3279c231265"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040 U.S. Individual Income Tax Return.pdf",
+    "size": 220237,
+    "sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040s U.S. Income Tax Return for Seniors.pdf",
+    "size": 233429,
+    "sha256": "162a646c25af23338d103193f1a82a058ae61f9086b41d445edfb8672d5d0072"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040s1 Schedule 1 Additional Income and Adjustments to Income.pdf",
+    "size": 99940,
+    "sha256": "8dafec719f6a4716c259a2bdaca546d9bb9e262d1eabef885fe116a7327458fa"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040s2 Schedule 2 Additional Taxes.pdf",
+    "size": 96526,
+    "sha256": "64d867b683334cfc533993e37ccb0d143449ec29428a78206be2e4de333941e8"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040s3 Schedule 3 Additional Credits and Payments.pdf",
+    "size": 69852,
+    "sha256": "008cfd3fe3ebd0860452069b90fd0a3d53dda6dd8a5d870278370aa899a63f82"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040s8 Credits for Qualifying Children and Other Dependents.pdf",
+    "size": 100829,
+    "sha256": "6936462d67e2309d14a795aa0b88ef613cc6d79617431cfda3a2edf44aea52db"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040sa Schedule A Itemized Deductions.pdf",
+    "size": 79008,
+    "sha256": "c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040sb Schedule B Interest and Ordinary Dividends.pdf",
+    "size": 76411,
+    "sha256": "dd1ec3719954532bd219343d81385a2ada3c8e9573fc755a3893f1fbbecc63e2"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040sc Schedule C Profit or Loss From Business.pdf",
+    "size": 122589,
+    "sha256": "ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040sd Schedule D Capital Gains and Losses.pdf",
+    "size": 97968,
+    "sha256": "90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040se Schedule E Supplemental Income and Loss.pdf",
+    "size": 148367,
+    "sha256": "c5e2c8fa0ec5ee9153a0167734df634afe0ea8bb8483040766e5f4b1b12780f3"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040sei Earned Income Credit.pdf",
+    "size": 112439,
+    "sha256": "b6dab52511ece16e710899542d952db578bf6c872d2580ee6760fb88ed77c4ba"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040sse Self-Employment Tax.pdf",
+    "size": 80290,
+    "sha256": "05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1040x Amended U.S. Individual Income Tax Return.pdf",
+    "size": 164571,
+    "sha256": "e4d8d7df37209218d0d63d06e988004306365354873481726e93916accf3013e"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f1098t.pdf",
+    "size": 511215,
+    "sha256": "f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f2441 Child and Dependent Care Expenses.pdf",
+    "size": 121040,
+    "sha256": "6c3c2d19163fa4c4de829abf9a89b43f08b4f4f3cb169740fc7da43e914269ce"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f8332 Release-Revocation of Release of Claim to Exemption for Child by Custodial Parent.pdf",
+    "size": 74144,
+    "sha256": "527e99ce5812bfcb61cde80dcac3858f7dde5cfcbd74f894f6deb1a7472089f7"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f8862 Information To Claim Certain Credits After Disallowance.pdf",
+    "size": 153254,
+    "sha256": "fd783d1f46f1f286cd1d7a2cca8812fc2ec05760478359873e22ba9d05d5f3b5"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f8863 Education Credits.pdf",
+    "size": 111888,
+    "sha256": "a251a1cfbd613d5dd81646b276b1cc3562d7efb8bed969491eada7c8eb0d8e00"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f8867 Paid Preparer#U2019s Due Diligence Checklist.pdf",
+    "size": 134641,
+    "sha256": "626b6c8da0305aebf218f2ec3ea5b99072fab19dff8d361d73bcf84508321fa3"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/f8880 Credit for Qualified Retirement Savings Contributions.pdf",
+    "size": 91662,
+    "sha256": "ba2b28770bc82d318ab0b884e56a572771030ce1a3ec80d85bafd2eea3a2778e"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/field-inventory.json",
+    "size": 479517,
+    "sha256": "31368becce0a8132f0bf80521a3dd289567763abf8ac5f92109a48c1956866ce"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-S1-en-sample.pdf",
+    "size": 234688,
+    "sha256": "64d1bde3ed468270054d541507adbd8d7f97eb21b4ef977d5f06760374f19072"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-S2-en-sample.pdf",
+    "size": 208901,
+    "sha256": "677a43065d06ac54bc5e4bc1810ff992a25d2605f15928cff9ff9eb8ab06779a"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-S3-en-sample.pdf",
+    "size": 143220,
+    "sha256": "5ea90f126070dc258fe33c2393e1da580260c158abfaf554f8e49b2ee5e2fc38"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-S8-en-sample.pdf",
+    "size": 188539,
+    "sha256": "bad56a9cecb9de0392d17d8d364acf847ca4212e8849018e3b15d54f1b549f1b"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-SA-en-sample.pdf",
+    "size": 147164,
+    "sha256": "f1fc01ed6837b9d3dff265827d6d7f16cbb80d17b57c70cb3f9027a0afb893ac"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-SB-en-sample.pdf",
+    "size": 169460,
+    "sha256": "aa59aa71942b0b7781f5710e0cf72a5de26a4a9af3e64bd2a57e7819535d86ff"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-SC-en-sample.pdf",
+    "size": 285682,
+    "sha256": "edc3daf16009dfc621ae4bc51c11e144f23a824e862232a3696c951a58c761b3"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-SD-en-sample.pdf",
+    "size": 200923,
+    "sha256": "ab29ed8372adb4bcc490580388c2f163e6b6a4706332a6b5626ae29ce159ead0"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-SE-en-sample.pdf",
+    "size": 472713,
+    "sha256": "ce9f9bf36566202e51da9867145f3da2986b8c22090c93d00468a4252902a686"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-SR-en-sample.pdf",
+    "size": 554445,
+    "sha256": "41bb21226d1fe859fcef61a0d1cc2fca7b090b7b3c9cd422077af9776af8af60"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-SSE-en-sample.pdf",
+    "size": 142595,
+    "sha256": "644453284c454239a34052d391dfc643b5b3bd649a72b61016e6217f44d6ee9e"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-X-en-sample.pdf",
+    "size": 434115,
+    "sha256": "dcf28c15790dce90201c4918896c4d12ce9c89352d95e1b5b92afd72ea16faa1"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-en-sample.pdf",
+    "size": 513184,
+    "sha256": "c603fa583d748b00ea8458781ba75eb7367e6d2e404f637749b467a99d485688"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1040-simple-w2-controlled-sample.pdf",
+    "size": 581992,
+    "sha256": "d28765046fbfdf5d2adb4acdc46cecaa6303fd20c74885a7a813bfa6dcf05b1b"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/1098-T-en-sample.pdf",
+    "size": 606911,
+    "sha256": "09550673ccb1a672ba15616a47386b169e9a532f240e72f94254ac445025c7bc"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/2441-en-sample.pdf",
+    "size": 278789,
+    "sha256": "d38d6f353dea3955632c0c02a37132b2c4d82d4cb3d2189344e6363120829dff"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/8332-en-sample.pdf",
+    "size": 111612,
+    "sha256": "505b17f4f3db015ea08abe1ecfa290209499e477aa62262b3fba584e59495c7c"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/8862-en-sample.pdf",
+    "size": 288250,
+    "sha256": "e89f986fc01095052f8ca3e6f9469da42a46254a91797919882ad3cd5fba5b5a"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/8863-en-sample.pdf",
+    "size": 229913,
+    "sha256": "6d5864e24d0c18e118111659e9f86fc1258618108538f0094b0aa2c1ff60e1d0"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/8867-en-sample.pdf",
+    "size": 224235,
+    "sha256": "966311dfabb549031717aa84890477385e9a4c32632e864a315b715a5db4181c"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/8880-en-sample.pdf",
+    "size": 190916,
+    "sha256": "00481c152f4e27f0309c12b26a79afa277f62dd4f16e2f5dedc2b5695db6f7be"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/SCHEDULE-EIC-en-sample.pdf",
+    "size": 192586,
+    "sha256": "2e89888724c3479ef9b5d03e17e4bc1038d2e3597494db6ea65fbf1e573d294d"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/form-8880-2025-controlled-sample.pdf",
+    "size": 188153,
+    "sha256": "7e19b15a8dd38cab759edcf3682c07dbb0785f94d3927768dbb8e5e748dc7bad"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/schedule-8812-2025-controlled-sample.pdf",
+    "size": 193540,
+    "sha256": "0ebdf034c62b456e60536c8ee93d6d9b86e5337d40364c06f2fcc1faa45bbcc6"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/generated-samples/schedule-eic-2025-controlled-sample.pdf",
+    "size": 205892,
+    "sha256": "7e4ea2d9e5f3b5abdbd56ff8d2685b5ce80b77fb52dfa50729918479efa5d2dc"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040gi and i1040-SR for U.S. Income Tax Return.pdf",
+    "size": 4434643,
+    "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040s8 Instructions Credits for Qualifying Children and Other Dependents.pdf",
+    "size": 232376,
+    "sha256": "bb9788cdf068f9d3a666b2fc351b6bd963e1e848f295d0d01df63848628e1794"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040sb Schedule B Instructions Interest and Ordinary Dividends.pdf",
+    "size": 153064,
+    "sha256": "b92f31ece57a82ea576ac96507fe5df637dbda7489a80eb28aaab88e7c87b287"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040sc Schedule C Instructions Profit or Loss From Business.pdf",
+    "size": 357575,
+    "sha256": "b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040sca Schedule A Instructions Itemized Deductions.pdf",
+    "size": 594250,
+    "sha256": "b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040sd Schedule D Instructions Capital Gains and Losses.pdf",
+    "size": 298718,
+    "sha256": "650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040se Schedule E Instructions Supplemental Income and Loss.pdf",
+    "size": 235480,
+    "sha256": "ad71de356a6250383ab08097582e982c3c3964792be2d4f5e4bd851816867975"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040sse Schedule SE Instructions Self-Employment Tax.pdf",
+    "size": 176326,
+    "sha256": "ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i1040x Amended U.S. Individual Income Tax Return Instructions.pdf",
+    "size": 276775,
+    "sha256": "eed8685fbdbfe362d2a25f3b1992aea1cef0aa12141c1caf1c0e47997e3474a6"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i2441 Instructions Child and Dependent Care Expenses.pdf",
+    "size": 200749,
+    "sha256": "86f0669e78b1dc00bfb99e956673d4fccee9e40d6c44d53623dd08e62567fd39"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i8862 Instructions Information To Claim Certain Credits After Disallowance.pdf",
+    "size": 155575,
+    "sha256": "2ef7f8c9bc5361398306d6707da67f70c25450261af2439286b24553fa275cde"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i8863 Instructions Education Credits.pdf",
+    "size": 187153,
+    "sha256": "195cfd5e93892f0db4162c5b8882236c4d27b26e2934ed99493743ceccf9ea29"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/i8867 Instructions Paid Preparer#U2019s Due Diligence Checklist.pdf",
+    "size": 168951,
+    "sha256": "c37c22953050c106d7f5233f6e521fbca38949209f2c6657e4f133532e2ab623"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/manifest.json",
+    "size": 40239,
+    "sha256": "03db4804e3939425a3ddb3328fbbde876af7521d1e3ea76e45229596369aa91d"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/qa/1040-simple-w2-controlled-pilot.json",
+    "size": 6390,
+    "sha256": "cf48a955efdec835b89a82659397ce10c8dd27025897f13856d22b296dcd644d"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/qa/credits-dependents-controlled-pilot.json",
+    "size": 1146,
+    "sha256": "0b87a2f70752322bf03ddf38992015936c533dca04f3b6787aca50fd16771e43"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/qa/sample-visual-qa.json",
+    "size": 14612,
+    "sha256": "674ca2c5eefdcf1261d1e589bf0784db5113b6079f38d02634e5554cd0c2a7e7"
+  },
+  {
+    "path": "assets/official-forms/irs-individual-income-tax/semantic-mapping.json",
+    "size": 816054,
+    "sha256": "f8855f076e3fc04f2b1dee6c30743da4e6fce623cedb679914c52e38733af819"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f12153 Request for a Collection Due Process or Equivalent Hearing.pdf",
+    "size": 2216204,
+    "sha256": "1d50cb9fd716fc90c2c5bbdc31c64ea81499a669ec6ef72aaf17b010167c9a1c"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f12153sp Request for a Collection Due Process or Equivalent Hearing Spanish.pdf",
+    "size": 2269479,
+    "sha256": "cd78da54391f557df85ca05b711b9a33f4f1f80e3dd8598654fb711cc5030762"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f13711 Request for Appeal of Offer in Compromise.pdf",
+    "size": 47760,
+    "sha256": "a7daf8edc7361d1ed6a1c3b9d0200a7503b441dbcd340b78a2178b1e5b5862c2"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f13844 Application For Reduced User Fee for Installment Agreements.pdf",
+    "size": 47682,
+    "sha256": "075091c8d889341fe20230a2349791f25b05b94941a6640ad3f6f156e33467f8"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f13844sp Solicitud para la Reducci#U00f3n del Cargo Administrativo para el Plan de Pagos a Plazos Spanish.pdf",
+    "size": 1445749,
+    "sha256": "bad93d8b31add1b42562da78038428f543eae5a640f87069827f2dde23c933af"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f2848 Power of Attorney and Declaraton of Representative.pdf",
+    "size": 142587,
+    "sha256": "14377021f95856c453d903aae6a178d8371b3a96e65c28418862394d9f8c2d8e"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f2848sp Poder Legal y Declaraci#U00f3n del Representante.pdf",
+    "size": 108267,
+    "sha256": "31fc0fe075e97fe08563b2c775c15b804207531e2a656fd25b9fc0c089702b76"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f433a Collection Information Statement for Wage Earners and Self-Employed Individuals.pdf",
+    "size": 417507,
+    "sha256": "8efd2f9c29ad089b2a355af3cac408b7715e5918e5c114bda3547a9677b39393"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f433aoi Collection Information Statement for Wage Earners and Self-Employed Individuals.pdf",
+    "size": 348405,
+    "sha256": "f7766af7f1e5034c13ad2d89febac43f9d84106f70e050b05db0b21b4a7cbb74"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f433aois Informaci#U00f3n de Cobro para los Asalariados y Trabajadores por Cuenta Propia.pdf",
+    "size": 958393,
+    "sha256": "d1008c44182d30d0bf541806a4498c7d92ab9e7d646a66f15ba8c41a0c19fe8b"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f433f Collection Information Statement.pdf",
+    "size": 153421,
+    "sha256": "93b5a738c4f5c58a0bf190a75ae0e76a27711b0f288781a60fe65abcaf26214b"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f433fsp Declaraci#U00f3n de Ingresos y Gastos.pdf",
+    "size": 1665336,
+    "sha256": "0f45394413848dbc383b7e28d92e4494a1ab577fd06baf066ff39830288885de"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f4506 Request for Copy of Tax Return.pdf",
+    "size": 678376,
+    "sha256": "391b2b61498c2247cd8826bad0c825f724d6bb8f5b0b435744a3a12aee6e8168"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f4506sp Solicitud de Copia de la Declaraci#U00f3n de Impuestos Spanish.pdf",
+    "size": 127971,
+    "sha256": "f14748b7ccc65c7efa8764966b8a43f6b1699c57a6ff9e0e0e2c2e29e247fea6"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f4506t Request for Transcript of Tax Return.pdf",
+    "size": 680124,
+    "sha256": "4de7303eee766f31deb9afbb66aa538e8e04909d31307c494b328e69fbbe634e"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f4506tsp Solicitud de Transcripci#U00f3n de la Declaraci#U00f3n de Impuestos Spanish.pdf",
+    "size": 704241,
+    "sha256": "6127360346ea275c0fb925f4447aadf064a8f2c2a633f6b09d4d410e9dff9b4a"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f656 Offer in Compromise.pdf",
+    "size": 160385,
+    "sha256": "1dd84ce06deb7f507301c7ce129d1772e363cb500474552acd7729da27267df8"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f656b Offer in Compromise Instruction Booklet.pdf",
+    "size": 1027969,
+    "sha256": "892ec5c645d4d5a8a3e48305f716196cba6a0b0416821bda65dfc1b9aedc986e"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f656bsp Offer in Compromise Spanish Instructions Booklet.pdf",
+    "size": 2138718,
+    "sha256": "e285879e835c08dd5a49e78d7d0204d190fc67d33856dc66a85b1225d7705d40"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f656l Offer in Compromise Doubt as to Liability.pdf",
+    "size": 239947,
+    "sha256": "ed2bc2f3b6cb0db04730461ab69c93a7e19f3a71b2cd0e2670d018e915a69536"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f656lsp  Offer in Compromise Doubt as to Liability Spanish.pdf",
+    "size": 1786024,
+    "sha256": "f8bea9db7098b5a531a90abc5952c77b08bb5440a5e6258ac8571d6c79f2fd51"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f656ppv Offer in Compromise - Periodic Payment Voucher.pdf",
+    "size": 34685,
+    "sha256": "199fc8d5a3ca60d664f7b0c4a83de26c2306fc203cb187ddaac799560cc2524d"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f656sp Offer in Compromise Spanish.pdf",
+    "size": 1205138,
+    "sha256": "7e3da62b51a287ed89f0ea67ed9ce00c093d91687baee486af4688f3df3e67db"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f843 Claim for Refund and Request for Abatement.pdf",
+    "size": 112273,
+    "sha256": "03ca49bde54cbde77b927968f632f459eb83506de5dde29e874fb59d4dd95bfc"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f8821 Tax Information Authorization.pdf",
+    "size": 72281,
+    "sha256": "8c9561c2059c30866d8e80e8db85e3847d68e6fa74cebf4062d6dadca372799c"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f9423 Collection Appeal Request.pdf",
+    "size": 54964,
+    "sha256": "8e5b028e1a37f8090c7a4f90dea2f91e9712d256be56159fa19a8d0f51498d91"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/f9465 Installment Agreement Request.pdf",
+    "size": 115848,
+    "sha256": "ee30ea90c10ccdcfbd43dc05454a10d111db0bf10e9e17bac4e6100ce25d6225"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/field-inventory.json",
+    "size": 1203683,
+    "sha256": "67793cc2e6e10fc9bee53d165a12f82f89791b20c9a9887e4afb5f92a7ae4dba"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/12153-en-sample.pdf",
+    "size": 2326398,
+    "sha256": "7a978ac1b2357ac9ddc2cc4a3e62c2beb6d8df4f28826456b6a32199626980e5"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/12153-es-sample.pdf",
+    "size": 2382288,
+    "sha256": "0294c2fc1037ed19f103169cb8044707507e250a6c1f1c44a70b108610c91ba0"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/13711-en-sample.pdf",
+    "size": 103449,
+    "sha256": "1408435e11fbed57b0da410513a30c209c6f6deb2fe64a4ca59a00933863a203"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/13844-en-sample.pdf",
+    "size": 87961,
+    "sha256": "8650cdd87bd8772a5852bc3d8caece2463700a156fa24a254439b7a73f2b1778"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/13844-es-sample.pdf",
+    "size": 1488365,
+    "sha256": "b8c3c8cfbfde0828c9bcc6556c3b383db6c74b078b54501f0502b9c546a04469"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/2848-en-sample.pdf",
+    "size": 245117,
+    "sha256": "8cfd429581be69bc66e84b718f8e410ecc98c0ee2f499e4f89fc9ebaf5c9c34e"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/2848-es-sample.pdf",
+    "size": 204495,
+    "sha256": "2f2ed80eb2f990f3e6d8f9d6e68f0cf3a5c1be9eb36a7170a08104a049794e6f"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/433-A(OIC)-en-sample.pdf",
+    "size": 936959,
+    "sha256": "07386852d1c9032b614b517f58ead827e32edb03d135348a612d6ef8cc0fe05d"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/433-A(OIC)-es-sample.pdf",
+    "size": 1557564,
+    "sha256": "128a24f6d294818e7d6a1603ecbf173de612db041c66b9bf08eeea60b2e779a2"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/433-A-en-sample.pdf",
+    "size": 1252447,
+    "sha256": "baa963833ca7a8b2c75a1312eeca761c0ffcb88161dbc2af3f9dad514e54285f"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/433-F-en-sample.pdf",
+    "size": 536393,
+    "sha256": "75cdd20f3c304932bf0ded9c902e0146215e10d7fb37bf7bf258c6a8d7ee722a"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/433-F-es-sample.pdf",
+    "size": 2057417,
+    "sha256": "f9295058386c149fa02b6b0b9ceba03ad2cfd6dc19894a09b1a168b55f16be83"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/4506-T-en-sample.pdf",
+    "size": 751913,
+    "sha256": "2a76e5c6a8b6a8ce7b3097aebe209d43db94b1079215f30b0e5f33f39c5ed4a8"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/4506-T-es-sample.pdf",
+    "size": 778726,
+    "sha256": "cb61bdeffbf8159791966e2855ee00aa00d33ee6bd75709e24a1bc9f026cc2af"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/4506-en-sample.pdf",
+    "size": 764871,
+    "sha256": "7c9068a2b4b67f1a48aade5e92812952995ab422179a329ae700d38fc6a65ed5"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/4506-es-sample.pdf",
+    "size": 213475,
+    "sha256": "6fee965cc6ba9994ec82000a3b6486935112fcbfa2b882a63109d0de8e1c88ea"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/656-L-en-sample.pdf",
+    "size": 415785,
+    "sha256": "840177d476bbd7789127863efb132d7557bce19e9a9327e5782fc10b7f7c7e6a"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/656-L-es-sample.pdf",
+    "size": 1974145,
+    "sha256": "4e61f77d1ed0646ec4f480cf60cf807fe44fe29b4c40e9eff1a739e2fb1c70d5"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/656-PPV-en-sample.pdf",
+    "size": 50851,
+    "sha256": "326495c233e3fe3bdde0e568e69831311ffcfdc1bfd62317fe1782735d38af43"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/656-en-sample.pdf",
+    "size": 351663,
+    "sha256": "a43363834b546ed8c4c65151dff72d395da0db9603416d79229e14de2311643e"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/656-es-sample.pdf",
+    "size": 1403126,
+    "sha256": "2025001cbaf019b263a2a6597046aa1643cddee55102e650d108b21763ccaa6b"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/843-en-sample.pdf",
+    "size": 215896,
+    "sha256": "170c762c05bab1be76d90419f764decce79c347ffcccd216107758894761d26c"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/8821-en-sample.pdf",
+    "size": 127920,
+    "sha256": "6235849810d60cd08f5714d91deb38efc68f9c60878985965dc9a08c8362302a"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/9423-en-sample.pdf",
+    "size": 90472,
+    "sha256": "74a561451c2c5b7dcdb31f68377fcdfa68ccb15175a5a8984f539fc277d23ae7"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/generated-samples/9465-en-sample.pdf",
+    "size": 193827,
+    "sha256": "0fb1fd06dcedb905e2fc8b418543b4f9b90e9f52ef846d0885e7ea3926f7a673"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/i2848 Power of Attorney and Declaration of Representative Instructions.pdf",
+    "size": 202826,
+    "sha256": "f9ae559e4fcd5cf186a2f5165294a8036b69745ecbbef0ac5af367713cdb4868"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/i2848sp Poder Legal y Declaraci#U00f3n del Representante Instructions in Spanish.pdf",
+    "size": 243290,
+    "sha256": "49c956a0f1c10b629ffaf8946eec652733d8656006d15a94f2960d82196f3385"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/i8821 Tax Information Authorization Instructions.pdf",
+    "size": 164651,
+    "sha256": "d88b9d41558415f5aff46edf805cbb6ce4b5f247f036d36b4ad8d42807cf95b8"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/i9465 Instructions.pdf",
+    "size": 202828,
+    "sha256": "2075bd084c563aa164deb9742b99cab6237b92ae70f016d3d82b5aa69a16abf9"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/manifest.json",
+    "size": 36012,
+    "sha256": "e746a74533b0336694b06b953a202d1f55f370b3ef22534e1d7306e2a0df61d3"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/qa/sample-visual-qa.json",
+    "size": 17414,
+    "sha256": "d86493e08db63fc2042e4e776b07c4f00996d15826803c3afcec72ef6954c265"
+  },
+  {
+    "path": "assets/official-forms/irs-tax-debt-resolution/semantic-mapping.json",
+    "size": 2033810,
+    "sha256": "d59b666a9e9a36f156ee3990cce607d2b5e07a7a4e53a486c5aff3c313d1017d"
+  },
+  {
+    "path": "assets/official-forms/new-york-personal-income-tax/README.md",
+    "size": 992,
+    "sha256": "36757e8a50e883da9f9af531f852c9959f1becee9ab3f6bf8e008289e74aabe9"
+  },
+  {
+    "path": "assets/official-forms/new-york-personal-income-tax/manifest.json",
+    "size": 14311,
+    "sha256": "e8d4b59345bf64f7b56389e30058202c6e62fe868fe9f6ef6d17fcc4c19b5609"
+  },
+  {
+    "path": "assets/official-forms/official-irs-guided-schema.json",
+    "size": 3257560,
+    "sha256": "67d0c76444d7d514b1126074c5d846778b8372f2b1fb25086fb123acf551c3bb"
+  },
+  {
+    "path": "assets/official-forms/qa/official-irs-form-workspace-evidence.json",
+    "size": 63676,
+    "sha256": "ad88d526f22b110147726a43ce806223b464895812860ebdc145d99de349330f"
+  },
+  {
+    "path": "assets/tax-rules/2025-earned-income-credit-table.json",
+    "size": 321773,
+    "sha256": "8b7ea89da5153b18f6ca18e082e70014601a00a928b8bf46ca12694cb861731f"
+  },
+  {
+    "path": "assets/tax-rules/2025-federal-income-tax-table.json",
+    "size": 502519,
+    "sha256": "60830850fea629e46ca4dff40602db6668b34b71f732f77e83c53032dfaab7ec"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/credits-dependents-form-engine.test.js.txt",
+    "size": 1076,
+    "sha256": "6d2627d15ef7358f72bada8e98a473043377276c75f4ec5517fab379f963703e"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/form1040-simple-w2.test.js.txt",
+    "size": 1040,
+    "sha256": "2fa5f178af7c2e339a236d4aee4577b22dbaed11bd823ae2cab6f29bddb2087a"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/guided-journey-api.test.js.txt",
+    "size": 1187,
+    "sha256": "5d92f9021217c41f1baaa35de529a5f923ec4ad4a6f0d7b553d5aa3991de19c3"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/guided-journey.test.js.txt",
+    "size": 98,
+    "sha256": "a1777b2a6959c5f44ab57fe10fe2594266d1c7da9e827a1d9ea747d3f82bafbc"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/guided-return-preparation-api.test.js.txt",
+    "size": 1209,
+    "sha256": "aca0f264566b8f6077604914a53e52668ab43bc6817f56077bb4b45c96057dfc"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/guided-return-preparation.test.js.txt",
+    "size": 1061,
+    "sha256": "c9e8d2725334dc80b9b3fdd850e35dfc0b8a23197d34fbf582dd51ec41d108ea"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/guided-schedule-8812-api.test.js.txt",
+    "size": 1058,
+    "sha256": "bda77b33fbf85b09830fdcdfeee66a0ac10cbabdf83caa1a986c94123005b39c"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/new-york-form-library.test.js.txt",
+    "size": 65,
+    "sha256": "d4a79fff23939129269d056b7d20413383745f0852284afb08f091e4537e2a9f"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/official-irs-form-api.test.js.txt",
+    "size": 2165,
+    "sha256": "52f1ce4950235d131c45b7fff9c97ed59185471fede2e70e754048916988db3f"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/official-irs-form-workspace.test.js.txt",
+    "size": 1067,
+    "sha256": "4f758310ce079b69f3f86c45f9c846631158e006c8ddb29fad004e69f6e0a408"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/schedule-8812-2025.test.js.txt",
+    "size": 1040,
+    "sha256": "a293e83780dfbd19cb4d999f30747b12581076c809183772b9bd7b51401cfe7a"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/tax-calculation-engine.test.js.txt",
+    "size": 36,
+    "sha256": "b0637f0b49ece573e1412d300002994fe27d668654c41a2bff3a469658044206"
+  },
+  {
+    "path": "docs/evidence/v0.1.101/test-results/xfa-compatibility.test.js.txt",
+    "size": 1168,
+    "sha256": "1c30a5b28db6e8fb15015d6d92ae4d790a3ee99fb7e86512b11baf2fa2e5ab99"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/credits-dependents-form-engine.test.js.txt",
+    "size": 1157,
+    "sha256": "1452318bc9266989ed724318096218eccd09f081e80f5d24f682e3a2d2466e6a"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/form1040-simple-w2.test.js.txt",
+    "size": 1121,
+    "sha256": "a48e7017cee77aae74259bb93ab631ff7993182c635b96889cca3ceb0382cbdb"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/guided-journey-api.test.js.txt",
+    "size": 1328,
+    "sha256": "236767e0a8775fd8ca2385383af2c79a5c12d73b88389c5b189681f495ebbe42"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/guided-journey.test.js.txt",
+    "size": 98,
+    "sha256": "a1777b2a6959c5f44ab57fe10fe2594266d1c7da9e827a1d9ea747d3f82bafbc"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/guided-return-preparation-api.test.js.txt",
+    "size": 1350,
+    "sha256": "ba37f50cba0ae13b3fc7d29bd14b80e9b2cd647bad9acea46ad98b65b57b6f84"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/guided-return-preparation.test.js.txt",
+    "size": 1142,
+    "sha256": "5045d7f502e6cac15f1d6544417767d74947b9b7405faa5e66c3713389434966"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/guided-schedule-8812-api.test.js.txt",
+    "size": 1139,
+    "sha256": "527fb01d27f00cd699fad00522ff336cf03083587074d9ca72ed0c6ba950a889"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/new-york-form-library.test.js.txt",
+    "size": 65,
+    "sha256": "d4a79fff23939129269d056b7d20413383745f0852284afb08f091e4537e2a9f"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/official-irs-form-api.test.js.txt",
+    "size": 2393,
+    "sha256": "0fde44589f9bbb33d3576cf93b88ab1130cc566300c9e2e7e8463fa5a49a0970"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/official-irs-form-workspace.test.js.txt",
+    "size": 1148,
+    "sha256": "6927da7a21164c67c3b6a3773164c21f2eb3b0e645c2feadbd39abcc10f412ac"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/schedule-8812-2025.test.js.txt",
+    "size": 1121,
+    "sha256": "30ef0b8c70721facec790649ccb07675a12b2f4b181d9a50427953e77ed7a147"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/tax-calculation-engine.test.js.txt",
+    "size": 36,
+    "sha256": "b0637f0b49ece573e1412d300002994fe27d668654c41a2bff3a469658044206"
+  },
+  {
+    "path": "docs/evidence/v0.1.102/test-results/xfa-compatibility.test.js.txt",
+    "size": 1303,
+    "sha256": "3a86a240a78b1f8d23aa9f7a6f0e089172f998492bd5e812fa8bae0de6027527"
+  },
+  {
+    "path": "docs/v0.1.16-controlled-official-form-source-ingestion-audit.md",
+    "size": 3254,
+    "sha256": "04b49ed5d6badec2c00e79be540c9d65d445b651b970895c97f8f9c8a11a75c3"
+  },
+  {
+    "path": "docs/v0.1.31-official-irs-9465-pdf-capture-visual-qa-audit.md",
+    "size": 2080,
+    "sha256": "6c875adc3df2af3667b393a9ffb5221db0da6d4abb5e190aa0d712c4988e3a7d"
+  },
+  {
+    "path": "docs/v0.1.6-official-form-ingestion-and-mapping-audit.md",
+    "size": 2839,
+    "sha256": "8cb1c7b0339a5191a5621ff51384248c6ccbc99208a840514e8dec148891f184"
+  },
+  {
+    "path": "docs/v0.1.67-official-form-engine-foundation.md",
+    "size": 504,
+    "sha256": "022d3fcf457caf2c296223852f38a80cc1f5c1fa71b064bd6f9ac2ad4a925c32"
+  },
+  {
+    "path": "docs/v0.1.68-irs-tax-debt-resolution-form-engine.md",
+    "size": 1012,
+    "sha256": "e2eb1ed3fef4c6a4eaedb6f3da2b3ee91712edfb730cfc45976030345d68c319"
+  },
+  {
+    "path": "docs/v0.1.71-irs-individual-income-tax-form-engine.md",
+    "size": 525,
+    "sha256": "6fbd49dbf64a9ee3dea2d961b94e16bda1f527111c84f9c0fecceaeab03cf9b2"
+  },
+  {
+    "path": "docs/v0.1.75-credits-dependents-controlled-form-engine.md",
+    "size": 1984,
+    "sha256": "d5068feae52b0e5565560b998cbe74ca3ffb7bb11473db098f42022c61445daf"
+  },
+  {
+    "path": "docs/v0.1.82-official-irs-form-workspace-controlled-paid-pilot.md",
+    "size": 6550,
+    "sha256": "73c15672ee04dcf0c99d63ed78f44f8955dcc1d53f582df2cebac4101581743d"
+  },
+  {
+    "path": "docs/v0.1.90-no-guess-guided-journey-uncertainty-support.md",
+    "size": 2814,
+    "sha256": "a7689488c02aeadf49effc0c7a118b2f5e13e02d089127f265998d8b8e1189c1"
+  },
+  {
+    "path": "docs/v0.1.92-guided-return-accuracy-expansion.md",
+    "size": 1909,
+    "sha256": "750648d8bb5f496d047d8338237a3140c72c1aaa72872f2be1bb0ca7618019d7"
+  },
+  {
+    "path": "docs/v0.1.94-guided-schedule-8812-integration.md",
+    "size": 2168,
+    "sha256": "68c40c8f2753c73f988cb757db99562740442247d28429e8c945091847d4f3da"
+  },
+  {
+    "path": "public/credits-dependents-form-engine.html",
+    "size": 4845,
+    "sha256": "1e4ef4a88aeb0b66c7824bb579782452592f0122defd181d4ca11fd2de8e9865"
+  },
+  {
+    "path": "public/guided-journey.js",
+    "size": 32995,
+    "sha256": "c8dfebb17c41929fce2a8f280148ca0125d39ba3d96eac94cf0da37f861f85d3"
+  },
+  {
+    "path": "public/guided-return-preparation.html",
+    "size": 10075,
+    "sha256": "f294c88f8e00a67e49e525ac7fe75bf7da57817ca85ace012397a66ab0efe963"
+  },
+  {
+    "path": "public/guided-return-preparation.js",
+    "size": 21490,
+    "sha256": "230c1665bf90e1a48d13110836c203758f19d7588cb78bc501e13f324da220e2"
+  },
+  {
+    "path": "public/irs-individual-form-engine.html",
+    "size": 3181,
+    "sha256": "ad7e1a624c2153ac2611a44b47ec3f4e2274f7dfc50aa078413766fb69d5a41c"
+  },
+  {
+    "path": "public/irs-resolution-form-engine.html",
+    "size": 4249,
+    "sha256": "d730c70ad7a36ad11328824e511b1ed9ed08f2d37f34d30594dfab9b5bb40a55"
+  },
+  {
+    "path": "public/official-form-release-center.html",
+    "size": 3163,
+    "sha256": "661141d9b3cdc27f5383d63fafd5285e8cddccd3f9d4edf802d395d63b27e4c2"
+  },
+  {
+    "path": "public/official-forms-admin.html",
+    "size": 9042,
+    "sha256": "04bf65fdb1cae3f3680a3eacd1beb73232481a3f1ba017a16632f2011b2e1670"
+  },
+  {
+    "path": "public/official-forms.html",
+    "size": 8468,
+    "sha256": "23bbe67d2a649f6832bd20654ad1f37f3161f4874380d026cfd5d3a139a751ba"
+  },
+  {
+    "path": "public/official-irs-form-preparation.html",
+    "size": 16279,
+    "sha256": "d130099f16812660b1b53e929b222123dbb39fa1d09a8713ac9052a5abc279ca"
+  },
+  {
+    "path": "public/official-irs-form-review.html",
+    "size": 7796,
+    "sha256": "628133d2de1624e82ba2daa80dc8476bdbbf6fe63fe6ddabb3c0185732ed8078"
+  },
+  {
+    "path": "public/official-irs-form-workspace.html",
+    "size": 10809,
+    "sha256": "cc137f7c2c10c13424e86463e891d504656dc0184b85826ca3707e33ebc30774"
+  },
+  {
+    "path": "scripts/sync-new-york-forms.js",
+    "size": 5738,
+    "sha256": "4edf1d13f2111f5299f7232f3ac8327f6c86f91f1b2d5f9172ecbd6e0cb0eb05"
+  },
+  {
+    "path": "src/creditsDependentsFormEngine.js",
+    "size": 37097,
+    "sha256": "d3701e30f4982c8419d368783a0b7a764bcbf2585d81d1e81213810762eedac2"
+  },
+  {
+    "path": "src/eic2025.js",
+    "size": 6012,
+    "sha256": "ce575c07decef94da434cc4472835d6d58580f0dd3f9193625ba931f99cd091f"
+  },
+  {
+    "path": "src/form1040SimpleW2.js",
+    "size": 38079,
+    "sha256": "a131006cd4c81498aa9483d9bc03e6892bb2bdb6d44531097aced5051afd21ce"
+  },
+  {
+    "path": "src/form1040XAmendmentBundle.js",
+    "size": 41708,
+    "sha256": "7d7a2012f96c2c56f935d8de61e65f64b684d0b721a5dd0d46554a9b139b57ba"
+  },
+  {
+    "path": "src/form433FOutput.js",
+    "size": 55366,
+    "sha256": "dcc0f344199be347bb7179cb9b6349dd22d60516ca1659f03531e5339dc13c32"
+  },
+  {
+    "path": "src/form9465CaptureCompletion.js",
+    "size": 20239,
+    "sha256": "3cf7c0353a82ffed9756468d4f5edc310d66c9bdc5b80035b7b99fe013721041"
+  },
+  {
+    "path": "src/form9465ClientRelease.js",
+    "size": 23098,
+    "sha256": "c09db2cdd0a1cbc78284ae4ad94dc1719298daff2d95c78cd894555325de7d37"
+  },
+  {
+    "path": "src/form9465CoordinateLock.js",
+    "size": 16883,
+    "sha256": "a878d1fcfa2fc11e1091e981297677682d1847d8c7eb63f3dd5191984285d8b4"
+  },
+  {
+    "path": "src/form9465FillEngine.js",
+    "size": 20850,
+    "sha256": "d70053dd8a1750460fc16f2a4deae4566491b6949adc3a12e9956cb793bb1b5a"
+  },
+  {
+    "path": "src/form9465FinalRelease.js",
+    "size": 20566,
+    "sha256": "8d3515ac514ff42c98a9a68f13379a218021dc1aa0fa5323880d172851f930f9"
+  },
+  {
+    "path": "src/form9465OfficialSample.js",
+    "size": 20130,
+    "sha256": "35117d70bf86c9f30743db0ff9973706942e942ef5a05e225320ef270dff58f2"
+  },
+  {
+    "path": "src/form9465OperationalQa.js",
+    "size": 19298,
+    "sha256": "171f8f7733dddb3c748eb332865c9d35f7dad7a8e9c32081a457be5da8acb5c9"
+  },
+  {
+    "path": "src/form9465Output.js",
+    "size": 39259,
+    "sha256": "90e1cab53ae89ea716ddbddba7665c8e607e1c0308a3eb788916c86efa641581"
+  },
+  {
+    "path": "src/form9465VisualQa.js",
+    "size": 25396,
+    "sha256": "59939794e6f5e54a1d9cf48d383969860a7cb45bde0132eae8293d1159f0ce2f"
+  },
+  {
+    "path": "src/formEngine.js",
+    "size": 941,
+    "sha256": "513baf21eceabbff8b923f71a4fb3244357e04bae126bdcce17a6d1e3cf47877"
+  },
+  {
+    "path": "src/formMappingWorkspace.js",
+    "size": 232,
+    "sha256": "20fbd59d3458271645eabc486545caff2471dcf3ef51769fad7e85c98ee06825"
+  },
+  {
+    "path": "src/individualTaxFormEngine.js",
+    "size": 7832,
+    "sha256": "30f1f39ad9797b98f2fce25e5066b25c5984fc92b6c1bc99d0c7ef09dd73665f"
+  },
+  {
+    "path": "src/irsResolutionFormEngine.js",
+    "size": 9495,
+    "sha256": "096935d85ed1074cb4c8fdc793670a1ea42d8b46b0522516b73a9f90c423cc30"
+  },
+  {
+    "path": "src/officialFormLibrary.js",
+    "size": 578,
+    "sha256": "98ad3c978b82cc0d6456901be148f5b35170d38df8fb18db650abc7ee303286e"
+  },
+  {
+    "path": "src/officialFormOperationalRelease.js",
+    "size": 5191,
+    "sha256": "a43e73c920a9def9960fb80e4531c9fbcf4f0411096d28d0fdca7e3c01a27908"
+  },
+  {
+    "path": "src/officialForms.js",
+    "size": 60137,
+    "sha256": "3ef700dd2713b83315794f765135c868096618473d71f445461137215a167c69"
+  },
+  {
+    "path": "src/officialIrsFormWorkspace.js",
+    "size": 18185,
+    "sha256": "ea333bd5da23e881703803640a39953f15020db7cf023c9fc47a35166a7ca365"
+  },
+  {
+    "path": "src/schedule8812_2025.js",
+    "size": 13821,
+    "sha256": "1a8d32cc9216f3ad2d43e0150dc278b8a38f49c52a8f6e2d0cb2701065f11b74"
+  },
+  {
+    "path": "src/taxCalculationEngine.js",
+    "size": 10013,
+    "sha256": "dab34047e4ef9d4fda1b822086aa3389d0634ea1b39a32b8a0ac8b88c9bc43c8"
+  },
+  {
+    "path": "src/taxCatalog.js",
+    "size": 9524,
+    "sha256": "e6b4db81ed789ba7c360b7f36bdce166ef4aa9480c58a5a7f62a98cfa2535d43"
+  },
+  {
+    "path": "src/taxRules.js",
+    "size": 9119,
+    "sha256": "19a52fa475fa2be5c736581f82fa421e8556041c0c8656c325b5cc204153c750"
+  },
+  {
+    "path": "src/xfaCompatibility.js",
+    "size": 2335,
+    "sha256": "2e5e16087ae200f93e66c89782d40033c231e8d54af32454dfdfd2f584538a3b"
+  },
+  {
+    "path": "tests/credits-dependents-form-engine.test.js",
+    "size": 5066,
+    "sha256": "02388a9cafe5db6088eba463602888850e846e388b5fddedf2973b6e22ae4a0d"
+  },
+  {
+    "path": "tests/fixtures/form1040-simple-w2-sample.json",
+    "size": 1136,
+    "sha256": "321cb6646064839b18ea0d815070466204121c1e554e6a6990f3f8c23cb46b8d"
+  },
+  {
+    "path": "tests/form1040-simple-w2.test.js",
+    "size": 4198,
+    "sha256": "11e82815f373275473e5e4cdc5881def4d2d33e74d6812130ff973fa3c907b20"
+  },
+  {
+    "path": "tests/guided-journey-api.test.js",
+    "size": 9874,
+    "sha256": "ef6b0a5babac7990ef8dd21dc2b23bde6ad9ef7a22831aa9b729a77cadbfffb8"
+  },
+  {
+    "path": "tests/guided-journey.test.js",
+    "size": 7746,
+    "sha256": "fd2b6fe098b3b1e891ee2bb43514446d8564276cdbc501528b7db1868a89d0e6"
+  },
+  {
+    "path": "tests/guided-return-preparation-api.test.js",
+    "size": 10433,
+    "sha256": "779c313b7eac20e4ed486959c8d5d317fe76b2669ac63ec7bb3c2a52f93d8b96"
+  },
+  {
+    "path": "tests/guided-return-preparation.test.js",
+    "size": 21583,
+    "sha256": "b34ac9db64f9923bdf5a02c83e5c66276f51198840c4e8e71b6acb9753a3c4c4"
+  },
+  {
+    "path": "tests/guided-schedule-8812-api.test.js",
+    "size": 10408,
+    "sha256": "6cc4a6ea30ca4d72ecfaca6c4bc9a80a856dae43295b1d42b5a29203d98179b5"
+  },
+  {
+    "path": "tests/new-york-form-library.test.js",
+    "size": 2368,
+    "sha256": "99e544a92c7b1a036fee6e4690013d007f88ea72aed03c67c8d8461cefb321b6"
+  },
+  {
+    "path": "tests/official-irs-form-api.test.js",
+    "size": 17229,
+    "sha256": "462b8a2b49f9ae609d47539859300b91eb07b00996546efc2a3c9ae096a71e1c"
+  },
+  {
+    "path": "tests/official-irs-form-workspace.test.js",
+    "size": 5689,
+    "sha256": "f9170de601fe3dfa34349d8f53a2da0e305ba240dfb2f34449dd19848e54c9cf"
+  },
+  {
+    "path": "tests/schedule-8812-2025.test.js",
+    "size": 5054,
+    "sha256": "f527a79876f5a03d58249cde98c76cf48754554614ff384fc17073deda198236"
+  },
+  {
+    "path": "tests/tax-calculation-engine.test.js",
+    "size": 1619,
+    "sha256": "661da5c2a09374f29aa194f3991c0a7a46165c34a7a2d42800df6e994faea7c7"
+  },
+  {
+    "path": "tests/xfa-compatibility.test.js",
+    "size": 379,
+    "sha256": "a87ba93d0c4617b59813a7245e71da821e2433bcdcfd4802b806d41ace8ce7f6"
+  }
+]

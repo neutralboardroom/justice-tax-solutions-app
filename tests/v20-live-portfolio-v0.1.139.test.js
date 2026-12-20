@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('assert');
+const {PRODUCT,STATES,buildV20LiveReadiness}=require('../src/v20LivePortfolio');
+assert.strictEqual(PRODUCT.repository,'neutralboardroom/justice-tax-solutions-app');
+assert.strictEqual(PRODUCT.repository_main_commit_observed,'2994d619fc01cd496ce075da1ea31c55b56985e0');
+for(const x of ['SETUP_REQUIRED','QUALIFIED','LIVE_VERIFIED','CLOSED_BY_GATE'])assert(STATES.includes(x));
+const closed=buildV20LiveReadiness({version:'0.1.139',env:{NODE_ENV:'production'}});
+assert.strictEqual(closed.version,'0.1.139');assert.strictEqual(closed.state,'BLOCKED_OWNER_SETUP');assert.strictEqual(closed.capabilities.payments.state,'CLOSED_BY_GATE');assert.strictEqual(closed.capabilities.ai_tools.state,'CLOSED_BY_GATE');assert.strictEqual(closed.production_claimed,false);assert.strictEqual(closed.secrets_included,false);assert(closed.blockers.length>=7);
+const open=buildV20LiveReadiness({version:'0.1.139',env:{NODE_ENV:'production',DATABASE_URL:'postgres://configured',SECURE_OBJECT_STORAGE_CONFIGURED:'true',BACKUP_RESTORE_VERIFIED:'true',FULL_SPANISH_PARITY_VERIFIED:'true',QUALIFIED_SPANISH_REVIEW_VERIFIED:'true',STAGING_HEALTH_VERIFIED:'true',PRODUCTION_HEALTH_VERIFIED:'true',STRIPE_SECRET_KEY:'set',STRIPE_WEBHOOK_SECRET:'set',STRIPE_PROFESSIONAL_PRICE_ID:'set',STRIPE_TEST_FLOW_VERIFIED:'true',STRIPE_WEBHOOK_TEST_VERIFIED:'true',OWNER_APPROVED_LIVE_PAYMENTS:'true',RESEND_API_KEY:'set',EMAIL_FROM:'set',PROFESSIONAL_IDENTITY_FLOW_VERIFIED:'true',SMARTER_JUSTICE_AI_GATEWAY_URL:'https://gateway.invalid',SMARTER_JUSTICE_AI_GATEWAY_TOKEN:'set',AI_EVALUATION_SUITE_PASSED:'true',AI_PRIVACY_REVIEW_PASSED:'true',AI_PROMPT_INJECTION_TESTS_PASSED:'true',OWNER_APPROVED_LIVE_AI:'true',DOCUMENT_SECURITY_GATES_VERIFIED:'true',OWNER_APPROVED_PRODUCTION_PROMOTION:'true',V20_HOMEPAGE_SOURCE_ACCEPTED:'true'}});
+assert.strictEqual(open.state,'LIVE_VERIFIED');assert.strictEqual(open.capabilities.payments.state,'QUALIFIED');assert.strictEqual(open.capabilities.ai_tools.state,'QUALIFIED');assert.strictEqual(open.production_claimed,true);assert.strictEqual(open.blockers.length,0);
+console.log('V20 live-portfolio registry gate passed: repository/service identity, fail-closed provider states, and no-secret public reporting.');
