@@ -1,0 +1,1711 @@
+{
+  "version": "0.1.99",
+  "prepared_at": "2026-07-21",
+  "profile_count": 64,
+  "profiles_added_in_version": 24,
+  "source_policy": "Material profile facts are limited to current public information from official professional or firm websites. Commercial rankings, reviews, photographs, private contact information, and inferred specialties are excluded.",
+  "claim_policy": "All seeded profiles remain unclaimed. Unclaimed does not mean participating, available, endorsed, verified, or willing to receive inquiries.",
+  "records": [
+    {
+      "slug": "alexander-zakupowsky",
+      "name": "Alexander Zakupowsky",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Miller & Chevalier",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "Tax litigation",
+        "Tax accounting",
+        "Transfer pricing",
+        "IRS administrative matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.millerchevalier.com/professional/alexander-zakupowsky",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "angela-chen-eisneramper",
+      "name": "Angela Chen",
+      "profile_type": "individual",
+      "professional_category": "tax-professional",
+      "credential_label": "Tax planning and compliance professional",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Individual income tax planning",
+        "Trust, estate, and gift tax",
+        "Foreign transaction reporting",
+        "Federal and state tax controversy",
+        "Private client tax compliance"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.eisneramper.com/about-us/professional-directory/angela-chen/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "brian-kelleher-cpa",
+      "name": "Brian Kelleher",
+      "profile_type": "individual",
+      "professional_category": "cpa",
+      "credential_label": "Certified Public Accountant (CPA)",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "Iselin, New Jersey",
+      "state_codes": [
+        "NJ"
+      ],
+      "focus_areas": [
+        "Business tax planning and compliance",
+        "Federal and state tax controversy",
+        "Individual tax planning",
+        "Estate tax planning",
+        "Entity structuring"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.eisneramper.com/about-us/professional-directory/brian-kelleher/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "byung-hyuk-billy-min",
+      "name": "Byung Hyuk (Billy) Min",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Kostelanetz LLP",
+      "location_label": "Hackensack, New Jersey",
+      "state_codes": [
+        "NJ"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax litigation support",
+        "IRS matters"
+      ],
+      "source_label": "Official firm directory and announcement",
+      "official_source_url": "https://kostelanetz.com/our-people",
+      "additional_official_source_url": "https://kostelanetz.com/frank-agostino-and-associates-join-forces-with-kostelanetz-llp/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "caitlin-r-tharp",
+      "name": "Caitlin R. Tharp",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Steptoe LLP",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax litigation",
+        "IRS enforcement issues",
+        "Employee benefits tax disputes",
+        "Tax counseling"
+      ],
+      "source_label": "Official professional biography and practice page",
+      "official_source_url": "https://www.steptoe.com/en/lawyers/caitlin-tharp.html",
+      "additional_official_source_url": "https://www.steptoe.com/en/services/practices/tax-transactions-and-private-client/tax/tax-controversies-litigation.html",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "caplin-drysdale",
+      "name": "Caplin & Drysdale",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Washington, D.C. and New York",
+      "state_codes": [
+        "DC",
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax disputes and litigation",
+        "IRS audits and appeals",
+        "Criminal tax defense",
+        "International tax",
+        "State and local tax",
+        "Private client tax"
+      ],
+      "source_label": "Official firm practice page",
+      "official_source_url": "https://www.caplindrysdale.com/practices-tax_disputes_tax_itigation",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "chamberlain-hrdlicka-tax-controversy",
+      "name": "Chamberlain Hrdlicka",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "United States",
+      "state_codes": [],
+      "focus_areas": [
+        "Tax audits",
+        "Administrative appeals",
+        "Federal tax litigation",
+        "State and local tax disputes",
+        "Criminal tax defense",
+        "Employment tax"
+      ],
+      "source_label": "Official firm practice page",
+      "official_source_url": "https://www.chamberlainlaw.com/practices-chamberlain_hrdlicka-tax_controversy_attorneys.html",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "cindy-m-levine",
+      "name": "Cindy M. Levine",
+      "profile_type": "individual",
+      "professional_category": "tax-professional",
+      "credential_label": "Tax controversy professional",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "IRS examinations and appeals",
+        "Penalty abatement",
+        "Voluntary disclosures",
+        "Federal tax compliance questions",
+        "Partnership and corporate tax controversy"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.eisneramper.com/about-us/hidden-bios/cindy-levine/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "cindy-wofford",
+      "name": "Cindy Wofford",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Freeman Law",
+      "location_label": "Texas",
+      "state_codes": [
+        "TX"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Collection Due Process",
+        "IRS collection matters",
+        "Tax litigation",
+        "Estate planning and probate"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://freemanlaw.com/professionals/cindy-wofford/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "david-pollack-ea",
+      "name": "David Pollack",
+      "profile_type": "individual",
+      "professional_category": "enrolled-agent",
+      "credential_label": "Enrolled Agent (EA)",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Financial-services tax",
+        "Tax planning and compliance",
+        "Federal tax controversy",
+        "New York State tax matters",
+        "New York City tax matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.eisneramper.com/about-us/professional-directory/david-pollack/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "denisse-moderski-cpa",
+      "name": "Denisse Moderski",
+      "profile_type": "individual",
+      "professional_category": "cpa",
+      "credential_label": "Certified Public Accountant (CPA)",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "Iselin, New Jersey",
+      "state_codes": [
+        "NJ",
+        "NY"
+      ],
+      "focus_areas": [
+        "State and local income tax",
+        "New York tax matters",
+        "Multistate tax planning",
+        "Audit defense and controversy",
+        "Mergers and acquisitions tax"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.eisneramper.com/about-us/professional-directory/denisse-moderski/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "dennis-l-perez",
+      "name": "Dennis L. Perez",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hochman Salkin Toscher Perez, P.C.",
+      "location_label": "Beverly Hills, California",
+      "state_codes": [
+        "CA"
+      ],
+      "focus_areas": [
+        "Civil tax examinations",
+        "Administrative appeals",
+        "Criminal tax investigations",
+        "Tax Court litigation",
+        "California tax matters",
+        "Employment and sales tax"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.taxlitigator.com/our-firm/our-attorneys/dennis-l-perez/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "devin-m-hludzik",
+      "name": "Devin M. Hludzik",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Freeman Law",
+      "location_label": "Texas",
+      "state_codes": [
+        "TX",
+        "SC"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "IRS collections",
+        "Tax litigation",
+        "Federal investigations",
+        "Criminal tax defense"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://freemanlaw.com/professionals/devin-hludzik/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "einhorn-barbarito-tax-controversies",
+      "name": "Einhorn Barbarito \u2014 Tax Controversies",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Parsippany, New Jersey and New York, New York",
+      "state_codes": [
+        "NJ",
+        "NY"
+      ],
+      "focus_areas": [
+        "IRS and New Jersey tax audits",
+        "Tax appeals",
+        "Tax litigation",
+        "Tax collection matters",
+        "Employment, sales, estate, and gift tax disputes"
+      ],
+      "source_label": "Official firm practice pages",
+      "official_source_url": "https://www.einhornlawyers.com/practices/tax-law/tax-controversies/",
+      "additional_official_source_url": "https://www.einhornlawyers.com/practices/tax-law/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "elisha-brestovansky",
+      "name": "Elisha Brestovansky",
+      "profile_type": "individual",
+      "professional_category": "tax-professional",
+      "credential_label": "Tax compliance and planning professional",
+      "firm_name": "PKF O'Connor Davies",
+      "location_label": "Newburgh, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Business and individual tax compliance",
+        "Multistate income tax returns",
+        "Tax planning",
+        "Trust and estate tax",
+        "Real-estate and construction tax matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.pkfod.com/people/elisha-brestovansky/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "eric-j-albers-fiedler",
+      "name": "Eric J. Albers-Fiedler",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Miller & Chevalier",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "IRS examinations",
+        "IRS investigations",
+        "Administrative appeals",
+        "Tax Court litigation",
+        "Business tax planning"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.millerchevalier.com/professional/eric-j-albers-fiedler",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "eva-mruk",
+      "name": "Eva Mruk",
+      "profile_type": "individual",
+      "professional_category": "cpa",
+      "credential_label": "CPA and Enrolled Agent",
+      "firm_name": "PKF O'Connor Davies Advisory LLC",
+      "location_label": "Harrison, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax-exempt organization compliance",
+        "Federal and state tax controversy",
+        "Tax-exemption audits and examinations",
+        "State solicitation tax issues",
+        "International and unrelated-business-income tax"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.pkfod.com/people/eva-mruk/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "evan-j-davis",
+      "name": "Evan J. Davis",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hochman Salkin Toscher Perez, P.C.",
+      "location_label": "Beverly Hills, California",
+      "state_codes": [
+        "CA"
+      ],
+      "focus_areas": [
+        "Criminal tax investigations",
+        "Civil tax controversy",
+        "Tax litigation",
+        "Administrative appeals",
+        "Cryptocurrency tax matters",
+        "Foreign account matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.taxlitigator.com/our-firm/our-attorneys/evan-j-davis/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "forte-tax-law",
+      "name": "Fort\u00e9 Tax Law",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "United States federal tax practice",
+      "state_codes": [],
+      "focus_areas": [
+        "IRS audits and examinations",
+        "IRS appeals",
+        "IRS collections and resolution",
+        "Civil and criminal tax matters",
+        "Payroll tax and trust fund matters",
+        "Penalty abatement"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://forteirstaxlaw.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "frank-agostino",
+      "name": "Frank Agostino",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Kostelanetz LLP",
+      "location_label": "New Jersey",
+      "state_codes": [
+        "NJ",
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax enforcement litigation",
+        "IRS disputes",
+        "Tax Court matters",
+        "Criminal tax matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://kostelanetz.com/our-people/frank-agostino",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "freeman-law",
+      "name": "Freeman Law",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Texas, Washington, D.C., and Mexico City",
+      "state_codes": [
+        "TX",
+        "DC"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "IRS audits and appeals",
+        "Tax litigation",
+        "Criminal tax defense",
+        "Tax collection and resolution",
+        "International tax compliance"
+      ],
+      "source_label": "Official firm practice and firm pages",
+      "official_source_url": "https://freemanlaw.com/practice-areas/tax-litigation/",
+      "additional_official_source_url": "https://freemanlaw.com/the-firm/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "goldburd-mccone-llp",
+      "name": "Goldburd McCone LLP",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Civil tax controversy",
+        "Criminal tax matters",
+        "IRS tax disputes",
+        "Tax collection and resolution",
+        "Business and individual tax issues"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://www.goldburdmccone.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "hochman-salkin-toscher-perez",
+      "name": "Hochman Salkin Toscher Perez, P.C.",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Beverly Hills, California",
+      "state_codes": [
+        "CA"
+      ],
+      "focus_areas": [
+        "Administrative tax controversies",
+        "Civil tax litigation",
+        "Criminal tax defense",
+        "Tax collection matters",
+        "Voluntary disclosures",
+        "Federal and state tax disputes"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://www.taxlitigator.com/our-firm/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "hodgson-russ-tax-dispute-resolution",
+      "name": "Hodgson Russ LLP \u2014 Tax Dispute Resolution",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "New York and other United States offices",
+      "state_codes": [
+        "NY",
+        "FL"
+      ],
+      "focus_areas": [
+        "Federal tax disputes",
+        "New York tax disputes",
+        "State and local tax",
+        "Tax audits and appeals",
+        "Tax litigation",
+        "International tax disputes"
+      ],
+      "source_label": "Official firm practice page",
+      "official_source_url": "https://www.hodgsonruss.com/services/practices/Tax_Dispute_Resolution",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "husch-blackwell-tax-controversy",
+      "name": "Husch Blackwell \u2014 Tax Controversy",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "United States national practice",
+      "state_codes": [],
+      "focus_areas": [
+        "IRS audits and audit defense",
+        "IRS investigations",
+        "Administrative appeals",
+        "Tax litigation",
+        "Voluntary disclosures",
+        "State and local tax litigation"
+      ],
+      "source_label": "Official firm practice page",
+      "official_source_url": "https://www.huschblackwell.com/industries_services/tax-controversy",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "james-m-bandoblu-jr",
+      "name": "James M. Bandoblu Jr.",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hodgson Russ LLP",
+      "location_label": "Palm Beach, Florida",
+      "state_codes": [
+        "FL",
+        "NY"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "IRS disputes",
+        "New York tax disputes",
+        "Voluntary disclosures",
+        "Criminal tax matters",
+        "Foreign account reporting"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.hodgsonruss.com/people/James-Bandoblu",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "jamie-cassone-cpa",
+      "name": "Jamie Cassone",
+      "profile_type": "individual",
+      "professional_category": "cpa",
+      "credential_label": "Certified Public Accountant (CPA)",
+      "firm_name": "PKF O'Connor Davies",
+      "location_label": "Hauppauge, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Individual and business tax compliance",
+        "Tax research and planning",
+        "Partnership and corporate tax",
+        "Trust taxation",
+        "High-net-worth tax matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.pkfod.com/people/jamie-cassone/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "jason-b-freeman",
+      "name": "Jason B. Freeman",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Freeman Law",
+      "location_label": "Texas",
+      "state_codes": [
+        "TX"
+      ],
+      "focus_areas": [
+        "Federal and state tax controversy",
+        "Tax litigation",
+        "IRS audits and investigations",
+        "Criminal tax defense",
+        "International tax compliance",
+        "Tax planning"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://freemanlaw.com/professionals/jason-b-freeman/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "craig-reilly",
+      "name": "K. Craig Reilly",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hodgson Russ LLP",
+      "location_label": "New York",
+      "state_codes": [
+        "NY",
+        "NJ"
+      ],
+      "focus_areas": [
+        "New York and New Jersey tax disputes",
+        "Sales tax audits",
+        "Corporate franchise tax",
+        "Personal income tax",
+        "Residency audits",
+        "State and local tax planning"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.hodgsonruss.com/people/Craig-Reilly",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "katherine-jordan",
+      "name": "Katherine Jordan",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Miller & Chevalier",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax litigation",
+        "IRS audits",
+        "Administrative appeals",
+        "Federal court tax disputes"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.millerchevalier.com/professional/katherine-jordan",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "kelly-morrison-lee",
+      "name": "Kelly Morrison Lee",
+      "profile_type": "individual",
+      "professional_category": "tax-professional",
+      "credential_label": "Tax controversy professional",
+      "firm_name": "PKF O'Connor Davies",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Federal tax administration",
+        "Tax controversy",
+        "IRS procedure",
+        "Tax regulatory matters",
+        "Strategic tax dispute guidance"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.pkfod.com/people/kelly-morrison-lee/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "kenneth-j-degraw-cpa",
+      "name": "Kenneth J. DeGraw",
+      "profile_type": "individual",
+      "professional_category": "cpa",
+      "credential_label": "Certified Public Accountant (CPA)",
+      "firm_name": "Withum",
+      "location_label": "New Jersey and New York practice",
+      "state_codes": [
+        "NJ",
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax compliance",
+        "Criminal tax controversy",
+        "Forensic accounting",
+        "Insolvency and bankruptcy",
+        "Litigation support"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.withum.com/our-people/kenneth-j-degraw/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "kevin-e-thorn",
+      "name": "Kevin E. Thorn",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Thorn Law Group",
+      "location_label": "Rutherford, New Jersey",
+      "state_codes": [
+        "NJ"
+      ],
+      "focus_areas": [
+        "Civil and criminal tax controversy",
+        "IRS audits",
+        "International and offshore tax matters",
+        "Voluntary disclosures",
+        "Business and employment tax"
+      ],
+      "source_label": "Official professional biography and firm overview",
+      "official_source_url": "https://www.newjersey-tax-lawyer.com/attorneys/kevin-e-thorn/",
+      "additional_official_source_url": "https://www.newjersey-tax-lawyer.com/firm-overview/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "kevin-f-sweeney",
+      "name": "Kevin F. Sweeney",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Chamberlain Hrdlicka",
+      "location_label": "Philadelphia, Pennsylvania",
+      "state_codes": [
+        "PA",
+        "NJ",
+        "NY"
+      ],
+      "focus_areas": [
+        "Civil tax controversy",
+        "Criminal tax controversy",
+        "IRS audits",
+        "Tax litigation",
+        "White-collar investigations",
+        "Whistleblower matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.chamberlainlaw.com/people-kevin_sweeney_tax_controversy_and_tax_litigation.html",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "kevin-l-kenworthy",
+      "name": "Kevin L. Kenworthy",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Miller & Chevalier",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Federal income tax controversy",
+        "Tax litigation",
+        "Transfer pricing",
+        "Foreign tax credits",
+        "Research tax credits",
+        "Tax accounting methods"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.millerchevalier.com/professional/kevin-l-kenworthy",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "kostelanetz-llp",
+      "name": "Kostelanetz LLP",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "New York, Washington, Atlanta, and Hackensack",
+      "state_codes": [
+        "NY",
+        "DC",
+        "GA",
+        "NJ"
+      ],
+      "focus_areas": [
+        "IRS audits and appeals",
+        "Tax controversy",
+        "Tax litigation",
+        "Criminal tax defense",
+        "International tax compliance",
+        "Estate and tax planning"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://kostelanetz.com/our-people",
+      "additional_official_source_url": "https://kostelanetz.com/frank-agostino-and-associates-join-forces-with-kostelanetz-llp/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "lacey-strachan",
+      "name": "Lacey Strachan",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hochman Salkin Toscher Perez, P.C.",
+      "location_label": "Beverly Hills, California",
+      "state_codes": [
+        "CA"
+      ],
+      "focus_areas": [
+        "Civil tax litigation",
+        "Criminal tax prosecutions",
+        "IRS audits and examinations",
+        "Administrative appeals",
+        "Tax Court matters",
+        "Transfer pricing disputes"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.taxlitigator.com/our-firm/our-attorneys/lacey-strachan/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "lance-e-rothenberg",
+      "name": "Lance E. Rothenberg",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Rothenberg Tax Law, LLC",
+      "location_label": "Morristown, New Jersey",
+      "state_codes": [
+        "NJ"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "State and local tax controversy",
+        "Multistate tax consulting",
+        "Business and owner tax disputes"
+      ],
+      "source_label": "Official professional biography and firm website",
+      "official_source_url": "https://www.rothenbergtaxlaw.com/team/lance-rothenberg/",
+      "additional_official_source_url": "https://www.rothenbergtaxlaw.com/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "law-offices-robert-t-leonard",
+      "name": "Law Offices of Robert T. Leonard, APC",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Los Angeles and California",
+      "state_codes": [
+        "CA"
+      ],
+      "focus_areas": [
+        "IRS audits",
+        "Federal tax litigation",
+        "California tax disputes",
+        "Payroll tax audits",
+        "Tax collection and resolution",
+        "Penalty matters"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://www.leonardtaxlaw.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "leonard-j-asch-cpa",
+      "name": "Leonard J. Asch",
+      "profile_type": "individual",
+      "professional_category": "cpa",
+      "credential_label": "Certified Public Accountant (CPA)",
+      "firm_name": "PKF O'Connor Davies",
+      "location_label": "Harrison, New York",
+      "state_codes": [
+        "NY",
+        "NJ"
+      ],
+      "focus_areas": [
+        "Individual and corporate tax controversy",
+        "IRS examinations",
+        "State tax examinations",
+        "Tax accounting and consulting",
+        "Business and real-estate tax"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.pkfod.com/people/leonard-asch/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "m-bradford-randolph",
+      "name": "M. Bradford Randolph",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Attorney and CPA",
+      "firm_name": "M. Bradford Randolph, Esq., PLLC",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax law and litigation",
+        "Business tax matters",
+        "International tax matters",
+        "Tax planning",
+        "Complex tax disputes"
+      ],
+      "source_label": "Official professional and firm website",
+      "official_source_url": "https://mbrlawfirm.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "mario-j-verdolini",
+      "name": "Mario J. Verdolini",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Davis Polk",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax litigation",
+        "Administrative proceedings and settlements",
+        "Government investigations",
+        "Tax appeals and risk management"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.davispolk.com/lawyers/mario-verdolini/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "mark-d-allison",
+      "name": "Mark D. Allison",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Caplin & Drysdale",
+      "location_label": "New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "State tax controversy",
+        "Cross-border tax disputes",
+        "Tax litigation",
+        "Internal investigations"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.caplindrysdale.com/professionals-mallison",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "meadows-collier",
+      "name": "Meadows Collier",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Dallas, Texas",
+      "state_codes": [
+        "TX"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax litigation",
+        "Business and estate tax planning",
+        "Criminal tax defense",
+        "Complex business litigation"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://www.meadowscollier.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "michael-j-desmond",
+      "name": "Michael J. Desmond",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Miller & Chevalier",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "IRS examinations",
+        "IRS appeals",
+        "Tax litigation",
+        "Tax administration and enforcement"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.millerchevalier.com/professional/michael-j-desmond",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "michael-wallace-ea",
+      "name": "Michael Wallace, EA",
+      "profile_type": "individual",
+      "professional_category": "enrolled-agent",
+      "credential_label": "Enrolled Agent (EA)",
+      "firm_name": "Kostelanetz LLP",
+      "location_label": "Hackensack, New Jersey",
+      "state_codes": [
+        "NJ"
+      ],
+      "focus_areas": [
+        "Federal tax matters",
+        "Tax controversy support",
+        "IRS matters"
+      ],
+      "source_label": "Official firm directory and announcement",
+      "official_source_url": "https://kostelanetz.com/our-people",
+      "additional_official_source_url": "https://kostelanetz.com/frank-agostino-and-associates-join-forces-with-kostelanetz-llp/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "miller-chevalier",
+      "name": "Miller & Chevalier",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "IRS audits and appeals",
+        "Tax litigation",
+        "International tax",
+        "Tax accounting",
+        "Criminal tax matters"
+      ],
+      "source_label": "Official firm practice pages",
+      "official_source_url": "https://www.millerchevalier.com/practice-area/tax-controversy-litigation",
+      "additional_official_source_url": "https://www.millerchevalier.com/basic-page/firm",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "miri-forster",
+      "name": "Miri Forster",
+      "profile_type": "individual",
+      "professional_category": "tax-professional",
+      "credential_label": "Tax controversy professional",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "Iselin, New Jersey",
+      "state_codes": [
+        "NJ"
+      ],
+      "focus_areas": [
+        "Tax dispute resolution",
+        "IRS examinations and appeals",
+        "International information return issues",
+        "Payroll tax compliance errors",
+        "Penalty abatement and refunds",
+        "IRS account issues"
+      ],
+      "source_label": "Official professional biography and firm announcement",
+      "official_source_url": "https://www.eisneramper.com/about-us/professional-directory/miri-forster/",
+      "additional_official_source_url": "https://www.eisneramper.com/about-us/news/miri-forster-tax-controversy-news-0320/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "nicholas-montorio",
+      "name": "Nicholas Montorio",
+      "profile_type": "individual",
+      "professional_category": "tax-professional",
+      "credential_label": "State and local tax professional",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY",
+        "NJ"
+      ],
+      "focus_areas": [
+        "New York and New Jersey corporate income tax",
+        "State tax controversy",
+        "State income tax refunds",
+        "Mergers and acquisitions tax",
+        "State and local tax consulting"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.eisneramper.com/about-us/professional-directory/nicholas-montorio/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "philip-karter",
+      "name": "Philip Karter",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Chamberlain Hrdlicka",
+      "location_label": "Philadelphia, Pennsylvania",
+      "state_codes": [
+        "PA",
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax litigation",
+        "IRS disputes",
+        "Federal tax procedure",
+        "Collection matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.chamberlainlaw.com/people-philip_karter-tax_controversy_and_tax_litigation.html",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "randall-stein-pa",
+      "name": "Randall & Stein, P.A.",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax and estate law firm",
+      "firm_name": "",
+      "location_label": "Livingston, New Jersey",
+      "state_codes": [
+        "NJ"
+      ],
+      "focus_areas": [
+        "Personal and business taxation",
+        "Trust and estate taxation",
+        "Tax planning",
+        "Tax controversy",
+        "Business planning"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://www.randallandstein.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "robert-horwitz",
+      "name": "Robert Horwitz",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hochman Salkin Toscher Perez, P.C.",
+      "location_label": "Beverly Hills, California",
+      "state_codes": [
+        "CA",
+        "IL"
+      ],
+      "focus_areas": [
+        "Civil tax cases",
+        "Criminal tax cases",
+        "IRS audits and appeals",
+        "Tax collection matters",
+        "Federal and state tax litigation",
+        "Employment tax"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.taxlitigator.com/our-firm/our-attorneys/robert-horwitz/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "robert-j-kovacev",
+      "name": "Robert J. Kovacev",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Miller & Chevalier",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "Tax litigation",
+        "IRS disputes",
+        "Transfer pricing",
+        "Research tax credits",
+        "State tax disputes"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.millerchevalier.com/professional/robert-j-kovacev",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "rothenberg-tax-law",
+      "name": "Rothenberg Tax Law, LLC",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Greater New York City metropolitan area",
+      "state_codes": [
+        "NJ",
+        "NY"
+      ],
+      "focus_areas": [
+        "Federal tax controversy",
+        "State and local tax controversy",
+        "Multistate tax consulting",
+        "Tax disputes for businesses and individuals"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://www.rothenbergtaxlaw.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "sandra-r-brown",
+      "name": "Sandra R. Brown",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hochman Salkin Toscher Perez, P.C.",
+      "location_label": "Beverly Hills, California",
+      "state_codes": [
+        "CA"
+      ],
+      "focus_areas": [
+        "Criminal tax investigations",
+        "Civil tax controversies",
+        "IRS audits",
+        "Administrative appeals",
+        "Federal tax litigation",
+        "Tax court matters"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.taxlitigator.com/our-firm/our-attorneys/sandra-brown/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "scott-d-michel",
+      "name": "Scott D. Michel",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Caplin & Drysdale",
+      "location_label": "Washington, D.C.",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Criminal tax defense",
+        "Civil tax enforcement",
+        "International tax compliance",
+        "Voluntary disclosures",
+        "Tax professional ethics"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.caplindrysdale.com/professionals-smichel",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "steptoe-tax-controversies-litigation",
+      "name": "Steptoe LLP \u2014 Tax Controversies & Litigation",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "United States and international practice",
+      "state_codes": [
+        "DC",
+        "NY"
+      ],
+      "focus_areas": [
+        "IRS audits and appeals",
+        "Tax controversy",
+        "Tax litigation",
+        "International tax disputes",
+        "White-collar tax investigations",
+        "Transfer pricing disputes"
+      ],
+      "source_label": "Official firm practice page",
+      "official_source_url": "https://www.steptoe.com/en/services/practices/tax-transactions-and-private-client/tax/tax-controversies-litigation.html",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "steven-toscher",
+      "name": "Steven Toscher",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Hochman Salkin Toscher Perez, P.C.",
+      "location_label": "Beverly Hills, California",
+      "state_codes": [
+        "CA",
+        "NV",
+        "CO"
+      ],
+      "focus_areas": [
+        "Criminal tax defense",
+        "Civil tax examinations",
+        "Administrative appeals",
+        "Tax litigation",
+        "International tax enforcement",
+        "Employment tax controversies"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.taxlitigator.com/our-firm/our-attorneys/steven-toscher/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "thorn-law-group",
+      "name": "Thorn Law Group",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "Washington, D.C. and New Jersey tax practice",
+      "state_codes": [
+        "DC",
+        "NJ"
+      ],
+      "focus_areas": [
+        "IRS audits",
+        "IRS appeals",
+        "Federal tax litigation",
+        "State tax disputes",
+        "International tax compliance",
+        "Criminal tax defense"
+      ],
+      "source_label": "Official firm practice page",
+      "official_source_url": "https://www.newjersey-tax-lawyer.com/practices/irs-audits-and-litigation/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "tl-fahring",
+      "name": "TL Fahring",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Freeman Law",
+      "location_label": "Austin, Texas",
+      "state_codes": [
+        "TX"
+      ],
+      "focus_areas": [
+        "Federal tax disputes",
+        "State tax disputes",
+        "Tax audits and appeals",
+        "Tax collection matters",
+        "International tax",
+        "Transactional tax planning"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://freemanlaw.com/professionals/tl-fahring/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "tyler-c-jackson",
+      "name": "Tyler C. Jackson",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Miller & Chevalier",
+      "location_label": "Washington, District of Columbia",
+      "state_codes": [
+        "DC"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "IRS administrative disputes",
+        "Tax litigation support"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.millerchevalier.com/professional/tyler-c-jackson",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "prior release"
+    },
+    {
+      "slug": "walter-pagano",
+      "name": "Walter Pagano",
+      "profile_type": "individual",
+      "professional_category": "tax-professional",
+      "credential_label": "Tax and forensic accounting professional",
+      "firm_name": "Eisner Advisory Group LLC",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Civil and criminal tax controversy",
+        "Forensic accounting",
+        "Tax litigation consulting",
+        "White-collar and internal investigations",
+        "Financial fact analysis"
+      ],
+      "source_label": "Official professional biography",
+      "official_source_url": "https://www.eisneramper.com/about-us/professional-directory/walter-pagano/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "zhanna-a-ziering",
+      "name": "Zhanna A. Ziering",
+      "profile_type": "individual",
+      "professional_category": "tax-attorney",
+      "credential_label": "Tax attorney",
+      "firm_name": "Ziering & Esman PLLC",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Civil tax controversy",
+        "Criminal tax matters",
+        "Tax litigation",
+        "IRS and state tax disputes",
+        "Tax compliance and enforcement matters"
+      ],
+      "source_label": "Official professional biography and firm website",
+      "official_source_url": "https://zetaxlaw.com/team/zhanna-a-ziering/",
+      "additional_official_source_url": "https://zetaxlaw.com/",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    },
+    {
+      "slug": "ziering-esman-pllc",
+      "name": "Ziering & Esman PLLC",
+      "profile_type": "firm",
+      "professional_category": "tax-law-firm",
+      "credential_label": "Tax law firm",
+      "firm_name": "",
+      "location_label": "New York, New York",
+      "state_codes": [
+        "NY"
+      ],
+      "focus_areas": [
+        "Tax controversy",
+        "Tax litigation",
+        "State and local tax controversy",
+        "Civil and criminal tax disputes",
+        "Tax compliance and specialized IRS enforcement"
+      ],
+      "source_label": "Official firm website",
+      "official_source_url": "https://zetaxlaw.com/",
+      "additional_official_source_url": "",
+      "source_review_date": "2026-07-21",
+      "claim_status": "unclaimed",
+      "independently_credential_verified": false,
+      "added_in_version": "0.1.99"
+    }
+  ]
+}
