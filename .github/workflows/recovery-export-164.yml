@@ -1,0 +1,27 @@
+name: JTS immutable recovery export
+on:
+  push:
+    branches: ['recovery/export-v0.1.164']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c6c429101b80defde13ce90ef4906f66b52958df
+          persist-credentials: false
+      - name: Export exact tracked source
+        run: |
+          mkdir -p /tmp/jts-export
+          git archive --format=zip -o /tmp/jts-export/JTS-v0.1.164.zip HEAD
+          git ls-tree -r HEAD > /tmp/jts-export/git-inventory.txt
+          cd /tmp/jts-export
+          sha256sum JTS-v0.1.164.zip > SHA256SUMS
+          unzip -tq JTS-v0.1.164.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JTS-v0.1.164-immutable-source
+          path: /tmp/jts-export/
+          retention-days: 7
