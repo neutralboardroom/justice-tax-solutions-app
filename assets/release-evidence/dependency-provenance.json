@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "application": "justice-tax-solutions",
-  "version": "0.1.163",
-  "generated_at": "2026-12-19T10:15:38.433Z",
+  "version": "0.1.164",
+  "generated_at": "2026-12-20T06:33:06.383Z",
   "node_runtime": "v24.24.0",
   "npm_runtime": "11.21.3",
-  "package_lock_sha256": "71c36b6a879647f48f078621005fd6213041ac09d536c08b258d625862a47421",
-  "package_json_sha256": "443d618ed76a65cb673420e7c3d515914e98eafe0b9b4a7d15f5b60480637b8e",
+  "package_lock_sha256": "5a2825bcaa9d85dcdbd5f01ed39c65c90f848fc161643481303d4aa0a791303e",
+  "package_json_sha256": "2b68cf9264c2598188441ab57f0f769f4b051fe24eba2a7d99707d785ae58149",
   "lockfile_version": 3,
   "component_count": 224,
   "direct_dependency_count": 20,
@@ -94,7 +94,7 @@
     "format": "CycloneDX",
     "spec_version": "1.6",
     "relative_path": "assets/release-evidence/sbom.cdx.json",
-    "serial_number": "urn:uuid:71c36b6a-8796-47f4-8f07-8621005fd621"
+    "serial_number": "urn:uuid:5a2825bc-aa9d-45dc-9bd5-f01ed39c65c9"
   },
   "release_boundary": "This evidence records the exact packaged dependency graph and npm audit snapshot. It does not prove production deployment, vendor approval, operating controls, or future vulnerability status."
 }
