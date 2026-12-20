@@ -17,6 +17,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as api:
    rect=p.locator('#chat-send').bounding_box()
    if w>1000:assert rect['y']+rect['height']<=h
    p.screenshot(path=f'/tmp/home-{w}.png')
+   before=p.evaluate("JSON.stringify(localStorage)")
+   p.click('#prior-review summary')
+   for item in ['correction','missing','notice']:p.check('#prior-'+item)
+   assert p.locator('#prior-next p').count()==3
+   assert ('aviso' if '/es/' in path else 'notice') in p.locator('#prior-next p').first.inner_text()
+   assert p.evaluate('document.documentElement.scrollWidth')<=w
+   p.click('#prior-clear');assert p.locator('#prior-next p').count()==0
+   p.click('#prior-open');assert p.locator('#plan .task').count()==4
+   assert p.evaluate("JSON.stringify(localStorage)")==before and not posts
+   p.click('#prior-human');assert p.is_visible('#choices')
+   p.click('#show-services')
    p.click('.humanlink')
    for scope in ['full','review']:
     for meeting in ['online','office']:

@@ -18,6 +18,17 @@ for(const es of [false,true]){
 <a id="language" lang="${l('es','en')}" href="${l('/es/plan.html','/plan.html')}">${l('Español','English')}</a></div></header>
 <main id="main"><div class="wrap">
 <div id="access" hidden role="status"></div><div id="start"></div><div id="tax-chat"><h1>${l('How can we help with your taxes?','¿Cómo podemos ayudarle con sus impuestos?')}</h1></div>
+<details class="professional" id="prior-review">
+<summary>${l('Already filed? Check a past return','¿Ya presentó su declaración? Revísela aquí')}</summary>
+<p>${l('For personal and business returns, including U.S. returns filed from abroad. Use one tax year at a time. Keep your documents private. These selections stay on this page and cannot determine whether to amend.','Para declaraciones personales y de negocios, incluidas las de EE. UU. presentadas desde el extranjero. Revise un año a la vez. Mantenga sus documentos en privado. Las selecciones quedan en esta página y no determinan si debe enmendar.')}</p>
+<fieldset><legend>${l('What changed? Select all that apply.','¿Qué cambió? Marque todas las opciones pertinentes.')}</legend>
+<label><input type="checkbox" id="prior-correction" autocomplete="off"> ${l('I received a corrected document','Recibí un documento corregido')}</label>
+<label><input type="checkbox" id="prior-missing" autocomplete="off"> ${l('Something may be missing or counted twice','Algo podría faltar o estar duplicado')}</label>
+<label><input type="checkbox" id="prior-notice" autocomplete="off"> ${l('I received a tax notice','Recibí un aviso de impuestos')}</label></fieldset>
+<div aria-live="polite" id="prior-next"></div>
+<div class="utility"><button id="prior-open">${l('Open my review checklist','Abrir mi lista de revisión')}</button>
+<a href="#professional-help" id="prior-human">${l('Discuss with a professional','Consultar con un profesional')}</a>
+<button id="prior-clear">${l('Clear selections','Borrar selecciones')}</button></div></details>
 <section class="professional" id="professional-help">
 <div class="pro-intro"><div><span class="label">${l('Professional tax help','Ayuda profesional')}</span>
 <h2>${l('Prefer to work with a person?','¿Prefiere trabajar con una persona?')}</h2>

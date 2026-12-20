@@ -14,6 +14,17 @@
 <a id="language" lang="es" href="/es/plan.html">Español</a></div></header>
 <main id="main"><div class="wrap">
 <div id="access" hidden role="status"></div><div id="start"></div><div id="tax-chat"><h1>How can we help with your taxes?</h1></div>
+<details class="professional" id="prior-review">
+<summary>Already filed? Check a past return</summary>
+<p>For personal and business returns, including U.S. returns filed from abroad. Use one tax year at a time. Keep your documents private. These selections stay on this page and cannot determine whether to amend.</p>
+<fieldset><legend>What changed? Select all that apply.</legend>
+<label><input type="checkbox" id="prior-correction" autocomplete="off"> I received a corrected document</label>
+<label><input type="checkbox" id="prior-missing" autocomplete="off"> Something may be missing or counted twice</label>
+<label><input type="checkbox" id="prior-notice" autocomplete="off"> I received a tax notice</label></fieldset>
+<div aria-live="polite" id="prior-next"></div>
+<div class="utility"><button id="prior-open">Open my review checklist</button>
+<a href="#professional-help" id="prior-human">Discuss with a professional</a>
+<button id="prior-clear">Clear selections</button></div></details>
 <section class="professional" id="professional-help">
 <div class="pro-intro"><div><span class="label">Professional tax help</span>
 <h2>Prefer to work with a person?</h2>

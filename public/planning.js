@@ -78,6 +78,29 @@ function choose(topic,checked=[]){
 for(const [k,title] of Object.entries(tasks)){
  const b=button(title,()=>choose(k));b.dataset.topic=k;b.setAttribute('aria-pressed','false');b.append(element('small',tools.get(routes[k][0]).title));get('topics').append(b);
 }
+const priorReview=get('prior-review');
+const prompts=[
+ ['prior-notice',l('Read the notice first. Note the agency, response date and instructions before deciding how to respond.','Lea primero el aviso. Anote la agencia, la fecha de respuesta y las instrucciones antes de decidir cómo responder.')],
+ ['prior-correction',l('Compare the original and corrected documents with the filed copy. Mark each difference.','Compare los documentos originales y corregidos con la copia presentada. Marque cada diferencia.')],
+ ['prior-missing',l('Match each item to your records. List possible omissions and duplicates for review.','Compare cada partida con sus registros. Anote posibles omisiones y duplicados para revisarlos.')]
+];
+function reviewSteps(){
+ const steps=prompts.filter(([id])=>get(id).checked).map(([,text])=>element('p',text));
+ get('prior-next').replaceChildren(...steps);
+}
+for(const [id] of prompts)get(id).onchange=reviewSteps;
+get('prior-clear').onclick=()=>{
+ for(const [id] of prompts)get(id).checked=false;
+ reviewSteps();
+ get('prior-correction').focus();
+};
+get('prior-open').onclick=()=>{
+ const state=saved();
+ choose('prior',state?.topic==='prior'?state.done:[]);
+};
+get('prior-human').onclick=()=>{expand(true);get('show-services').focus()};
+if(location.hash==='#prior-review')priorReview.open=true;
+reviewSteps();
 get('resume').onclick=()=>{const data=saved();if(data)choose(data.topic,data.done);else sync()};sync();
 if(['/signin.html','/signup.html','/guided-tax-journey.html'].includes(location.pathname)){
  get('access').hidden=false;get('access').textContent=l('Accounts and online submissions are temporarily unavailable. You can still prepare a private checklist below.','Las cuentas y los envíos no están disponibles. Puede preparar su lista abajo.');

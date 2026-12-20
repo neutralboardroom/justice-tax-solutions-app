@@ -14,6 +14,17 @@
 <a id="language" lang="en" href="/plan.html">English</a></div></header>
 <main id="main"><div class="wrap">
 <div id="access" hidden role="status"></div><div id="start"></div><div id="tax-chat"><h1>¿Cómo podemos ayudarle con sus impuestos?</h1></div>
+<details class="professional" id="prior-review">
+<summary>¿Ya presentó su declaración? Revísela aquí</summary>
+<p>Para declaraciones personales y de negocios, incluidas las de EE. UU. presentadas desde el extranjero. Revise un año a la vez. Mantenga sus documentos en privado. Las selecciones quedan en esta página y no determinan si debe enmendar.</p>
+<fieldset><legend>¿Qué cambió? Marque todas las opciones pertinentes.</legend>
+<label><input type="checkbox" id="prior-correction" autocomplete="off"> Recibí un documento corregido</label>
+<label><input type="checkbox" id="prior-missing" autocomplete="off"> Algo podría faltar o estar duplicado</label>
+<label><input type="checkbox" id="prior-notice" autocomplete="off"> Recibí un aviso de impuestos</label></fieldset>
+<div aria-live="polite" id="prior-next"></div>
+<div class="utility"><button id="prior-open">Abrir mi lista de revisión</button>
+<a href="#professional-help" id="prior-human">Consultar con un profesional</a>
+<button id="prior-clear">Borrar selecciones</button></div></details>
 <section class="professional" id="professional-help">
 <div class="pro-intro"><div><span class="label">Ayuda profesional</span>
 <h2>¿Prefiere trabajar con una persona?</h2>

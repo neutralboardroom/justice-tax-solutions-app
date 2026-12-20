@@ -1,13 +1,14 @@
 {
   "name": "justice-tax-solutions",
-  "version": "0.1.163",
+  "version": "0.1.164",
   "description": "Justice Tax Solutions · bilingual local planning, form discovery and service availability",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "check": "npm run test:release-0.1.163",
+    "check": "npm run test:release-0.1.164",
+    "test:release-0.1.164": "npm run test:release-0.1.163 && node --test tests/*v0.1.164.test.js",
     "build:indexing": "node tools/build_public_indexing_assets.js",
     "test:security": "node tests/security-boundaries.test.js",
     "test:official-irs": "node tests/official-irs-form-workspace.test.js && node tools/version-contract.js official-irs-form-api",

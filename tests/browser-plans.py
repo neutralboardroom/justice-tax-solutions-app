@@ -7,7 +7,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as api:
   time.sleep(2)
   b=api.chromium.launch(executable_path=os.getenv('CHROME_BIN') or None)
   r=b.new_context().request
-  assert r.get(base+'/release.json').json()['version']=='0.1.163'
+  assert r.get(base+'/release.json').json()['version']=='0.1.164'
   assert r.get(base+'/release.json').json()['submissionsAvailable']==False
   assert r.post(base+'/api/auth/register',data={}).status==503
   routes=json.loads(subprocess.check_output(['node','-e',"const f=require('./public/tax-help-tool-finder');console.log(JSON.stringify([...new Set(['en','es'].flatMap(language=>f.listTools({language}).map(t=>t.href)))]))"]))
